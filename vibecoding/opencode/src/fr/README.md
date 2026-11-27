@@ -65,7 +65,7 @@ Chaque module est un dossier avec deux fichiers obligatoires :
 | --- | --- | --- | --- | --- |
 | 00 | [Orientation](modules/00-orientation/README.md) | ce qu'est le vibe coding, les rôles, les limites | mettre en place l'environnement, première session | 2 |
 | 01 | [Comment fonctionnent les LLM](modules/01-llm-basics/README.md) | tokens, contexte, échantillonnage, hallucinations | des expériences qui cassent votre intuition | 4 |
-| 02 | [Ingénierie du contexte](modules/02-context/README.md) | fenêtre, `AGENTS.md`, hygiène de session | écrire `AGENTS.md`, mesurer la dégradation | 4 |
+| 02 | [Ingénierie du contexte](modules/02-context/README.md) | fenêtre, `AGENTS.md`, hygiène de session, fork | écrire `AGENTS.md`, mesurer la dégradation, forker une session | 4,5 |
 | 03 | [Spec et prompt](modules/03-spec/README.md) | spec-first, critères, plan | transformer 3 tâches en specs | 5 |
 | 04 | [Oracles et vérification](modules/04-oracles/README.md) | tests, types, linters, CI | boucle TDD avec un agent | 5 |
 | 05 | [Boucle de l'agent et permissions](modules/05-agent-loop/README.md) | appel d'outils, permissions, isolation | liste de refus, worktree, `--auto` | 4 |
@@ -75,7 +75,7 @@ Chaque module est un dossier avec deux fichiers obligatoires :
 | 09 | [Personnalisation](modules/09-custom/README.md) | skills, commandes, sous-agents, MCP | construire vos propres outils | 4 |
 | 10 | [Projet final](modules/10-capstone/README.md) | — | une fonctionnalité de la spec à la CI + rétrospective | 10 |
 
-Total ≈ 50 heures. L'ordre est obligatoire : 01–04 constituent la base ; sans eux, 05–09 se transforment en un jeu de boutons.
+Total ≈ 50,5 heures. L'ordre est obligatoire : 01–04 constituent la base ; sans eux, 05–09 se transforment en un jeu de boutons.
 
 ---
 

@@ -12,7 +12,7 @@
 <div class="layout">
   <aside class="side" id="sidenav">
     <button type="button" class="navclose" aria-label="Fermer le menu">×</button>
-    <a class="brand" href="../../index.html"><b>Vibecoding</b><span>avec OpenCode · 50 heures</span></a>
+    <a class="brand" href="../../index.html"><b>Vibecoding</b><span>avec OpenCode · 50,5 heures</span></a>
     <div class="ratio">40 % de théorie · 60 % de pratique</div>
     <div class="group-title">Cours</div>
     <a class="nav" href="../../index.html">Aperçu<small>Programme et règles</small></a>
@@ -57,7 +57,7 @@
     <article>
 <div class="crosslink"><a class="primary" href="02-context-practice.html">Pratique →</a></div>
 <h1 id="module-02-ingenierie-du-contexte">Module 02 — Ingénierie du contexte</h1>
-<p><strong>Durée :</strong> 4 heures · <strong>Format :</strong> 80 min de théorie + 160 min de pratique</p>
+<p><strong>Durée :</strong> 4,5 heures · <strong>Format :</strong> 80 min de théorie + 190 min de pratique</p>
 <hr />
 <h2 class="section" id="theorie">Théorie</h2>
 <h2 id="1-le-contexte-est-une-memoire-de-travail-pas-un-entrepot">1. Le contexte est une mémoire de travail, pas un entrepôt</h2>
@@ -144,7 +144,68 @@ Python 3.12, FastAPI, pytest, Ruff
 </table></div>
 <p>La <strong>compaction</strong> (compression de l'historique) aide, mais elle ne compresse pas tout de manière égale — des détails importants
 peuvent se perdre. L'option plus fiable : déplacer le résultat dans un fichier (un plan, <code>TODO.md</code>) et repartir de zéro.</p>
-<h2 id="5-des-liens-plutot-que-des-paraphrases">5. Des liens plutôt que des paraphrases</h2>
+<h2 id="5-fork-de-session-garder-lhistorique-prendre-un-autre-chemin">5. Fork de session : garder l'historique, prendre un autre chemin</h2>
+<p>Parfois le contexte est encore bon, mais le chemin ne l'est pas. Vous êtes arrivé à l'étape 5,
+vous avez compris que l'architecture ne convient pas, et raconter à nouveau tout ce que vous
+avez élucidé en une heure coûte cher et ne sert à rien. C'est exactement le cas d'un <strong>fork</strong>.</p>
+<p>Un <strong>fork</strong> est une copie de la session à partir d'un message choisi : tout l'historique
+jusque-là est conservé, tout ce qui vient après est abandonné. Ensuite, la copie vit sa vie et
+l'original la sienne.</p>
+<p>Dans OpenCode, un fork est lié à un message précis, pas à la session entière :</p>
+<ul>
+<li>dans le TUI, choisissez un message et lancez <strong>Fork</strong> pour celui-ci ;</li>
+<li>aucune touche ne lui est assignée par défaut — liez <code>session.fork</code> dans <code>cli.json</code> si vous en voulez une ;</li>
+<li>pour vous, cela se passe comme une session ordinaire : même contexte, même projet.</li>
+</ul>
+<p><strong><code>/undo</code></strong> et <strong><code>/redo</code></strong> vivent juste à côté (dans le TUI : <code>&lt;leader&gt;u</code> et <code>&lt;leader&gt;r</code>).
+Ce n'est pas un fork :</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ce que vous faites</th>
+<th>Outil</th>
+<th>Ce qui arrive à l'historique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Annuler une étape et réécrire le prompt</td>
+<td><code>/undo</code></td>
+<td>l'étape quitte la conversation, les fichiers reviennent depuis un snapshot</td>
+</tr>
+<tr>
+<td>Vous changez d'avis sur l'annulation</td>
+<td><code>/redo</code></td>
+<td>l'annulation est levée, tout revient</td>
+</tr>
+<tr>
+<td><strong>Il faut le même historique mais une autre piste de travail</strong></td>
+<td><strong>Fork</strong></td>
+<td><strong>une copie jusqu'au message ; l'original reste intact</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>/undo</code> réécrit une ligne, le fork en crée deux. La différence : <code>/undo</code> signifie « effacer et
+réessayer », un fork signifie « garder et essayer autrement ». Si la variante que vous annulez
+peut servir de comparaison, <code>/undo</code> la détruit et le fork non.</p>
+<p><strong>Quand forker :</strong></p>
+<ul>
+<li>vous avez choisi une architecture, trois étapes plus loin vous en voyez une meilleure, et
+  vous voulez comparer ;</li>
+<li>il faut deux implémentations différentes pour mesurer le prix et la qualité ;</li>
+<li>l'agent est parti du mauvais côté, mais jusqu'au point de divergence le contexte a été
+  difficile à rassembler — le raconter à nouveau coûte plus cher que forker.</li>
+</ul>
+<p><strong>Quand ne pas forker :</strong></p>
+<ul>
+<li>le contexte est déjà pollué (l'agent s'embrouille et traîne des déchets) — un fork hérite de
+  la même saleté ; repartez d'une session propre, comme dans le tableau ci-dessus ;</li>
+<li>la tâche elle-même a changé — c'est une nouvelle session, pas une branche de l'ancienne.</li>
+</ul>
+<p><strong>Un fork ne copie pas les effets de bord.</strong> Les commandes shell, les migrations de base, les
+services déployés et les commits déjà faits restent dans le projet — les deux branches en
+voient les conséquences. Restaurer des fichiers n'est pas revenir en arrière sur le monde.</p>
+<h2 id="6-des-liens-plutot-que-des-paraphrases">6. Des liens plutôt que des paraphrases</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -169,7 +230,7 @@ peuvent se perdre. L'option plus fiable : déplacer le résultat dans un fichier
 </table></div>
 <p>Le modèle sait lire les fichiers avec un outil. Donnez-lui un chemin — vous économisez des tokens et obtenez
 la version actuelle au lieu de votre paraphrase.</p>
-<h2 id="6-une-structure-de-requete-qui-fonctionne">6. Une structure de requête qui fonctionne</h2>
+<h2 id="7-une-structure-de-requete-qui-fonctionne">7. Une structure de requête qui fonctionne</h2>
 <pre><code>1. Contexte : où on en est, ce qui a déjà été fait (2–3 lignes)
 2. Tâche : une phrase
 3. Contraintes : ce qui est interdit, ce qui est obligatoire
@@ -177,7 +238,7 @@ la version actuelle au lieu de votre paraphrase.</p>
 5. Format de réponse : plan / diff / fichier X uniquement
 </code></pre>
 <p>Le point 5 est sous-estimé : « d'abord un plan, pas de code » fait gagner le plus de temps.</p>
-<h2 id="7-compaction-et-memoire">7. Compaction et mémoire</h2>
+<h2 id="8-compaction-et-memoire">8. Compaction et mémoire</h2>
 <p>OpenCode a un réglage <code>compaction</code> — la compression automatique de l'historique.
 Utile, mais pas gratuit : la compression est un appel de modèle supplémentaire.</p>
 <p>Règle pratique : <strong>ne gardez que la tâche en cours dans le contexte</strong>, et rangez la connaissance
@@ -189,6 +250,7 @@ de long terme dans des fichiers du dépôt (<code>AGENTS.md</code>, <code>docs/<
 <li>Qu'est-ce qui est plus efficace : raconter le module avec des mots ou donner un chemin vers le fichier ? Pourquoi ?</li>
 <li>Citez trois signes qu'il est temps de fermer la session.</li>
 <li>Pourquoi « d'abord un plan » économise-t-il du contexte ?</li>
+<li>En quoi un fork diffère-t-il de <code>/undo</code>, et quand le fork est-il le meilleur choix ?</li>
 </ol>
 <hr />
 <h2 class="section" id="pratique">Pratique</h2>

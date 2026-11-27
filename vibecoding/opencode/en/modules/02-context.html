@@ -12,7 +12,7 @@
 <div class="layout">
   <aside class="side" id="sidenav">
     <button type="button" class="navclose" aria-label="Close menu">×</button>
-    <a class="brand" href="../../index.html"><b>Vibecoding</b><span>with OpenCode · 50 hours</span></a>
+    <a class="brand" href="../../index.html"><b>Vibecoding</b><span>with OpenCode · 50.5 hours</span></a>
     <div class="ratio">40% theory · 60% practice</div>
     <div class="group-title">Course</div>
     <a class="nav" href="../../index.html">Overview<small>Program and rules</small></a>
@@ -57,7 +57,7 @@
     <article>
 <div class="crosslink"><a class="primary" href="02-context-practice.html">Practice →</a></div>
 <h1 id="module-02-context-engineering">Module 02 — Context Engineering</h1>
-<p><strong>Time:</strong> 4 hours · <strong>Format:</strong> 80 min theory + 160 min practice</p>
+<p><strong>Time:</strong> 4.5 hours · <strong>Format:</strong> 80 min theory + 190 min practice</p>
 <hr />
 <h2 class="section" id="theory">Theory</h2>
 <h2 id="1-context-is-working-memory-not-a-warehouse">1. Context is working memory, not a warehouse</h2>
@@ -144,7 +144,67 @@ Python 3.12, FastAPI, pytest, Ruff
 </table></div>
 <p><strong>Compaction</strong> (compressing the history) helps, but it does not compress everything equally — important details
 may get lost. The more reliable option is to move the result into a file (a plan, <code>TODO.md</code>) and start over.</p>
-<h2 id="5-links-instead-of-retelling">5. Links instead of retelling</h2>
+<h2 id="5-forking-a-session-keep-the-history-take-another-path">5. Forking a session: keep the history, take another path</h2>
+<p>Sometimes the context is still good but the path is not. You reached step 5, realised the
+architecture is wrong, and re-telling everything you worked out over the last hour is both
+expensive and pointless. That is exactly the case for a <strong>fork</strong>.</p>
+<p>A <strong>fork</strong> is a copy of the session from a chosen message: the entire history up to it is
+kept, and everything after it is dropped. From then on the copy lives its own life and the
+original lives its own.</p>
+<p>In OpenCode a fork is bound to a specific message, not to the session as a whole:</p>
+<ul>
+<li>in the TUI, choose a message and run <strong>Fork</strong> for it;</li>
+<li>it has no key of its own by default — bind <code>session.fork</code> in <code>cli.json</code> if you want one;</li>
+<li>it feels like an ordinary session: same context, same project.</li>
+</ul>
+<p><strong><code>/undo</code></strong> and <strong><code>/redo</code></strong> live right next to it (in the TUI: <code>&lt;leader&gt;u</code> and <code>&lt;leader&gt;r</code>).
+They are not a fork:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What you are doing</th>
+<th>Tool</th>
+<th>What happens to the history</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Undo a step and rewrite the prompt</td>
+<td><code>/undo</code></td>
+<td>the step leaves the conversation, files come back from a snapshot</td>
+</tr>
+<tr>
+<td>Changed your mind about undoing</td>
+<td><code>/redo</code></td>
+<td>the undo is cancelled, everything returns</td>
+</tr>
+<tr>
+<td><strong>Need the same history but a different line of work</strong></td>
+<td><strong>Fork</strong></td>
+<td><strong>a copy up to the message; the original stays intact</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>/undo</code> rewrites one line, a fork creates two. The difference is that <code>/undo</code> means "erase and
+try again", while a fork means "keep and try differently". If the variant you are undoing might
+be useful for comparison, <code>/undo</code> destroys it and a fork does not.</p>
+<p><strong>When to fork:</strong></p>
+<ul>
+<li>you picked an architecture, three steps later saw a better one, and want to compare;</li>
+<li>you need two different implementations to measure price and quality;</li>
+<li>the agent went the wrong way, but up to the fork point the context was hard to assemble —
+  re-telling it costs more than forking.</li>
+</ul>
+<p><strong>When not to fork:</strong></p>
+<ul>
+<li>the context is already poisoned (the agent is confused and dragging in junk) — a fork
+  inherits the same mess; start a clean session, as in the table above;</li>
+<li>the task itself changed — that is a new session, not a branch of the old one.</li>
+</ul>
+<p><strong>A fork does not copy side effects.</strong> Shell commands, database migrations, deployed services
+and commits you already made stay in the project — both branches see their consequences.
+Restoring files is not rolling back the world.</p>
+<h2 id="6-links-instead-of-retelling">6. Links instead of retelling</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -169,7 +229,7 @@ may get lost. The more reliable option is to move the result into a file (a plan
 </table></div>
 <p>The model can read files with a tool. Give it a path — you save tokens and get
 the current version instead of your retelling.</p>
-<h2 id="6-a-request-structure-that-works">6. A request structure that works</h2>
+<h2 id="7-a-request-structure-that-works">7. A request structure that works</h2>
 <pre><code>1. Context: where we are, what has already been done (2–3 lines)
 2. Task: one sentence
 3. Constraints: what is forbidden, what is mandatory
@@ -177,7 +237,7 @@ the current version instead of your retelling.</p>
 5. Answer format: plan / diff / file X only
 </code></pre>
 <p>Item 5 is underrated: "plan first, no code" saves the most time.</p>
-<h2 id="7-compaction-and-memory">7. Compaction and memory</h2>
+<h2 id="8-compaction-and-memory">8. Compaction and memory</h2>
 <p>OpenCode has a <code>compaction</code> setting — automatic compression of the history.
 Useful, but not free: compression is another model call.</p>
 <p>Practical rule: <strong>keep only the current task in the context</strong>, and store long-term
@@ -189,6 +249,7 @@ knowledge in repository files (<code>AGENTS.md</code>, <code>docs/</code>, <code
 <li>What is more effective: retelling the module in words or giving a path to the file? Why?</li>
 <li>Name three signs that it is time to close the session.</li>
 <li>Why does "plan first" save context?</li>
+<li>How does a fork differ from <code>/undo</code>, and when is forking the better choice?</li>
 </ol>
 <hr />
 <h2 class="section" id="practice">Practice</h2>

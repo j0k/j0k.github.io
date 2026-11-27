@@ -117,6 +117,9 @@ sur les tâches complexes.
 
 **Frontier** — la classe des modèles les plus puissants (et les plus chers).
 
+**Fork de session** — une copie d'une session à partir d'un message choisi : l'historique
+jusque-là est conservé, tout ce qui vient après est abandonné. L'original reste intact.
+
 ---
 
 ## CI

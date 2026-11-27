@@ -1,6 +1,6 @@
 # Module 02 — Practice: context under control
 
-**Time:** 160 minutes · **Artifact:** `labs/02-context/` (AGENTS.md + report)
+**Time:** 190 minutes · **Artifact:** `labs/02-context/` (AGENTS.md + report)
 
 ---
 
@@ -112,6 +112,25 @@ Check: in a new session, when asked "why do we use AppError?", the agent finds t
 
 ---
 
+## Task 6. Fork: same history, another path (30 min)
+
+Take a session where you have already assembled the context and reached a fork in the road.
+
+1. Select the message with the working spec and run **Fork** on it.
+2. Keep the accepted decision in the original. In the fork, ask for the alternative:
+
+```
+Same context. Do the same thing, but use a disk cache instead of an in-memory one.
+Same criterion: tests pass.
+```
+
+3. Compare the two branches: number of steps, cost, what had to be redone.
+
+**Acceptance:** both branches exist at the same time, and the report has a comparison table
+plus a conclusion on which one you would pick and why.
+
+---
+
 ## Completion criteria
 
 - [ ] `AGENTS.md` is created, commands are checked, ≤ 40 lines.
@@ -119,3 +138,4 @@ Check: in a new session, when asked "why do we use AppError?", the agent finds t
 - [ ] There is a "retelling vs link" comparison.
 - [ ] There is a report on session degradation with a conclusion.
 - [ ] `docs/decisions.md` is created and linked from `AGENTS.md`.
+- [ ] A fork was made and the two branches were compared.

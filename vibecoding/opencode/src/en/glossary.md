@@ -117,6 +117,9 @@ on complex tasks.
 
 **Frontier** — the class of the strongest (and most expensive) models.
 
+**Session fork** — a copy of a session from a chosen message: the history up to it is kept,
+everything after it is dropped. The original stays intact.
+
 ---
 
 ## CI

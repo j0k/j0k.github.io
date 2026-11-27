@@ -12,7 +12,7 @@
 <div class="layout">
   <aside class="side" id="sidenav">
     <button type="button" class="navclose" aria-label="Close menu">×</button>
-    <a class="brand" href="../../index.html"><b>Vibecoding</b><span>with OpenCode · 50 hours</span></a>
+    <a class="brand" href="../../index.html"><b>Vibecoding</b><span>with OpenCode · 50.5 hours</span></a>
     <div class="ratio">40% theory · 60% practice</div>
     <div class="group-title">Course</div>
     <a class="nav" href="../../index.html">Overview<small>Program and rules</small></a>
@@ -57,7 +57,7 @@
     <article>
 <div class="crosslink"><a href="02-context.html">← Theory</a></div>
 <h1 id="module-02-practice-context-under-control">Module 02 — Practice: context under control</h1>
-<p><strong>Time:</strong> 160 minutes · <strong>Artifact:</strong> <code>labs/02-context/</code> (AGENTS.md + report)</p>
+<p><strong>Time:</strong> 190 minutes · <strong>Artifact:</strong> <code>labs/02-context/</code> (AGENTS.md + report)</p>
 <hr />
 <h2 id="task-1-write-agentsmd-40-min">Task 1. Write AGENTS.md (40 min)</h2>
 <p>Take your learning project (or <code>~/edu/sandbox</code>).</p>
@@ -130,6 +130,21 @@ Criterion: tests pass, style like in Y.
 </code></pre>
 <p>Check: in a new session, when asked "why do we use AppError?", the agent finds the file.</p>
 <hr />
+<h2 id="task-6-fork-same-history-another-path-30-min">Task 6. Fork: same history, another path (30 min)</h2>
+<p>Take a session where you have already assembled the context and reached a fork in the road.</p>
+<ol>
+<li>Select the message with the working spec and run <strong>Fork</strong> on it.</li>
+<li>Keep the accepted decision in the original. In the fork, ask for the alternative:</li>
+</ol>
+<pre><code>Same context. Do the same thing, but use a disk cache instead of an in-memory one.
+Same criterion: tests pass.
+</code></pre>
+<ol start="3">
+<li>Compare the two branches: number of steps, cost, what had to be redone.</li>
+</ol>
+<p><strong>Acceptance:</strong> both branches exist at the same time, and the report has a comparison table
+plus a conclusion on which one you would pick and why.</p>
+<hr />
 <h2 id="completion-criteria">Completion criteria</h2>
 <ul>
 <li class="task"><span class="cb"></span><code>AGENTS.md</code> is created, commands are checked, ≤ 40 lines.</li>
@@ -137,6 +152,7 @@ Criterion: tests pass, style like in Y.
 <li class="task"><span class="cb"></span>There is a "retelling vs link" comparison.</li>
 <li class="task"><span class="cb"></span>There is a report on session degradation with a conclusion.</li>
 <li class="task"><span class="cb"></span><code>docs/decisions.md</code> is created and linked from <code>AGENTS.md</code>.</li>
+<li class="task"><span class="cb"></span>A fork was made and the two branches were compared.</li>
 </ul>
     </article>
     <div class="pager"><a class="prev" href="02-context.html">← Context engineering</a>

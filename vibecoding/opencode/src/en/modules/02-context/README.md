@@ -1,6 +1,6 @@
 # Module 02 — Context Engineering
 
-**Time:** 4 hours · **Format:** 80 min theory + 160 min practice
+**Time:** 4.5 hours · **Format:** 80 min theory + 190 min practice
 
 ---
 
@@ -66,7 +66,53 @@ Rules: short, imperative, only what cannot be guessed.
 **Compaction** (compressing the history) helps, but it does not compress everything equally — important details
 may get lost. The more reliable option is to move the result into a file (a plan, `TODO.md`) and start over.
 
-## 5. Links instead of retelling
+## 5. Forking a session: keep the history, take another path
+
+Sometimes the context is still good but the path is not. You reached step 5, realised the
+architecture is wrong, and re-telling everything you worked out over the last hour is both
+expensive and pointless. That is exactly the case for a **fork**.
+
+A **fork** is a copy of the session from a chosen message: the entire history up to it is
+kept, and everything after it is dropped. From then on the copy lives its own life and the
+original lives its own.
+
+In OpenCode a fork is bound to a specific message, not to the session as a whole:
+
+- in the TUI, choose a message and run **Fork** for it;
+- it has no key of its own by default — bind `session.fork` in `cli.json` if you want one;
+- it feels like an ordinary session: same context, same project.
+
+**`/undo`** and **`/redo`** live right next to it (in the TUI: `<leader>u` and `<leader>r`).
+They are not a fork:
+
+| What you are doing | Tool | What happens to the history |
+| --- | --- | --- |
+| Undo a step and rewrite the prompt | `/undo` | the step leaves the conversation, files come back from a snapshot |
+| Changed your mind about undoing | `/redo` | the undo is cancelled, everything returns |
+| **Need the same history but a different line of work** | **Fork** | **a copy up to the message; the original stays intact** |
+
+`/undo` rewrites one line, a fork creates two. The difference is that `/undo` means "erase and
+try again", while a fork means "keep and try differently". If the variant you are undoing might
+be useful for comparison, `/undo` destroys it and a fork does not.
+
+**When to fork:**
+
+- you picked an architecture, three steps later saw a better one, and want to compare;
+- you need two different implementations to measure price and quality;
+- the agent went the wrong way, but up to the fork point the context was hard to assemble —
+  re-telling it costs more than forking.
+
+**When not to fork:**
+
+- the context is already poisoned (the agent is confused and dragging in junk) — a fork
+  inherits the same mess; start a clean session, as in the table above;
+- the task itself changed — that is a new session, not a branch of the old one.
+
+**A fork does not copy side effects.** Shell commands, database migrations, deployed services
+and commits you already made stay in the project — both branches see their consequences.
+Restoring files is not rolling back the world.
+
+## 6. Links instead of retelling
 
 | Bad | Good |
 | --- | --- |
@@ -77,7 +123,7 @@ may get lost. The more reliable option is to move the result into a file (a plan
 The model can read files with a tool. Give it a path — you save tokens and get
 the current version instead of your retelling.
 
-## 6. A request structure that works
+## 7. A request structure that works
 
 ```
 1. Context: where we are, what has already been done (2–3 lines)
@@ -89,7 +135,7 @@ the current version instead of your retelling.
 
 Item 5 is underrated: "plan first, no code" saves the most time.
 
-## 7. Compaction and memory
+## 8. Compaction and memory
 
 OpenCode has a `compaction` setting — automatic compression of the history.
 Useful, but not free: compression is another model call.
@@ -105,6 +151,7 @@ knowledge in repository files (`AGENTS.md`, `docs/`, `TODO.md`).
 2. What is more effective: retelling the module in words or giving a path to the file? Why?
 3. Name three signs that it is time to close the session.
 4. Why does "plan first" save context?
+5. How does a fork differ from `/undo`, and when is forking the better choice?
 
 ---
 

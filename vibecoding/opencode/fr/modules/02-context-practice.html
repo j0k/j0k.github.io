@@ -12,7 +12,7 @@
 <div class="layout">
   <aside class="side" id="sidenav">
     <button type="button" class="navclose" aria-label="Fermer le menu">×</button>
-    <a class="brand" href="../../index.html"><b>Vibecoding</b><span>avec OpenCode · 50 heures</span></a>
+    <a class="brand" href="../../index.html"><b>Vibecoding</b><span>avec OpenCode · 50,5 heures</span></a>
     <div class="ratio">40 % de théorie · 60 % de pratique</div>
     <div class="group-title">Cours</div>
     <a class="nav" href="../../index.html">Aperçu<small>Programme et règles</small></a>
@@ -57,7 +57,7 @@
     <article>
 <div class="crosslink"><a href="02-context.html">← Théorie</a></div>
 <h1 id="module-02-pratique-le-contexte-sous-controle">Module 02 — Pratique : le contexte sous contrôle</h1>
-<p><strong>Durée :</strong> 160 minutes · <strong>Artefact :</strong> <code>labs/02-context/</code> (AGENTS.md + rapport)</p>
+<p><strong>Durée :</strong> 190 minutes · <strong>Artefact :</strong> <code>labs/02-context/</code> (AGENTS.md + rapport)</p>
 <hr />
 <h2 id="tache-1-ecrire-agentsmd-40-min">Tâche 1. Écrire AGENTS.md (40 min)</h2>
 <p>Prenez votre projet d'apprentissage (ou <code>~/edu/sandbox</code>).</p>
@@ -130,6 +130,22 @@ Critère : les tests passent, style comme dans Y.
 </code></pre>
 <p>Vérifiez : dans une nouvelle session, à la question « pourquoi utilise-t-on AppError ? », l'agent trouve le fichier.</p>
 <hr />
+<h2 id="tache-6-fork-meme-historique-autre-chemin-30-min">Tâche 6. Fork : même historique, autre chemin (30 min)</h2>
+<p>Prenez une session où vous avez déjà rassemblé le contexte et atteint une bifurcation.</p>
+<ol>
+<li>Sélectionnez le message contenant la spec de travail et lancez <strong>Fork</strong> dessus.</li>
+<li>Gardez la décision retenue dans l'original. Dans le fork, demandez l'alternative :</li>
+</ol>
+<pre><code>Même contexte. Fais la même chose, mais avec un cache sur disque au lieu d'un cache en mémoire.
+Même critère : les tests passent.
+</code></pre>
+<ol start="3">
+<li>Comparez les deux branches : nombre d'étapes, coût, ce qu'il a fallu refaire.</li>
+</ol>
+<p><strong>Critères d'acceptation :</strong> les deux branches existent en même temps, et le compte rendu
+contient un tableau de comparaison ainsi qu'une conclusion sur la branche que vous choisiriez
+et pourquoi.</p>
+<hr />
 <h2 id="criteres-de-fin">Critères de fin</h2>
 <ul>
 <li class="task"><span class="cb"></span><code>AGENTS.md</code> est créé, les commandes sont vérifiées, ≤ 40 lignes.</li>
@@ -137,6 +153,7 @@ Critère : les tests passent, style comme dans Y.
 <li class="task"><span class="cb"></span>Il y a une comparaison « paraphrase vs lien ».</li>
 <li class="task"><span class="cb"></span>Il y a un compte rendu de la dégradation de session avec une conclusion.</li>
 <li class="task"><span class="cb"></span><code>docs/decisions.md</code> est créé et lié depuis <code>AGENTS.md</code>.</li>
+<li class="task"><span class="cb"></span>Un fork a été fait et les deux branches ont été comparées.</li>
 </ul>
     </article>
     <div class="pager"><a class="prev" href="02-context.html">← Ingénierie du contexte</a>

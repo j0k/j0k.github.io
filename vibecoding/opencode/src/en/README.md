@@ -63,7 +63,7 @@ Each module is a folder with two mandatory files:
 | --- | --- | --- | --- | --- |
 | 00 | [Orientation](modules/00-orientation/README.md) | what vibe coding is, roles, boundaries | set up the environment, first session | 2 |
 | 01 | [How LLMs work](modules/01-llm-basics/README.md) | tokens, context, sampling, hallucinations | experiments that break your intuition | 4 |
-| 02 | [Context engineering](modules/02-context/README.md) | window, `AGENTS.md`, session hygiene | write `AGENTS.md`, measure degradation | 4 |
+| 02 | [Context engineering](modules/02-context/README.md) | window, `AGENTS.md`, session hygiene, forking | write `AGENTS.md`, measure degradation, fork a session | 4.5 |
 | 03 | [Spec and prompt](modules/03-spec/README.md) | spec-first, criteria, plan | turn 3 tasks into specs | 5 |
 | 04 | [Oracles and verification](modules/04-oracles/README.md) | tests, types, linters, CI | TDD loop with an agent | 5 |
 | 05 | [Agent loop and permissions](modules/05-agent-loop/README.md) | tool calling, permissions, isolation | deny list, worktree, `--auto` | 4 |
@@ -73,7 +73,7 @@ Each module is a folder with two mandatory files:
 | 09 | [Customization](modules/09-custom/README.md) | skills, commands, subagents, MCP | build your own tooling | 4 |
 | 10 | [Capstone](modules/10-capstone/README.md) | — | a feature from spec to CI + retro | 10 |
 
-Total ≈ 50 hours. The order is mandatory: 01–04 are the foundation; without them, 05–09 turn into a set of buttons.
+Total ≈ 50.5 hours. The order is mandatory: 01–04 are the foundation; without them, 05–09 turn into a set of buttons.
 
 ---
 

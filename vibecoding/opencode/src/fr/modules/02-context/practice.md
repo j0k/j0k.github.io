@@ -1,6 +1,6 @@
 # Module 02 — Pratique : le contexte sous contrôle
 
-**Durée :** 160 minutes · **Artefact :** `labs/02-context/` (AGENTS.md + rapport)
+**Durée :** 190 minutes · **Artefact :** `labs/02-context/` (AGENTS.md + rapport)
 
 ---
 
@@ -112,6 +112,26 @@ Vérifiez : dans une nouvelle session, à la question « pourquoi utilise-t-on A
 
 ---
 
+## Tâche 6. Fork : même historique, autre chemin (30 min)
+
+Prenez une session où vous avez déjà rassemblé le contexte et atteint une bifurcation.
+
+1. Sélectionnez le message contenant la spec de travail et lancez **Fork** dessus.
+2. Gardez la décision retenue dans l'original. Dans le fork, demandez l'alternative :
+
+```
+Même contexte. Fais la même chose, mais avec un cache sur disque au lieu d'un cache en mémoire.
+Même critère : les tests passent.
+```
+
+3. Comparez les deux branches : nombre d'étapes, coût, ce qu'il a fallu refaire.
+
+**Critères d'acceptation :** les deux branches existent en même temps, et le compte rendu
+contient un tableau de comparaison ainsi qu'une conclusion sur la branche que vous choisiriez
+et pourquoi.
+
+---
+
 ## Critères de fin
 
 - [ ] `AGENTS.md` est créé, les commandes sont vérifiées, ≤ 40 lignes.
@@ -119,3 +139,4 @@ Vérifiez : dans une nouvelle session, à la question « pourquoi utilise-t-on A
 - [ ] Il y a une comparaison « paraphrase vs lien ».
 - [ ] Il y a un compte rendu de la dégradation de session avec une conclusion.
 - [ ] `docs/decisions.md` est créé et lié depuis `AGENTS.md`.
+- [ ] Un fork a été fait et les deux branches ont été comparées.
