@@ -79,7 +79,17 @@
       var title = escapeHtml(getText(p, 'title') || '');
       var sub = getText(p, 'subtitle');
       var titleAttr = sub.trim() ? ' title="' + escapeHtml(sub.trim()) + '"' : '';
-      return '<li class="product-card"' + titleAttr + '><span class="product-card-placeholder"></span><span class="product-card-title">' + title + '</span></li>';
+      var cover = p.cover
+        ? '<span class="product-card-placeholder product-card-cover"><img src="' + escapeHtml(p.cover) + '" alt="" width="180" height="180"></span>'
+        : '<span class="product-card-placeholder"></span>';
+      var inner = cover + '<span class="product-card-title">' + title + '</span>';
+      var url = getText(p, 'url');
+      if (url) {
+        var isExternal = /^https?:\/\//i.test(url);
+        var attrs = isExternal ? ' target="_blank" rel="noopener"' : '';
+        return '<li class="product-card"' + titleAttr + '><a class="product-card-link" href="' + escapeHtml(url) + '"' + attrs + '>' + inner + '</a></li>';
+      }
+      return '<li class="product-card"' + titleAttr + '>' + inner + '</li>';
     }).join('');
   }
 
@@ -106,8 +116,8 @@
     var scrollAmount = cardWidth * 2;
     var prevBtn = document.querySelector('.episodes-nav-btn.prev');
     var nextBtn = document.querySelector('.episodes-nav-btn.next');
-    if (prevBtn) prevBtn.addEventListener('click', function () { track.scrollBy({ left: -scrollAmount, behavior: 'smooth' }); });
-    if (nextBtn) nextBtn.addEventListener('click', function () { track.scrollBy({ left: scrollAmount, behavior: 'smooth' }); });
+    if (prevBtn) prevBtn.onclick = function () { track.scrollBy({ left: -scrollAmount, behavior: 'smooth' }); };
+    if (nextBtn) nextBtn.onclick = function () { track.scrollBy({ left: scrollAmount, behavior: 'smooth' }); };
   }
 
   function escapeHtml(s) {
@@ -275,8 +285,8 @@
     var nextBtn = section && section.querySelector('.products-nav-btn.next');
     if (!track || !prevBtn || !nextBtn) return;
     var scrollAmount = (cardWidth + 20) * 2;
-    prevBtn.addEventListener('click', function () { track.scrollBy({ left: -scrollAmount, behavior: 'smooth' }); });
-    nextBtn.addEventListener('click', function () { track.scrollBy({ left: scrollAmount, behavior: 'smooth' }); });
+    prevBtn.onclick = function () { track.scrollBy({ left: -scrollAmount, behavior: 'smooth' }); };
+    nextBtn.onclick = function () { track.scrollBy({ left: scrollAmount, behavior: 'smooth' }); };
   }
   initCarousel('productsSection', 'productsTrack', 180);
   initCarousel('projectsSection', 'projectsTrack', 240);
@@ -296,4 +306,12 @@
   } else {
     init();
   }
+
+  // Language switched in place (no reload): re-render the dynamic content.
+  window.addEventListener('langchange', function () {
+    renderCarousel();
+    renderProducts();
+    renderProjects();
+    route();
+  });
 })();
