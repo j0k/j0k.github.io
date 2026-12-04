@@ -77,5 +77,10 @@
     "open": "Open →",
     "discuss": "Message",
     "tgText": "Hi Yuri! I'm on your site and would like to discuss {title}"
+  },
+  "promo": {
+    "badge": "Live now",
+    "title": "Vibecoding Marathon",
+    "meta": "10 lessons · enrollment open"
   }
 }

@@ -35,6 +35,9 @@ img { max-width: 100%; display: block; }
 /* ---------- шапка ---------- */
 
 .ev-header {
+  position: sticky;
+  top: 0;
+  z-index: 1200;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -46,6 +49,9 @@ img { max-width: 100%; display: block; }
   padding: 0.75rem 1rem;
   margin-bottom: 1.75rem;
   border-radius: 0 0 8px 8px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 0 0 100vmax var(--header-bg), inset 0 -6px 12px -12px rgba(0, 0, 0, 0.35);
+  clip-path: inset(0 -100vmax);
 }
 
 .ev-header a { color: var(--text); }
@@ -63,10 +69,22 @@ img { max-width: 100%; display: block; }
 }
 
 .lang-toggle a {
-  display: inline-block;
-  padding: 0.15em 0.4em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35em 0.7em;
+  min-width: 2.4em;
   border-radius: 2px;
   opacity: 0.65;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 640px) {
+  .lang-toggle a {
+    min-width: 2.75rem;
+    padding: 0.55em 0.8em;
+  }
 }
 
 .lang-toggle a:hover { opacity: 1; }

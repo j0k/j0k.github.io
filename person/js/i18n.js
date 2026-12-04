@@ -37,19 +37,64 @@
       var l = el.getAttribute('data-lang');
       el.href = (location.pathname || '/') + '?lang=' + l + (location.hash || '');
       el.classList.toggle('active', l === lang);
+      el.setAttribute('aria-current', l === lang ? 'true' : 'false');
     });
   }
 
-  window.i18nReady = fetch('person/data/i18n/' + lang + '.json')
-    .then(function (r) { return r.json(); })
-    .then(function (data) {
-      window.i18n = data;
-      applyToDOM();
-      return data;
-    })
-    .catch(function () {
+  function loadLang(l) {
+    return fetch('person/data/i18n/' + l + '.json')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        window.i18n = data;
+        applyToDOM();
+        return data;
+      });
+  }
+
+  // Switch language in place: no reload, scroll position is kept.
+  window.setLang = function (l) {
+    if (l !== 'en' && l !== 'ru') return Promise.resolve();
+    if (l === lang) return Promise.resolve();
+
+    lang = l;
+    document.documentElement.lang = l;
+    document.querySelectorAll('.lang-option').forEach(function (el) {
+      var active = el.getAttribute('data-lang') === l;
+      el.classList.toggle('active', active);
+      el.setAttribute('aria-current', active ? 'true' : 'false');
+    });
+
+    var url = (location.pathname || '/') + '?lang=' + l + (location.hash || '');
+    try { history.replaceState(null, '', url); } catch (e) {}
+
+    var done = loadLang(l).catch(function () {
       window.i18n = {};
-      document.documentElement.lang = lang;
       return {};
     });
+    done.then(function () {
+      window.dispatchEvent(new CustomEvent('langchange', { detail: { lang: l } }));
+    });
+    return done;
+  };
+
+  function bindToggles() {
+    document.querySelectorAll('.lang-option').forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        window.setLang(el.getAttribute('data-lang'));
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindToggles);
+  } else {
+    bindToggles();
+  }
+
+  window.i18nReady = loadLang(lang).catch(function () {
+    window.i18n = {};
+    document.documentElement.lang = lang;
+    return {};
+  });
 })();
