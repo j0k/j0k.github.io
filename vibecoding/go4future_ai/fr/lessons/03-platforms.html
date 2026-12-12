@@ -67,7 +67,7 @@ machine.</p>
 <p><code>⌘ + Space</code>, tapez <code>Terminal</code>, Entrée. Ou Finder → Applications → Utilitaires →
 Terminal. Celui d'origine suffit ; iTerm2 seulement si vous l'utilisez déjà.</p>
 <p><strong>Windows</strong></p>
-<p>C'est ici que trois fenêtres différentes se confondent — et c'est la première
+<p>C'est ici que deux fenêtres semblables se confondent — et c'est la première
 raison pour laquelle l'installation « ne marche pas »  :</p>
 <div class="table-wrap"><table>
 <thead>
@@ -79,14 +79,9 @@ raison pour laquelle l'installation « ne marche pas »  :</p>
 </thead>
 <tbody>
 <tr>
-<td><strong>Windows Terminal</strong></td>
-<td>moderne, avec des onglets</td>
-<td>recommandé  : y ouvrent PowerShell et Ubuntu</td>
-</tr>
-<tr>
 <td><strong>PowerShell</strong></td>
 <td>fond bleu, invite <code>PS C:\&gt;</code></td>
-<td>c'est là que tourne <code>wsl --install</code></td>
+<td>c'est notre fenêtre aujourd'hui</td>
 </tr>
 <tr>
 <td><strong>cmd</strong></td>
@@ -97,21 +92,23 @@ raison pour laquelle l'installation « ne marche pas »  :</p>
 </table></div>
 <p>Comment l'ouvrir  :</p>
 <ol>
-<li>Clic droit sur le bouton Démarrer → <strong>Terminal</strong> (Windows 11) ou
-   <strong>Windows PowerShell (administrateur)</strong>.</li>
-<li>Ou <code>Win + X</code> — la même liste.</li>
-<li>Pas de Windows Terminal  ? Microsoft Store → « Windows Terminal », gratuit,
-   en un clic.</li>
+<li>Clic droit sur le bouton Démarrer → <strong>Windows PowerShell</strong>.</li>
+<li>Ou <code>Win + X</code> → <strong>Windows PowerShell</strong> ou <strong>Terminal</strong> (Windows 11).</li>
+<li>Dans Windows Terminal, ouvrez l'onglet <strong>PowerShell</strong>, pas Ubuntu.</li>
 </ol>
-<p>Deux étapes que l'on saute le plus souvent  :</p>
-<ul>
-<li><code>wsl --install</code> se lance <strong>en administrateur</strong>, sinon il refuse.</li>
-<li>Après le redémarrage, <strong>Ubuntu</strong> apparaît dans le menu Démarrer. Ouvrez-le,
-  pas PowerShell  : on installe OpenCode par la commande Linux, et dans Ubuntu
-  elle fonctionne telle quelle. Le premier lancement demande un identifiant et un
-  mot de passe — le mot de passe ne s'affiche pas pendant la saisie, c'est
-  normal, tapez et appuyez sur Entrée.</li>
-</ul>
+<p>Pour vérifier que la fenêtre est la bonne  : l'invite commence par <code>PS</code>, par
+exemple <code>PS C:\Users\Vous&gt;</code>. Si vous voyez juste <code>C:\&gt;</code>, c'est <code>cmd</code> —
+fermez-le et ouvrez PowerShell.</p>
+<blockquote>
+<p><strong>À propos de WSL.</strong> La documentation d'OpenCode donne WSL — Ubuntu dans
+Windows — comme première voie sous Windows. C'est la bonne voie si vous
+comptez travailler sous Windows sérieusement et durablement. À l'atelier, nous
+ne l'utilisons <strong>pas</strong>  : c'est une couche d'installation de plus, son propre
+système de fichiers et une demi-heure d'explication, alors que nous avons deux
+heures. Nous installons le binaire Windows ordinaire, qui fonctionne sans WSL.
+Vous reviendrez à WSL à la maison quand vous voudrez — le bas de cette page
+explique comment.</p>
+</blockquote>
 <p><strong>Linux</strong></p>
 <p><code>Ctrl + Alt + T</code> dans la plupart des distributions, ou « Terminal » dans le menu.</p>
 <p><strong>Comment coller les commandes</strong></p>
@@ -129,7 +126,7 @@ raison pour laquelle l'installation « ne marche pas »  :</p>
 <td><code>⌘ + V</code></td>
 </tr>
 <tr>
-<td>Windows Terminal, Ubuntu</td>
+<td>PowerShell, Ubuntu</td>
 <td>clic droit à la souris ou <code>Ctrl + Shift + V</code></td>
 </tr>
 </tbody>
@@ -154,21 +151,40 @@ sudo mv opencode /usr/local/bin/
 (AVX).</p>
 <hr />
 <h2 id="windows">Windows</h2>
-<p>Les gestionnaires de paquets Windows ne sont pas pris en charge pour OpenCode.
-Deux voies qui fonctionnent :</p>
-<p><strong>Voie 1 — WSL (recommandée) :</strong></p>
+<p>Les gestionnaires de paquets Windows ne sont pas pris en charge pour OpenCode,
+nous installons donc le binaire à la main. Cinq minutes, sans WSL.</p>
+<ol>
+<li>Téléchargez l'archive adaptée à votre architecture — le plus souvent x64  :
+   <a href="https://opencode.ai/update/api/latest/cli/opencode/opencode-windows-x64.zip">opencode-windows-x64.zip</a>.
+   Pour un portable ARM — <code>opencode-windows-arm64.zip</code>, pour un CPU ancien sans
+   AVX2 — <code>opencode-windows-x64-baseline.zip</code>.</li>
+<li>Décompressez dans <code>C:\tools\opencode</code> (créez le dossier vous-même).</li>
+<li>Ajoutez ce dossier au <code>PATH</code>  : « Paramètres » → recherchez « Variables
+   d'environnement » → « Modifier les variables d'environnement de votre
+   compte » → <code>Path</code> → « Modifier » → « Nouveau » → <code>C:\tools\opencode</code> → OK
+   dans toutes les fenêtres.</li>
+<li><strong>Fermez PowerShell et rouvrez-le</strong> — sinon le <code>PATH</code> n'est pas pris en compte.</li>
+<li>Vérifiez  :</li>
+</ol>
+<pre><code class="language-powershell">opencode --version
+</code></pre>
+<p>Si la commande est introuvable, c'est presque toujours l'un des deux  : la
+fenêtre n'a pas été rouverte, ou il y a une faute de frappe dans le <code>PATH</code>.
+Dites-le à l'intervenant, on règle ça sur place.</p>
+<h3 id="si-vous-voulez-vraiment-wsl">Si vous voulez vraiment WSL</h3>
+<p>Pas pour l'atelier — pour plus tard, quand vous travaillerez sous Windows en
+permanence. WSL, c'est Ubuntu dans Windows  : la même commande d'installation
+Linux, <code>bash</code>, <code>grep</code>, des chemins normaux. Le revers  : ses propres règles,
+gardez les fichiers dans Ubuntu (<code>~/projects</code>), pas sur le disque <code>C:</code>, sinon
+tout devient nettement plus lent.</p>
 <pre><code class="language-powershell">wsl --install
 </code></pre>
-<p>Redémarrez, ouvrez Ubuntu et faites l'installation comme sous Linux :</p>
+<p>À lancer <strong>en administrateur</strong>, puis redémarrer. Ubuntu apparaît dans le menu
+Démarrer ; le premier lancement demande un identifiant et un mot de passe (le
+mot de passe ne s'affiche pas pendant la saisie — c'est normal). Ensuite,
+l'installation comme sous Linux  :</p>
 <pre><code class="language-bash">curl -fsSL https://opencode.ai/v2/install | bash
 </code></pre>
-<p><strong>Voie 2 — binaire standalone :</strong></p>
-<ol>
-<li>Téléchargez <code>opencode-windows-x64.zip</code> depuis la page de téléchargement.</li>
-<li>Décompressez dans <code>C:\tools\opencode</code>.</li>
-<li>Ajoutez ce dossier au <code>PATH</code> (Paramètres → Variables d'environnement).</li>
-<li>Ouvrez PowerShell et vérifiez : <code>opencode --version</code>.</li>
-</ol>
 <hr />
 <h2 id="linux">Linux</h2>
 <pre><code class="language-bash">curl -fsSL https://opencode.ai/v2/install | bash
@@ -219,6 +235,7 @@ si vous avez besoin d'aide.</p>
 <h2 id="checklist">Checklist</h2>
 <ul>
 <li class="task"><span class="cb"></span>J'ai ouvert un terminal et je sais coller des commandes</li>
+<li class="task"><span class="cb"></span>Sous Windows, je distingue PowerShell de cmd (et nous ne touchons pas à WSL aujourd'hui)</li>
 <li class="task"><span class="cb"></span>Je connais ma plateforme et mon architecture</li>
 <li class="task"><span class="cb"></span>OpenCode est installé et répond à <code>--version</code></li>
 <li class="task"><span class="cb"></span>Je comprends où chercher le problème s'il ne démarre pas</li>
