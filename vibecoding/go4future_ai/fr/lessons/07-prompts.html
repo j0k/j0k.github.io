@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07. Deux voies : prompt et AGENTS.md · Vibecoding avec l'IA</title>
+<meta property="og:title" content="07. Deux voies : prompt et AGENTS.md · Vibecoding avec l'IA">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="side" id="sidenav">
+    <button type="button" class="navclose" aria-label="Fermer le menu">×</button>
+    <a class="brand" href="../../index.html"><b>Vibecoding avec l'IA</b><span>Go4Future · de l'idée à votre site</span></a>
+    <div class="ratio">17 leçons · pratique dès le premier jour</div>
+    <div class="group-title">Cours</div>
+    <a class="nav" href="../../index.html">Aperçu<small>Programme et règles</small></a>
+    <div class="group-title">Leçons</div>
+    <a class="nav" href="00-intro.html"><span class="num">00</span>Présentation<small>qui nous sommes, ce qu'on construit, comment ça marche</small></a>
+    <a class="nav" href="01-basics.html"><span class="num">01</span>Base : modèles, contexte, mémoire<small>comment le modèle pense et ce qu'il retient</small></a>
+    <a class="nav" href="02-install.html"><span class="num">02</span>Installer OpenCode et Snaper<small>deux outils, cinq minutes</small></a>
+    <a class="nav" href="03-platforms.html"><span class="num">03</span>Installation sur toute plateforme<small>macOS, Windows, Linux</small></a>
+    <a class="nav" href="04-snaper.html"><span class="num">04</span>Si l'installation échoue : Snaper<small>solution de repli via snaper.ru</small></a>
+    <a class="nav" href="05-goal.html"><span class="num">05</span>Objectif : un site vitrine<small>un premier projet présentable</small></a>
+    <a class="nav" href="06-git.html"><span class="num">06</span>Git : commits et retours<small>une assurance à chaque étape</small></a>
+    <a class="nav active" href="07-prompts.html"><span class="num">07</span>Deux voies : prompt et AGENTS.md<small>conversation et instruction</small></a>
+    <a class="nav" href="08-onefolder.html"><span class="num">08</span>Un dossier, un projet<small>pourquoi cette règle fait gagner des semaines</small></a>
+    <a class="nav" href="09-newline.html"><span class="num">09</span>Ctrl-J : nouvelle ligne<small>et pourquoi Shift+Entrée déçoit</small></a>
+    <a class="nav" href="10-tabs.html"><span class="num">10</span>Shift+Tab et Ctrl+Tab<small>agents, modèles, onglets</small></a>
+    <a class="nav" href="11-tables.html"><span class="num">11</span>Tableaux et prompts<small>de la structure plutôt qu'un mur de texte</small></a>
+    <a class="nav" href="12-sessions.html"><span class="num">12</span>Ctrl+P, session-id, reprise<small>comment reprendre le travail de la veille</small></a>
+    <a class="nav" href="13-build.html"><span class="num">13</span>Ajouter des éléments et lancer<small>modifier, lancer, vérifier dans le navigateur</small></a>
+    <a class="nav" href="14-yourproject.html"><span class="num">14</span>Du site d'entraînement au vôtre<small>site personnel et site de projet</small></a>
+    <a class="nav" href="15-tgbot.html"><span class="num">15</span>Bonus : un bot Telegram<small>parle comme vous et prend les rendez-vous</small></a>
+    <a class="nav" href="16-dating.html"><span class="num">16</span>Bonus : une app de rencontre<small>profils, matchs, messagerie</small></a>
+    <div class="group-title">Ressources</div>
+    <a class="nav" href="prompt.html">Le prompt de cette leçon<small>le texte que vous lisez</small></a>
+    <div class="foot">
+      <a href="../../index.html">← Tous les cours</a><br>
+      <a class="club" href="https://t.me/go4future_club" target="_blank" rel="noopener">Groupe du club sur Telegram →</a><br>
+      <a href="https://go4future.timepad.ru/event/4350158/" target="_blank" rel="noopener">Annonce sur Timepad →</a>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main>
+<div class="topbar">
+  <button type="button" class="navtoggle" id="navtoggle" aria-label="Menu" aria-controls="sidenav" aria-expanded="false"><span class="bars" aria-hidden="true">☰</span><span class="lbl">Menu</span></button>
+  <a class="home" href="../../index.html">← Vibecoding</a>
+  <span class="sep">·</span>
+  <span class="here">Vibecoding avec l'IA</span>
+  <span class="spacer"></span>
+  <button type="button" class="share" data-share="vibecoding/go4future_ai/fr/lessons/07-prompts.html" data-copied="Lien copié" title="Partager">Partager</button>
+  <a class="switch" href="../../lessons/07-prompts.html" title="Русский">RU</a>
+  <a class="switch" href="../../en/lessons/07-prompts.html" title="English">EN</a>
+</div>
+    <article>
+<h1 id="07-deux-voies-prompt-et-agentsmd">07. Deux voies : prompt et AGENTS.md</h1>
+<p><strong>15 minutes · la séance clé</strong></p>
+<hr />
+<h2 id="deux-facons-de-piloter-lagent">Deux façons de piloter l'agent</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Façon</th>
+<th>Quand l'utiliser</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prompt dans le terminal</strong></td>
+<td>tâche ponctuelle, modification, question</td>
+</tr>
+<tr>
+<td><strong>AGENTS.md</strong></td>
+<td>règles permanentes du projet, exigences récurrentes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le prompt est une conversation. <code>AGENTS.md</code> est une instruction lue
+automatiquement au début de chaque session.</p>
+<hr />
+<h2 id="facon-1-le-prompt-dans-le-terminal">Façon 1 : le prompt dans le terminal</h2>
+<p>Lancez OpenCode dans le dossier du projet et écrivez simplement la tâche :</p>
+<pre><code>Ajoute dans le bloc prestations une carte « Consultation » avec une description
+en deux lignes et un prix « à partir de 5000 ₽ ». Style : comme les autres cartes.
+</code></pre>
+<p>C'est ainsi que se font 80 % des modifications quotidiennes. Vite, sans fichiers
+superflus.</p>
+<hr />
+<h2 id="facon-2-agentsmd">Façon 2 : AGENTS.md</h2>
+<p>Créez à la racine du projet un fichier <code>AGENTS.md</code> :</p>
+<pre><code class="language-markdown"># Projet : site vitrine
+
+## Ce que c'est
+Un site vitrine d'une page. Un seul fichier index.html, styles intégrés.
+
+## Règles
+- Langue de l'interface : français.
+- Aucune bibliothèque, police ou CDN externe.
+- Version mobile obligatoire : à partir de 320px.
+- Pas de Lorem ipsum — uniquement du texte réel.
+
+## Commandes
+- Vérifier le site : ouvrir index.html dans le navigateur
+- Annuler les modifications : git checkout -- .
+
+## Ce qu'il ne faut pas faire
+- Ne pas créer package.json, d'étape de build ni de frameworks.
+- Ne pas renommer index.html.
+</code></pre>
+<p>Maintenant, l'agent connaît les règles <strong>avant</strong> que vous ne les répétiez. Et il
+ne proposera pas React là où un seul fichier HTML suffit.</p>
+<hr />
+<h2 id="pourquoi-cest-plus-important-que-les-prompts">Pourquoi c'est plus important que les prompts</h2>
+<p>Un prompt agit une fois. <code>AGENTS.md</code> — à chaque session, automatiquement, sans
+votre intervention.</p>
+<p>Ordre d'influence sur le résultat :</p>
+<pre><code>contexte et formulation  &gt;  vérification  &gt;  itérations  &gt;  modèle  &gt;  mots du prompt
+</code></pre>
+<p><code>AGENTS.md</code>, c'est justement « le contexte et la formulation ». La partie la plus
+forte.</p>
+<hr />
+<h2 id="regles-dun-bon-agentsmd">Règles d'un bon AGENTS.md</h2>
+<ul>
+<li><strong>Court.</strong> Pas plus de 40 lignes. Un fichier long est moins bien lu par
+  l'agent.</li>
+<li><strong>Vérifiable.</strong> « Écrivez du bon code » n'est pas une règle. « Version mobile
+  à partir de 320px » en est une.</li>
+<li><strong>Sans histoire.</strong> Pas « on a essayé React puis abandonné », mais « on
+  n'utilise pas de frameworks ».</li>
+</ul>
+<hr />
+<h2 id="checklist">Checklist</h2>
+<ul>
+<li class="task"><span class="cb"></span>Je comprends la différence entre un prompt et <code>AGENTS.md</code></li>
+<li class="task"><span class="cb"></span><code>AGENTS.md</code> a été créé dans le projet</li>
+<li class="task"><span class="cb"></span>Il ne dépasse pas 40 lignes et toutes les règles sont vérifiables</li>
+<li class="task"><span class="cb"></span>Après la création du fichier, l'agent a cessé de proposer des
+      technologies superflues</li>
+</ul>
+    </article>
+    <div class="pager"><a class="prev" href="06-git.html">← Git : commits et retours</a>
+      <a class="next" href="08-onefolder.html">Un dossier, un projet →</a></div>
+  </main>
+</div>
+<script>var DIST = { done: "sur" };</script>
+<script>
+(function () {
+  var SHARE_ORIGIN = "https://juri-konoplev.pro/vibecoding/";
+  document.querySelectorAll(".share").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var path = btn.getAttribute("data-share") || "";
+      var url = (location.protocol === "file:")
+        ? SHARE_ORIGIN + path
+        : location.origin + location.pathname + location.search + location.hash;
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = btn.getAttribute("data-copied") || "OK";
+        btn.classList.add("copied");
+        setTimeout(function () { btn.textContent = old; btn.classList.remove("copied"); }, 1600);
+      };
+      var fail = function () { window.prompt(btn.getAttribute("data-copied") || "", url); };
+      if (navigator.clipboard && (location.protocol !== "file:" || window.isSecureContext)) {
+        navigator.clipboard.writeText(url).then(done, fail);
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        ok ? done() : fail();
+      }
+    });
+  });
+
+  var side = document.getElementById("sidenav");
+  var toggle = document.getElementById("navtoggle");
+  var scrim = document.getElementById("scrim");
+  function setNav(open) {
+    if (!side || !toggle) return;
+    side.classList.toggle("open", open);
+    document.body.classList.toggle("nav-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (scrim) scrim.classList.toggle("show", open);
+  }
+  if (toggle && side) toggle.addEventListener("click", function () { setNav(!side.classList.contains("open")); });
+  if (scrim) scrim.addEventListener("click", function () { setNav(false); });
+  var closeBtn = side && side.querySelector(".navclose");
+  if (closeBtn) closeBtn.addEventListener("click", function () { setNav(false); });
+  document.querySelectorAll("#sidenav a").forEach(function (a) {
+    a.addEventListener("click", function () { setNav(false); });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setNav(false); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 1024) setNav(false); });
+
+  var boxes = document.querySelectorAll("li.task, .cb[data-task]");
+  if (!boxes.length) return;
+  var KEY = "g4f-course:" + location.pathname.split("/").slice(-2).join("/");
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+
+  var bar = document.createElement("div");
+  bar.className = "progress";
+  document.querySelector("article").prepend(bar);
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function render() {
+    var done = 0;
+    boxes.forEach(function (el) { if (el.classList.contains("done")) done++; });
+    var pct = Math.round(100 * done / boxes.length);
+    bar.innerHTML = "<span><b>" + done + "</b> " + DIST.done + " " + boxes.length +
+      " · " + pct + "%</span><i style=\"width:" + pct + "%\"></i>";
+  }
+  boxes.forEach(function (el, i) {
+    var id = "t" + i;
+    if (state[id]) el.classList.add("done");
+    el.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") return;
+      el.classList.toggle("done");
+      state[id] = el.classList.contains("done");
+      save(); render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05. Objectif : un site vitrine · Vibecoding avec l'IA</title>
+<meta property="og:title" content="05. Objectif : un site vitrine · Vibecoding avec l'IA">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="side" id="sidenav">
+    <button type="button" class="navclose" aria-label="Fermer le menu">×</button>
+    <a class="brand" href="../../index.html"><b>Vibecoding avec l'IA</b><span>Go4Future · de l'idée à votre site</span></a>
+    <div class="ratio">17 leçons · pratique dès le premier jour</div>
+    <div class="group-title">Cours</div>
+    <a class="nav" href="../../index.html">Aperçu<small>Programme et règles</small></a>
+    <div class="group-title">Leçons</div>
+    <a class="nav" href="00-intro.html"><span class="num">00</span>Présentation<small>qui nous sommes, ce qu'on construit, comment ça marche</small></a>
+    <a class="nav" href="01-basics.html"><span class="num">01</span>Base : modèles, contexte, mémoire<small>comment le modèle pense et ce qu'il retient</small></a>
+    <a class="nav" href="02-install.html"><span class="num">02</span>Installer OpenCode et Snaper<small>deux outils, cinq minutes</small></a>
+    <a class="nav" href="03-platforms.html"><span class="num">03</span>Installation sur toute plateforme<small>macOS, Windows, Linux</small></a>
+    <a class="nav" href="04-snaper.html"><span class="num">04</span>Si l'installation échoue : Snaper<small>solution de repli via snaper.ru</small></a>
+    <a class="nav active" href="05-goal.html"><span class="num">05</span>Objectif : un site vitrine<small>un premier projet présentable</small></a>
+    <a class="nav" href="06-git.html"><span class="num">06</span>Git : commits et retours<small>une assurance à chaque étape</small></a>
+    <a class="nav" href="07-prompts.html"><span class="num">07</span>Deux voies : prompt et AGENTS.md<small>conversation et instruction</small></a>
+    <a class="nav" href="08-onefolder.html"><span class="num">08</span>Un dossier, un projet<small>pourquoi cette règle fait gagner des semaines</small></a>
+    <a class="nav" href="09-newline.html"><span class="num">09</span>Ctrl-J : nouvelle ligne<small>et pourquoi Shift+Entrée déçoit</small></a>
+    <a class="nav" href="10-tabs.html"><span class="num">10</span>Shift+Tab et Ctrl+Tab<small>agents, modèles, onglets</small></a>
+    <a class="nav" href="11-tables.html"><span class="num">11</span>Tableaux et prompts<small>de la structure plutôt qu'un mur de texte</small></a>
+    <a class="nav" href="12-sessions.html"><span class="num">12</span>Ctrl+P, session-id, reprise<small>comment reprendre le travail de la veille</small></a>
+    <a class="nav" href="13-build.html"><span class="num">13</span>Ajouter des éléments et lancer<small>modifier, lancer, vérifier dans le navigateur</small></a>
+    <a class="nav" href="14-yourproject.html"><span class="num">14</span>Du site d'entraînement au vôtre<small>site personnel et site de projet</small></a>
+    <a class="nav" href="15-tgbot.html"><span class="num">15</span>Bonus : un bot Telegram<small>parle comme vous et prend les rendez-vous</small></a>
+    <a class="nav" href="16-dating.html"><span class="num">16</span>Bonus : une app de rencontre<small>profils, matchs, messagerie</small></a>
+    <div class="group-title">Ressources</div>
+    <a class="nav" href="prompt.html">Le prompt de cette leçon<small>le texte que vous lisez</small></a>
+    <div class="foot">
+      <a href="../../index.html">← Tous les cours</a><br>
+      <a class="club" href="https://t.me/go4future_club" target="_blank" rel="noopener">Groupe du club sur Telegram →</a><br>
+      <a href="https://go4future.timepad.ru/event/4350158/" target="_blank" rel="noopener">Annonce sur Timepad →</a>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main>
+<div class="topbar">
+  <button type="button" class="navtoggle" id="navtoggle" aria-label="Menu" aria-controls="sidenav" aria-expanded="false"><span class="bars" aria-hidden="true">☰</span><span class="lbl">Menu</span></button>
+  <a class="home" href="../../index.html">← Vibecoding</a>
+  <span class="sep">·</span>
+  <span class="here">Vibecoding avec l'IA</span>
+  <span class="spacer"></span>
+  <button type="button" class="share" data-share="vibecoding/go4future_ai/fr/lessons/05-goal.html" data-copied="Lien copié" title="Partager">Partager</button>
+  <a class="switch" href="../../lessons/05-goal.html" title="Русский">RU</a>
+  <a class="switch" href="../../en/lessons/05-goal.html" title="English">EN</a>
+</div>
+    <article>
+<h1 id="05-objectif-un-site-vitrine">05. Objectif : un site vitrine</h1>
+<p><strong>5 minutes · formulation de la tâche</strong></p>
+<hr />
+<h2 id="pourquoi-un-site-precisement">Pourquoi un site précisément</h2>
+<p>Le premier projet doit être :</p>
+<ul>
+<li><strong>visible</strong> — il s'ouvre dans le navigateur, le résultat est évident ;</li>
+<li><strong>simple</strong> — une seule page, sans base de données ni authentification ;</li>
+<li><strong>utile</strong> — on peut s'en servir, pas seulement le montrer dans un chat ;</li>
+<li><strong>sans risque</strong> — s'il casse, rien n'est perdu.</li>
+</ul>
+<p>Un site vitrine remplit ces quatre points. C'est le premier projet idéal.</p>
+<hr />
+<h2 id="ce-quil-doit-y-avoir-sur-la-vitrine">Ce qu'il doit y avoir sur la vitrine</h2>
+<p>L'ensemble minimal qui rend la page sensée :</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bloc</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nom et ce que vous faites</td>
+<td>que l'on comprenne en 3 secondes qui vous êtes</td>
+</tr>
+<tr>
+<td>Prestations ou sujets</td>
+<td>ce qu'on peut commander ou vous demander</td>
+</tr>
+<tr>
+<td>Contacts</td>
+<td>comment vous joindre</td>
+</tr>
+<tr>
+<td>Expérience ou cas</td>
+<td>pourquoi on peut vous faire confiance</td>
+</tr>
+</tbody>
+</table></div>
+<p>C'est tout. Rien de plus n'est nécessaire pour la première séance. L'esthétique —
+plus tard, d'abord la structure.</p>
+<hr />
+<h2 id="formulation-de-la-tache-a-lagent">Formulation de la tâche à l'agent</h2>
+<p>Mauvais :</p>
+<pre><code>Fais-moi un beau site
+</code></pre>
+<p>Bon :</p>
+<pre><code>Crée un site vitrine d'une page dans le dossier ~/edu/my-site.
+Un seul fichier index.html, styles à l'intérieur, sans bibliothèques externes.
+Blocs : nom et métier, 3 prestations, contacts, un court bloc « à propos de moi ».
+En français, style minimaliste et sobre, police système.
+</code></pre>
+<p>La différence tient à la vérifiabilité. La seconde requête peut être acceptée ou
+refusée sur des signes concrets, la première — seulement sur « ça me plaît / ça
+ne me plaît pas ».</p>
+<hr />
+<h2 id="critere-de-reussite">Critère de réussite</h2>
+<p>Le site est prêt si :</p>
+<ul>
+<li class="task"><span class="cb"></span>Le fichier <code>index.html</code> existe dans le dossier du projet</li>
+<li class="task"><span class="cb"></span>Il s'ouvre par un double clic dans le navigateur</li>
+<li class="task"><span class="cb"></span>Les quatre blocs sont visibles</li>
+<li class="task"><span class="cb"></span>Il n'y a pas de liens externes vers des bibliothèques ou des polices</li>
+<li class="task"><span class="cb"></span>Le texte est en russe et sans faux-texte du type « Lorem ipsum »</li>
+</ul>
+<hr />
+<h2 id="checklist">Checklist</h2>
+<ul>
+<li class="task"><span class="cb"></span>Je comprends pourquoi le premier projet est un site, pas une application</li>
+<li class="task"><span class="cb"></span>Je connais les quatre blocs obligatoires</li>
+<li class="task"><span class="cb"></span>Je sais reformuler « fais quelque chose de beau » en une tâche vérifiable</li>
+</ul>
+    </article>
+    <div class="pager"><a class="prev" href="04-snaper.html">← Si l'installation échoue : Snaper</a>
+      <a class="next" href="06-git.html">Git : commits et retours →</a></div>
+  </main>
+</div>
+<script>var DIST = { done: "sur" };</script>
+<script>
+(function () {
+  var SHARE_ORIGIN = "https://juri-konoplev.pro/vibecoding/";
+  document.querySelectorAll(".share").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var path = btn.getAttribute("data-share") || "";
+      var url = (location.protocol === "file:")
+        ? SHARE_ORIGIN + path
+        : location.origin + location.pathname + location.search + location.hash;
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = btn.getAttribute("data-copied") || "OK";
+        btn.classList.add("copied");
+        setTimeout(function () { btn.textContent = old; btn.classList.remove("copied"); }, 1600);
+      };
+      var fail = function () { window.prompt(btn.getAttribute("data-copied") || "", url); };
+      if (navigator.clipboard && (location.protocol !== "file:" || window.isSecureContext)) {
+        navigator.clipboard.writeText(url).then(done, fail);
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        ok ? done() : fail();
+      }
+    });
+  });
+
+  var side = document.getElementById("sidenav");
+  var toggle = document.getElementById("navtoggle");
+  var scrim = document.getElementById("scrim");
+  function setNav(open) {
+    if (!side || !toggle) return;
+    side.classList.toggle("open", open);
+    document.body.classList.toggle("nav-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (scrim) scrim.classList.toggle("show", open);
+  }
+  if (toggle && side) toggle.addEventListener("click", function () { setNav(!side.classList.contains("open")); });
+  if (scrim) scrim.addEventListener("click", function () { setNav(false); });
+  var closeBtn = side && side.querySelector(".navclose");
+  if (closeBtn) closeBtn.addEventListener("click", function () { setNav(false); });
+  document.querySelectorAll("#sidenav a").forEach(function (a) {
+    a.addEventListener("click", function () { setNav(false); });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setNav(false); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 1024) setNav(false); });
+
+  var boxes = document.querySelectorAll("li.task, .cb[data-task]");
+  if (!boxes.length) return;
+  var KEY = "g4f-course:" + location.pathname.split("/").slice(-2).join("/");
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+
+  var bar = document.createElement("div");
+  bar.className = "progress";
+  document.querySelector("article").prepend(bar);
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function render() {
+    var done = 0;
+    boxes.forEach(function (el) { if (el.classList.contains("done")) done++; });
+    var pct = Math.round(100 * done / boxes.length);
+    bar.innerHTML = "<span><b>" + done + "</b> " + DIST.done + " " + boxes.length +
+      " · " + pct + "%</span><i style=\"width:" + pct + "%\"></i>";
+  }
+  boxes.forEach(function (el, i) {
+    var id = "t" + i;
+    if (state[id]) el.classList.add("done");
+    el.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") return;
+      el.classList.toggle("done");
+      state[id] = el.classList.contains("done");
+      save(); render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

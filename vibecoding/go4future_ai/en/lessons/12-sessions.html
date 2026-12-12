@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12. Ctrl+P, session-id, continuation · Vibecoding with AI</title>
+<meta property="og:title" content="12. Ctrl+P, session-id, continuation · Vibecoding with AI">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="side" id="sidenav">
+    <button type="button" class="navclose" aria-label="Close menu">×</button>
+    <a class="brand" href="../../index.html"><b>Vibecoding with AI</b><span>Go4Future · from idea to your own site</span></a>
+    <div class="ratio">17 lessons · practice from day one</div>
+    <div class="group-title">Course</div>
+    <a class="nav" href="../../index.html">Overview<small>Program and rules</small></a>
+    <div class="group-title">Lessons</div>
+    <a class="nav" href="00-intro.html"><span class="num">00</span>Introduction<small>who we are, what we build, how the lesson works</small></a>
+    <a class="nav" href="01-basics.html"><span class="num">01</span>Basics: models, context, memory<small>how the model thinks and what it remembers</small></a>
+    <a class="nav" href="02-install.html"><span class="num">02</span>Install OpenCode and Snaper<small>two tools, five minutes</small></a>
+    <a class="nav" href="03-platforms.html"><span class="num">03</span>Install on any platform<small>macOS, Windows, Linux</small></a>
+    <a class="nav" href="04-snaper.html"><span class="num">04</span>If install fails: Snaper<small>fallback via snaper.ru</small></a>
+    <a class="nav" href="05-goal.html"><span class="num">05</span>Goal: a one-page site<small>a first project worth showing</small></a>
+    <a class="nav" href="06-git.html"><span class="num">06</span>Git: commits and rollbacks<small>insurance for every step</small></a>
+    <a class="nav" href="07-prompts.html"><span class="num">07</span>Two ways: prompt and AGENTS.md<small>conversation and instruction</small></a>
+    <a class="nav" href="08-onefolder.html"><span class="num">08</span>One folder, one project<small>why this rule saves weeks</small></a>
+    <a class="nav" href="09-newline.html"><span class="num">09</span>Ctrl-J: new line<small>and why Shift+Enter lets you down</small></a>
+    <a class="nav" href="10-tabs.html"><span class="num">10</span>Shift+Tab and Ctrl+Tab<small>agents, models, tabs</small></a>
+    <a class="nav" href="11-tables.html"><span class="num">11</span>Tables and prompts for them<small>structure instead of a wall of text</small></a>
+    <a class="nav active" href="12-sessions.html"><span class="num">12</span>Ctrl+P, session-id, resume<small>how to return to yesterday's work</small></a>
+    <a class="nav" href="13-build.html"><span class="num">13</span>Add elements and run locally<small>edit, run, check in the browser</small></a>
+    <a class="nav" href="14-yourproject.html"><span class="num">14</span>From the training site to yours<small>personal site and project site</small></a>
+    <a class="nav" href="15-tgbot.html"><span class="num">15</span>Bonus: a Telegram bot<small>talks like you and books meetings</small></a>
+    <a class="nav" href="16-dating.html"><span class="num">16</span>Bonus: a dating app<small>profiles, matches, messaging</small></a>
+    <div class="group-title">Materials</div>
+    <a class="nav" href="prompt.html">This lesson's prompt<small>the very text you are reading</small></a>
+    <div class="foot">
+      <a href="../../index.html">← All courses</a><br>
+      <a class="club" href="https://t.me/go4future_club" target="_blank" rel="noopener">Club group on Telegram →</a><br>
+      <a href="https://go4future.timepad.ru/event/4350158/" target="_blank" rel="noopener">Event on Timepad →</a>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main>
+<div class="topbar">
+  <button type="button" class="navtoggle" id="navtoggle" aria-label="Menu" aria-controls="sidenav" aria-expanded="false"><span class="bars" aria-hidden="true">☰</span><span class="lbl">Menu</span></button>
+  <a class="home" href="../../index.html">← Vibecoding</a>
+  <span class="sep">·</span>
+  <span class="here">Vibecoding with AI</span>
+  <span class="spacer"></span>
+  <button type="button" class="share" data-share="vibecoding/go4future_ai/en/lessons/12-sessions.html" data-copied="Link copied" title="Share">Share</button>
+  <a class="switch" href="../../lessons/12-sessions.html" title="Русский">RU</a>
+  <a class="switch" href="../../fr/lessons/12-sessions.html" title="Français">FR</a>
+</div>
+    <article>
+<h1 id="12-ctrlp-session-id-continuation">12. Ctrl+P, session-id, continuation</h1>
+<p><strong>10 minutes · how to get back to work</strong></p>
+<hr />
+<h2 id="ctrlp-everything-in-one-place"><code>Ctrl+P</code> — everything in one place</h2>
+<p><code>Ctrl+P</code> opens the list of commands and sessions. From there you can:</p>
+<ul>
+<li>go to another session;</li>
+<li>find a command you forgot;</li>
+<li>look at the settings.</li>
+</ul>
+<p>This is your OpenCode "map" if something got lost.</p>
+<hr />
+<h2 id="what-a-session-is">What a session is</h2>
+<p>A session is one working context. A new task — a new session.</p>
+<p>A good habit: <strong>one task — one session.</strong> Mixing "making a site"
+and "fixing the bot" in one session is a direct path to confusion.</p>
+<hr />
+<h2 id="session-id-how-to-find-your-session">session-id: how to find your session</h2>
+<p>Every session has an identifier. It's needed to:</p>
+<ul>
+<li>return to it later;</li>
+<li>ask for help by naming a specific session;</li>
+<li>hand the work over to another person.</li>
+</ul>
+<p>You can find it via <code>Ctrl+P</code> (the session list) or with the command:</p>
+<pre><code class="language-bash">opencode debug paths
+</code></pre>
+<p>and the path to the session database will tell you where they are stored.</p>
+<hr />
+<h2 id="how-to-continue-a-past-session">How to continue a past session</h2>
+<ol>
+<li><code>Ctrl+P</code>.</li>
+<li>Choose a session from the list.</li>
+<li>Continue from where you stopped: the context is preserved.</li>
+</ol>
+<p>If the session has become too long and the agent "drifted" — don't heroically
+continue, but <strong>start a new one</strong> and move the important things into <code>AGENTS.md</code>.</p>
+<hr />
+<h2 id="when-to-start-a-new-session">When to start a new session</h2>
+<p>Signs it's time:</p>
+<ul>
+<li>the agent repeats the same mistake;</li>
+<li>you no longer remember what was said ten messages ago;</li>
+<li>the task has changed ("now let's talk about the bot").</li>
+</ul>
+<p>Rule: <strong>a new goal — a new session.</strong></p>
+<hr />
+<h2 id="checklist">Checklist</h2>
+<ul>
+<li class="task"><span class="cb"></span>I can open <code>Ctrl+P</code> and find a session</li>
+<li class="task"><span class="cb"></span>I know where to get the session-id</li>
+<li class="task"><span class="cb"></span>I understand when to continue a session and when to start a new one</li>
+</ul>
+    </article>
+    <div class="pager"><a class="prev" href="11-tables.html">← Tables and prompts for them</a>
+      <a class="next" href="13-build.html">Add elements and run locally →</a></div>
+  </main>
+</div>
+<script>var DIST = { done: "of" };</script>
+<script>
+(function () {
+  var SHARE_ORIGIN = "https://juri-konoplev.pro/vibecoding/";
+  document.querySelectorAll(".share").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var path = btn.getAttribute("data-share") || "";
+      var url = (location.protocol === "file:")
+        ? SHARE_ORIGIN + path
+        : location.origin + location.pathname + location.search + location.hash;
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = btn.getAttribute("data-copied") || "OK";
+        btn.classList.add("copied");
+        setTimeout(function () { btn.textContent = old; btn.classList.remove("copied"); }, 1600);
+      };
+      var fail = function () { window.prompt(btn.getAttribute("data-copied") || "", url); };
+      if (navigator.clipboard && (location.protocol !== "file:" || window.isSecureContext)) {
+        navigator.clipboard.writeText(url).then(done, fail);
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        ok ? done() : fail();
+      }
+    });
+  });
+
+  var side = document.getElementById("sidenav");
+  var toggle = document.getElementById("navtoggle");
+  var scrim = document.getElementById("scrim");
+  function setNav(open) {
+    if (!side || !toggle) return;
+    side.classList.toggle("open", open);
+    document.body.classList.toggle("nav-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (scrim) scrim.classList.toggle("show", open);
+  }
+  if (toggle && side) toggle.addEventListener("click", function () { setNav(!side.classList.contains("open")); });
+  if (scrim) scrim.addEventListener("click", function () { setNav(false); });
+  var closeBtn = side && side.querySelector(".navclose");
+  if (closeBtn) closeBtn.addEventListener("click", function () { setNav(false); });
+  document.querySelectorAll("#sidenav a").forEach(function (a) {
+    a.addEventListener("click", function () { setNav(false); });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setNav(false); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 1024) setNav(false); });
+
+  var boxes = document.querySelectorAll("li.task, .cb[data-task]");
+  if (!boxes.length) return;
+  var KEY = "g4f-course:" + location.pathname.split("/").slice(-2).join("/");
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+
+  var bar = document.createElement("div");
+  bar.className = "progress";
+  document.querySelector("article").prepend(bar);
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function render() {
+    var done = 0;
+    boxes.forEach(function (el) { if (el.classList.contains("done")) done++; });
+    var pct = Math.round(100 * done / boxes.length);
+    bar.innerHTML = "<span><b>" + done + "</b> " + DIST.done + " " + boxes.length +
+      " · " + pct + "%</span><i style=\"width:" + pct + "%\"></i>";
+  }
+  boxes.forEach(function (el, i) {
+    var id = "t" + i;
+    if (state[id]) el.classList.add("done");
+    el.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") return;
+      el.classList.toggle("done");
+      state[id] = el.classList.contains("done");
+      save(); render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

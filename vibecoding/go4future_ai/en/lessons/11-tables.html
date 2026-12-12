@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11. Tables and prompts for them · Vibecoding with AI</title>
+<meta property="og:title" content="11. Tables and prompts for them · Vibecoding with AI">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="side" id="sidenav">
+    <button type="button" class="navclose" aria-label="Close menu">×</button>
+    <a class="brand" href="../../index.html"><b>Vibecoding with AI</b><span>Go4Future · from idea to your own site</span></a>
+    <div class="ratio">17 lessons · practice from day one</div>
+    <div class="group-title">Course</div>
+    <a class="nav" href="../../index.html">Overview<small>Program and rules</small></a>
+    <div class="group-title">Lessons</div>
+    <a class="nav" href="00-intro.html"><span class="num">00</span>Introduction<small>who we are, what we build, how the lesson works</small></a>
+    <a class="nav" href="01-basics.html"><span class="num">01</span>Basics: models, context, memory<small>how the model thinks and what it remembers</small></a>
+    <a class="nav" href="02-install.html"><span class="num">02</span>Install OpenCode and Snaper<small>two tools, five minutes</small></a>
+    <a class="nav" href="03-platforms.html"><span class="num">03</span>Install on any platform<small>macOS, Windows, Linux</small></a>
+    <a class="nav" href="04-snaper.html"><span class="num">04</span>If install fails: Snaper<small>fallback via snaper.ru</small></a>
+    <a class="nav" href="05-goal.html"><span class="num">05</span>Goal: a one-page site<small>a first project worth showing</small></a>
+    <a class="nav" href="06-git.html"><span class="num">06</span>Git: commits and rollbacks<small>insurance for every step</small></a>
+    <a class="nav" href="07-prompts.html"><span class="num">07</span>Two ways: prompt and AGENTS.md<small>conversation and instruction</small></a>
+    <a class="nav" href="08-onefolder.html"><span class="num">08</span>One folder, one project<small>why this rule saves weeks</small></a>
+    <a class="nav" href="09-newline.html"><span class="num">09</span>Ctrl-J: new line<small>and why Shift+Enter lets you down</small></a>
+    <a class="nav" href="10-tabs.html"><span class="num">10</span>Shift+Tab and Ctrl+Tab<small>agents, models, tabs</small></a>
+    <a class="nav active" href="11-tables.html"><span class="num">11</span>Tables and prompts for them<small>structure instead of a wall of text</small></a>
+    <a class="nav" href="12-sessions.html"><span class="num">12</span>Ctrl+P, session-id, resume<small>how to return to yesterday's work</small></a>
+    <a class="nav" href="13-build.html"><span class="num">13</span>Add elements and run locally<small>edit, run, check in the browser</small></a>
+    <a class="nav" href="14-yourproject.html"><span class="num">14</span>From the training site to yours<small>personal site and project site</small></a>
+    <a class="nav" href="15-tgbot.html"><span class="num">15</span>Bonus: a Telegram bot<small>talks like you and books meetings</small></a>
+    <a class="nav" href="16-dating.html"><span class="num">16</span>Bonus: a dating app<small>profiles, matches, messaging</small></a>
+    <div class="group-title">Materials</div>
+    <a class="nav" href="prompt.html">This lesson's prompt<small>the very text you are reading</small></a>
+    <div class="foot">
+      <a href="../../index.html">← All courses</a><br>
+      <a class="club" href="https://t.me/go4future_club" target="_blank" rel="noopener">Club group on Telegram →</a><br>
+      <a href="https://go4future.timepad.ru/event/4350158/" target="_blank" rel="noopener">Event on Timepad →</a>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main>
+<div class="topbar">
+  <button type="button" class="navtoggle" id="navtoggle" aria-label="Menu" aria-controls="sidenav" aria-expanded="false"><span class="bars" aria-hidden="true">☰</span><span class="lbl">Menu</span></button>
+  <a class="home" href="../../index.html">← Vibecoding</a>
+  <span class="sep">·</span>
+  <span class="here">Vibecoding with AI</span>
+  <span class="spacer"></span>
+  <button type="button" class="share" data-share="vibecoding/go4future_ai/en/lessons/11-tables.html" data-copied="Link copied" title="Share">Share</button>
+  <a class="switch" href="../../lessons/11-tables.html" title="Русский">RU</a>
+  <a class="switch" href="../../fr/lessons/11-tables.html" title="Français">FR</a>
+</div>
+    <article>
+<h1 id="11-tables-and-prompts-for-them">11. Tables and prompts for them</h1>
+<p><strong>10 minutes · structure instead of a wall of text</strong></p>
+<hr />
+<h2 id="why-tables">Why tables</h2>
+<p>The agent likes to produce long text. It's inconvenient to read, and
+impossible to compare. A table solves both tasks: the structure is visible and it's easy to compare.</p>
+<p>Tables are useful when you need to:</p>
+<ul>
+<li>compare options (models, prices, approaches);</li>
+<li>show a plan step by step;</li>
+<li>put requirements into a checklist;</li>
+<li>break down services or pricing plans.</li>
+</ul>
+<hr />
+<h2 id="prompt-comparing-options">Prompt: comparing options</h2>
+<pre><code>Compare in a table three ways to make a site:
+static HTML, a Python generator, a ready-made builder.
+Columns: way, launch speed, maintenance complexity, when to choose it.
+No more than 4 rows and 4 columns. Without intros or conclusions.
+</code></pre>
+<hr />
+<h2 id="prompt-a-work-plan">Prompt: a work plan</h2>
+<pre><code>Make a plan table: step, what we do, result, how we check it.
+Five steps, each no longer than 15 minutes. No explanations after the table.
+</code></pre>
+<hr />
+<h2 id="prompt-services-and-prices">Prompt: services and prices</h2>
+<pre><code>Make a services table: name, what's included, timeframe, price.
+Three services. Leave the price as a placeholder &quot;___ ₽&quot;, I'll fill it in myself.
+</code></pre>
+<hr />
+<h2 id="why-this-works">Why this works</h2>
+<p>You define the <strong>columns</strong> in advance. The agent can't "spread its thought" — the structure
+limits the shape of the answer.</p>
+<p>Rule: <strong>if you'll have to compare the answer — ask for a table right away.</strong></p>
+<hr />
+<h2 id="how-a-table-ends-up-in-markdown">How a table ends up in markdown</h2>
+<p>In markdown a table is written like this:</p>
+<pre><code class="language-markdown">| Approach | Speed | When to choose |
+| --- | --- | --- |
+| HTML | immediately | one-page site, landing |
+| Generator | one evening | many pages |
+</code></pre>
+<p>The agent will generate it itself if you write "make a table".</p>
+<hr />
+<h2 id="checklist">Checklist</h2>
+<ul>
+<li class="task"><span class="cb"></span>I understand when a table is better than text</li>
+<li class="task"><span class="cb"></span>I can set the columns in a prompt</li>
+<li class="task"><span class="cb"></span>I got at least one table from the agent and put it into the project</li>
+</ul>
+    </article>
+    <div class="pager"><a class="prev" href="10-tabs.html">← Shift+Tab and Ctrl+Tab</a>
+      <a class="next" href="12-sessions.html">Ctrl+P, session-id, resume →</a></div>
+  </main>
+</div>
+<script>var DIST = { done: "of" };</script>
+<script>
+(function () {
+  var SHARE_ORIGIN = "https://juri-konoplev.pro/vibecoding/";
+  document.querySelectorAll(".share").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var path = btn.getAttribute("data-share") || "";
+      var url = (location.protocol === "file:")
+        ? SHARE_ORIGIN + path
+        : location.origin + location.pathname + location.search + location.hash;
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = btn.getAttribute("data-copied") || "OK";
+        btn.classList.add("copied");
+        setTimeout(function () { btn.textContent = old; btn.classList.remove("copied"); }, 1600);
+      };
+      var fail = function () { window.prompt(btn.getAttribute("data-copied") || "", url); };
+      if (navigator.clipboard && (location.protocol !== "file:" || window.isSecureContext)) {
+        navigator.clipboard.writeText(url).then(done, fail);
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        ok ? done() : fail();
+      }
+    });
+  });
+
+  var side = document.getElementById("sidenav");
+  var toggle = document.getElementById("navtoggle");
+  var scrim = document.getElementById("scrim");
+  function setNav(open) {
+    if (!side || !toggle) return;
+    side.classList.toggle("open", open);
+    document.body.classList.toggle("nav-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (scrim) scrim.classList.toggle("show", open);
+  }
+  if (toggle && side) toggle.addEventListener("click", function () { setNav(!side.classList.contains("open")); });
+  if (scrim) scrim.addEventListener("click", function () { setNav(false); });
+  var closeBtn = side && side.querySelector(".navclose");
+  if (closeBtn) closeBtn.addEventListener("click", function () { setNav(false); });
+  document.querySelectorAll("#sidenav a").forEach(function (a) {
+    a.addEventListener("click", function () { setNav(false); });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setNav(false); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 1024) setNav(false); });
+
+  var boxes = document.querySelectorAll("li.task, .cb[data-task]");
+  if (!boxes.length) return;
+  var KEY = "g4f-course:" + location.pathname.split("/").slice(-2).join("/");
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+
+  var bar = document.createElement("div");
+  bar.className = "progress";
+  document.querySelector("article").prepend(bar);
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function render() {
+    var done = 0;
+    boxes.forEach(function (el) { if (el.classList.contains("done")) done++; });
+    var pct = Math.round(100 * done / boxes.length);
+    bar.innerHTML = "<span><b>" + done + "</b> " + DIST.done + " " + boxes.length +
+      " · " + pct + "%</span><i style=\"width:" + pct + "%\"></i>";
+  }
+  boxes.forEach(function (el, i) {
+    var id = "t" + i;
+    if (state[id]) el.classList.add("done");
+    el.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") return;
+      el.classList.toggle("done");
+      state[id] = el.classList.contains("done");
+      save(); render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

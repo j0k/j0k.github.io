@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le prompt de cette leçon · Vibecoding avec l'IA</title>
+<meta property="og:title" content="Le prompt de cette leçon · Vibecoding avec l'IA">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="side" id="sidenav">
+    <button type="button" class="navclose" aria-label="Fermer le menu">×</button>
+    <a class="brand" href="../../index.html"><b>Vibecoding avec l'IA</b><span>Go4Future · de l'idée à votre site</span></a>
+    <div class="ratio">17 leçons · pratique dès le premier jour</div>
+    <div class="group-title">Cours</div>
+    <a class="nav" href="../../index.html">Aperçu<small>Programme et règles</small></a>
+    <div class="group-title">Leçons</div>
+    <a class="nav" href="00-intro.html"><span class="num">00</span>Présentation<small>qui nous sommes, ce qu'on construit, comment ça marche</small></a>
+    <a class="nav" href="01-basics.html"><span class="num">01</span>Base : modèles, contexte, mémoire<small>comment le modèle pense et ce qu'il retient</small></a>
+    <a class="nav" href="02-install.html"><span class="num">02</span>Installer OpenCode et Snaper<small>deux outils, cinq minutes</small></a>
+    <a class="nav" href="03-platforms.html"><span class="num">03</span>Installation sur toute plateforme<small>macOS, Windows, Linux</small></a>
+    <a class="nav" href="04-snaper.html"><span class="num">04</span>Si l'installation échoue : Snaper<small>solution de repli via snaper.ru</small></a>
+    <a class="nav" href="05-goal.html"><span class="num">05</span>Objectif : un site vitrine<small>un premier projet présentable</small></a>
+    <a class="nav" href="06-git.html"><span class="num">06</span>Git : commits et retours<small>une assurance à chaque étape</small></a>
+    <a class="nav" href="07-prompts.html"><span class="num">07</span>Deux voies : prompt et AGENTS.md<small>conversation et instruction</small></a>
+    <a class="nav" href="08-onefolder.html"><span class="num">08</span>Un dossier, un projet<small>pourquoi cette règle fait gagner des semaines</small></a>
+    <a class="nav" href="09-newline.html"><span class="num">09</span>Ctrl-J : nouvelle ligne<small>et pourquoi Shift+Entrée déçoit</small></a>
+    <a class="nav" href="10-tabs.html"><span class="num">10</span>Shift+Tab et Ctrl+Tab<small>agents, modèles, onglets</small></a>
+    <a class="nav" href="11-tables.html"><span class="num">11</span>Tableaux et prompts<small>de la structure plutôt qu'un mur de texte</small></a>
+    <a class="nav" href="12-sessions.html"><span class="num">12</span>Ctrl+P, session-id, reprise<small>comment reprendre le travail de la veille</small></a>
+    <a class="nav" href="13-build.html"><span class="num">13</span>Ajouter des éléments et lancer<small>modifier, lancer, vérifier dans le navigateur</small></a>
+    <a class="nav" href="14-yourproject.html"><span class="num">14</span>Du site d'entraînement au vôtre<small>site personnel et site de projet</small></a>
+    <a class="nav" href="15-tgbot.html"><span class="num">15</span>Bonus : un bot Telegram<small>parle comme vous et prend les rendez-vous</small></a>
+    <a class="nav" href="16-dating.html"><span class="num">16</span>Bonus : une app de rencontre<small>profils, matchs, messagerie</small></a>
+    <div class="group-title">Ressources</div>
+    <a class="nav active" href="prompt.html">Le prompt de cette leçon<small>le texte que vous lisez</small></a>
+    <div class="foot">
+      <a href="../../index.html">← Tous les cours</a><br>
+      <a class="club" href="https://t.me/go4future_club" target="_blank" rel="noopener">Groupe du club sur Telegram →</a><br>
+      <a href="https://go4future.timepad.ru/event/4350158/" target="_blank" rel="noopener">Annonce sur Timepad →</a>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main>
+<div class="topbar">
+  <button type="button" class="navtoggle" id="navtoggle" aria-label="Menu" aria-controls="sidenav" aria-expanded="false"><span class="bars" aria-hidden="true">☰</span><span class="lbl">Menu</span></button>
+  <a class="home" href="../../index.html">← Vibecoding</a>
+  <span class="sep">·</span>
+  <span class="here">Vibecoding avec l'IA</span>
+  <span class="spacer"></span>
+  <button type="button" class="share" data-share="vibecoding/go4future_ai/fr/lessons/prompt.html" data-copied="Lien copié" title="Partager">Partager</button>
+  <a class="switch" href="../../lessons/prompt.html" title="Русский">RU</a>
+  <a class="switch" href="../../en/lessons/prompt.html" title="English">EN</a>
+</div>
+    <article>
+<h1 id="le-prompt-de-cette-lecon">Le prompt de cette leçon</h1>
+<p>Le texte même à partir duquel ce cours a été assemblé. On peut le copier
+intégralement et reproduire la structure chez soi — ou le prendre comme modèle
+de la façon de formuler une tâche à l'agent.</p>
+<hr />
+<pre><code class="language-text">опиши курс новый https://juri-konoplev.pro/vibecoding/go4future_ai/
+в стиле opencode (такой же дизайн в плане)
+и у нас будет первое практическое занятие сегодня
+
+анонс мероприятия: https://go4future.timepad.ru/event/4350158/
+
+0. знакомство
+1. разбираем базу (модели, контекст, память проекта)
+2. ставим Opencode, Snaper (если кто-то использует Claude Code, gemini,
+   Cursor, Qoder, GigaCode, Codex и др. - ok)
+3. подробно как ставим на любую из платформ (предполагается что у всех
+   есть ноуты с собой)
+4. если проблемы с установкой opencode - ставим через Snaper (snaper.ru)
+5. цель создавать вначале сайт (относительно простой для себя),
+   например сайт визитку свою
+6. разработку вести так, чтобы инициировался гит локальный и делались
+   коммит и можно было откатываться
+7. разберем два способа: промптами в терминали и через agents.md,
+   пример простых agents.md
+8. тезис одна папка - один проект
+9. Opencode: переход на новую строку Ctrl-J
+   (Shift-Enter/Ctrl-Enter/Option-Enter) пробуем
+10. Opencode Shift-Tab/Ctrl-Tab
+11. Работа с таблицами, промпты для создания таблиц
+12. Opencode (ctrl-p), узнавание своей сессии session-id,
+    продолжение прошлой сессии
+13. Добавляем элементы на сайт, запускаем локально, смотрим изменения
+14. Далее с тренировочного сайта (который можно скачать как архив
+    с Agents.md) переходим к созданию уже не тренировочного сайта,
+    а своего личного и сайт своего проекта, своей истории
+* 15. Специальное задание: создание чат-бота в тг, который общается как ты
+    и например регистрирует на запись на встречу (выбирая время)
+    и консультирует по вопросам личной и экспертности и передает
+    информацию владельцу ИИ-ассистента (чат-бота), если есть вопросы.
+    Это отдельная задача, по которой мы не делаем заход, но есть все
+    материалы для нее и можем сделать заход (промпты например)
+* 16. Тоже самое - дейтинг-приложение
+
+на русском, английском, французском.
+удобно смотреть и на десктопе и на ноутбуке.
+</code></pre>
+<hr />
+<h2 id="ce-quil-faut-y-remarquer">Ce qu'il faut y remarquer</h2>
+<p>Ce prompt est un exemple de ce dont parle tout le cours. Il fonctionne parce
+que :</p>
+<ul>
+<li><strong>une structure est donnée</strong> — une liste numérotée, pas « fais quelque chose
+  de beau » ;</li>
+<li><strong>il y a des critères</strong> — « le même design », « en trois langues », « pratique
+  sur ordinateur fixe et portable » ;</li>
+<li><strong>il y a des limites</strong> — « pour les 15 et 16, on ne fait pas d'entrée en
+  matière » ;</li>
+<li><strong>la source est indiquée</strong> — un lien vers l'événement, pour récupérer le
+  contexte.</li>
+</ul>
+<p>Comparez avec « fais un site sur le vibecoding ». Le premier peut être vérifié,
+le second — seulement ressenti.</p>
+<hr />
+<h2 id="comment-reproduire">Comment reproduire</h2>
+<ol>
+<li>Copiez le texte ci-dessus dans le champ de saisie de l'agent.</li>
+<li>Remplacez les liens et les points par les vôtres.</li>
+<li>Conservez la structure : la numérotation, les critères, les limites.</li>
+<li>Enregistrez le résultat dans git — comme d'habitude.</li>
+</ol>
+    </article>
+    <div class="pager"></div>
+  </main>
+</div>
+<script>var DIST = { done: "sur" };</script>
+<script>
+(function () {
+  var SHARE_ORIGIN = "https://juri-konoplev.pro/vibecoding/";
+  document.querySelectorAll(".share").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var path = btn.getAttribute("data-share") || "";
+      var url = (location.protocol === "file:")
+        ? SHARE_ORIGIN + path
+        : location.origin + location.pathname + location.search + location.hash;
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = btn.getAttribute("data-copied") || "OK";
+        btn.classList.add("copied");
+        setTimeout(function () { btn.textContent = old; btn.classList.remove("copied"); }, 1600);
+      };
+      var fail = function () { window.prompt(btn.getAttribute("data-copied") || "", url); };
+      if (navigator.clipboard && (location.protocol !== "file:" || window.isSecureContext)) {
+        navigator.clipboard.writeText(url).then(done, fail);
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        ok ? done() : fail();
+      }
+    });
+  });
+
+  var side = document.getElementById("sidenav");
+  var toggle = document.getElementById("navtoggle");
+  var scrim = document.getElementById("scrim");
+  function setNav(open) {
+    if (!side || !toggle) return;
+    side.classList.toggle("open", open);
+    document.body.classList.toggle("nav-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (scrim) scrim.classList.toggle("show", open);
+  }
+  if (toggle && side) toggle.addEventListener("click", function () { setNav(!side.classList.contains("open")); });
+  if (scrim) scrim.addEventListener("click", function () { setNav(false); });
+  var closeBtn = side && side.querySelector(".navclose");
+  if (closeBtn) closeBtn.addEventListener("click", function () { setNav(false); });
+  document.querySelectorAll("#sidenav a").forEach(function (a) {
+    a.addEventListener("click", function () { setNav(false); });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setNav(false); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 1024) setNav(false); });
+
+  var boxes = document.querySelectorAll("li.task, .cb[data-task]");
+  if (!boxes.length) return;
+  var KEY = "g4f-course:" + location.pathname.split("/").slice(-2).join("/");
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+
+  var bar = document.createElement("div");
+  bar.className = "progress";
+  document.querySelector("article").prepend(bar);
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function render() {
+    var done = 0;
+    boxes.forEach(function (el) { if (el.classList.contains("done")) done++; });
+    var pct = Math.round(100 * done / boxes.length);
+    bar.innerHTML = "<span><b>" + done + "</b> " + DIST.done + " " + boxes.length +
+      " · " + pct + "%</span><i style=\"width:" + pct + "%\"></i>";
+  }
+  boxes.forEach(function (el, i) {
+    var id = "t" + i;
+    if (state[id]) el.classList.add("done");
+    el.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") return;
+      el.classList.toggle("done");
+      state[id] = el.classList.contains("done");
+      save(); render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

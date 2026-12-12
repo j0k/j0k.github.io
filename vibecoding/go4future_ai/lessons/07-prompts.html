@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07. Два способа: промпт и AGENTS.md · Вайбкодинг с ИИ</title>
+<meta property="og:title" content="07. Два способа: промпт и AGENTS.md · Вайбкодинг с ИИ">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="side" id="sidenav">
+    <button type="button" class="navclose" aria-label="Закрыть меню">×</button>
+    <a class="brand" href="../index.html"><b>Вайбкодинг с ИИ</b><span>Go4Future · от идеи до своего сайта</span></a>
+    <div class="ratio">17 занятий · практика с первого дня</div>
+    <div class="group-title">Курс</div>
+    <a class="nav" href="../index.html">Обзор<small>Программа и правила</small></a>
+    <div class="group-title">Занятия</div>
+    <a class="nav" href="00-intro.html"><span class="num">00</span>Знакомство<small>кто мы, что строим, как устроено занятие</small></a>
+    <a class="nav" href="01-basics.html"><span class="num">01</span>База: модели, контекст, память<small>как думает модель и что она помнит</small></a>
+    <a class="nav" href="02-install.html"><span class="num">02</span>Ставим OpenCode и Snaper<small>два инструмента, пять минут</small></a>
+    <a class="nav" href="03-platforms.html"><span class="num">03</span>Установка на любой платформе<small>macOS, Windows, Linux</small></a>
+    <a class="nav" href="04-snaper.html"><span class="num">04</span>Если не ставится: Snaper<small>запасной путь через snaper.ru</small></a>
+    <a class="nav" href="05-goal.html"><span class="num">05</span>Цель: сайт-визитка<small>первый проект, который не стыдно показать</small></a>
+    <a class="nav" href="06-git.html"><span class="num">06</span>Git: коммиты и откаты<small>страховка на каждый шаг</small></a>
+    <a class="nav active" href="07-prompts.html"><span class="num">07</span>Два способа: промпт и AGENTS.md<small>разговор и инструкция</small></a>
+    <a class="nav" href="08-onefolder.html"><span class="num">08</span>Одна папка — один проект<small>почему это правило экономит недели</small></a>
+    <a class="nav" href="09-newline.html"><span class="num">09</span>Ctrl-J: перенос строки<small>и почему Shift+Enter подводит</small></a>
+    <a class="nav" href="10-tabs.html"><span class="num">10</span>Shift+Tab и Ctrl+Tab<small>агенты, модели, вкладки</small></a>
+    <a class="nav" href="11-tables.html"><span class="num">11</span>Таблицы и промпты для них<small>структура вместо простыни текста</small></a>
+    <a class="nav" href="12-sessions.html"><span class="num">12</span>Ctrl+P, session-id, продолжение<small>как вернуться к вчерашней работе</small></a>
+    <a class="nav" href="13-build.html"><span class="num">13</span>Добавляем элементы и запускаем<small>правка, запуск, проверка в браузере</small></a>
+    <a class="nav" href="14-yourproject.html"><span class="num">14</span>От тренировочного сайта к своему<small>личный сайт и сайт проекта</small></a>
+    <a class="nav" href="15-tgbot.html"><span class="num">15</span>Бонус: бот в Telegram<small>отвечает как вы и записывает на встречу</small></a>
+    <a class="nav" href="16-dating.html"><span class="num">16</span>Бонус: дейтинг-приложение<small>анкеты, матчи, переписка</small></a>
+    <div class="group-title">Материалы</div>
+    <a class="nav" href="prompt.html">Промпт этого занятия<small>тот самый текст, который вы видите</small></a>
+    <div class="foot">
+      <a href="../../index.html">← К списку курсов</a><br>
+      <a class="club" href="https://t.me/go4future_club" target="_blank" rel="noopener">Группа клуба в Telegram →</a><br>
+      <a href="https://go4future.timepad.ru/event/4350158/" target="_blank" rel="noopener">Анонс на Timepad →</a>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main>
+<div class="topbar">
+  <button type="button" class="navtoggle" id="navtoggle" aria-label="Меню" aria-controls="sidenav" aria-expanded="false"><span class="bars" aria-hidden="true">☰</span><span class="lbl">Меню</span></button>
+  <a class="home" href="../../index.html">← Вайбкодинг</a>
+  <span class="sep">·</span>
+  <span class="here">Вайбкодинг с ИИ</span>
+  <span class="spacer"></span>
+  <button type="button" class="share" data-share="vibecoding/go4future_ai/lessons/07-prompts.html" data-copied="Ссылка скопирована" title="Поделиться">Поделиться</button>
+  <a class="switch" href="../en/lessons/07-prompts.html" title="English">EN</a>
+  <a class="switch" href="../fr/lessons/07-prompts.html" title="Français">FR</a>
+</div>
+    <article>
+<h1 id="07-agentsmd">07. Два способа: промпт и AGENTS.md</h1>
+<p><strong>15 минут · ключевое занятие</strong></p>
+<hr />
+<h2 id="_1">Два способа управлять агентом</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Способ</th>
+<th>Когда использовать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Промпт в терминале</strong></td>
+<td>разовая задача, правка, вопрос</td>
+</tr>
+<tr>
+<td><strong>AGENTS.md</strong></td>
+<td>постоянные правила проекта, повторяющиеся требования</td>
+</tr>
+</tbody>
+</table></div>
+<p>Промпт — это разговор. <code>AGENTS.md</code> — это инструкция, которая читается
+автоматически в начале каждой сессии.</p>
+<hr />
+<h2 id="1">Способ 1: промпт в терминале</h2>
+<p>Запустите OpenCode в папке проекта и просто напишите задачу:</p>
+<pre><code>Добавь в блок услуг карточку «Консультация» с описанием в две строки
+и ценой «от 5000 ₽». Стиль — как у остальных карточек.
+</code></pre>
+<p>Так делаются 80% повседневных правок. Быстро, без лишних файлов.</p>
+<hr />
+<h2 id="2-agentsmd">Способ 2: AGENTS.md</h2>
+<p>Создайте в корне проекта файл <code>AGENTS.md</code>:</p>
+<pre><code class="language-markdown"># Проект: сайт-визитка
+
+## Что это
+Одностраничный сайт-визитка. Один файл index.html, стили внутри.
+
+## Правила
+- Язык интерфейса: русский.
+- Без внешних библиотек, шрифтов и CDN.
+- Мобильная версия обязательна: ширина от 320px.
+- Не использовать Lorem ipsum — только реальный текст.
+
+## Команды
+- Проверить сайт: открыть index.html в браузере
+- Откатить правки: git checkout -- .
+
+## Чего не делать
+- Не создавать package.json, сборку и фреймворки.
+- Не переименовывать index.html.
+</code></pre>
+<p>Теперь агент знает правила <strong>до</strong> того, как вы их повторите. И не будет
+предлагать React там, где нужен один HTML-файл.</p>
+<hr />
+<h2 id="_2">Почему это важнее промптов</h2>
+<p>Промпт действует один раз. <code>AGENTS.md</code> — каждую сессию, автоматически,
+без вашего участия.</p>
+<p>Порядок влияния на результат:</p>
+<pre><code>контекст и постановка  &gt;  проверка  &gt;  итерации  &gt;  модель  &gt;  слова промпта
+</code></pre>
+<p><code>AGENTS.md</code> — это и есть «контекст и постановка». Самая сильная часть.</p>
+<hr />
+<h2 id="agentsmd">Правила хорошего AGENTS.md</h2>
+<ul>
+<li><strong>Коротко.</strong> Не больше 40 строк. Длинный файл агент читает хуже.</li>
+<li><strong>Проверяемо.</strong> «Пишите хороший код» — не правило. «Мобильная версия
+  от 320px» — правило.</li>
+<li><strong>Без истории.</strong> Не «мы пробовали React и отказались», а «фреймворки
+  не используем».</li>
+</ul>
+<hr />
+<h2 id="-">Чек-лист</h2>
+<ul>
+<li class="task"><span class="cb"></span>Понимаю разницу между промптом и <code>AGENTS.md</code></li>
+<li class="task"><span class="cb"></span>В проекте создан <code>AGENTS.md</code></li>
+<li class="task"><span class="cb"></span>В нём не больше 40 строк и все правила проверяемы</li>
+<li class="task"><span class="cb"></span>Агент после создания файла перестал предлагать лишние технологии</li>
+</ul>
+    </article>
+    <div class="pager"><a class="prev" href="06-git.html">← Git: коммиты и откаты</a>
+      <a class="next" href="08-onefolder.html">Одна папка — один проект →</a></div>
+  </main>
+</div>
+<script>var DIST = { done: "из" };</script>
+<script>
+(function () {
+  var SHARE_ORIGIN = "https://juri-konoplev.pro/vibecoding/";
+  document.querySelectorAll(".share").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var path = btn.getAttribute("data-share") || "";
+      var url = (location.protocol === "file:")
+        ? SHARE_ORIGIN + path
+        : location.origin + location.pathname + location.search + location.hash;
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = btn.getAttribute("data-copied") || "OK";
+        btn.classList.add("copied");
+        setTimeout(function () { btn.textContent = old; btn.classList.remove("copied"); }, 1600);
+      };
+      var fail = function () { window.prompt(btn.getAttribute("data-copied") || "", url); };
+      if (navigator.clipboard && (location.protocol !== "file:" || window.isSecureContext)) {
+        navigator.clipboard.writeText(url).then(done, fail);
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        ok ? done() : fail();
+      }
+    });
+  });
+
+  var side = document.getElementById("sidenav");
+  var toggle = document.getElementById("navtoggle");
+  var scrim = document.getElementById("scrim");
+  function setNav(open) {
+    if (!side || !toggle) return;
+    side.classList.toggle("open", open);
+    document.body.classList.toggle("nav-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (scrim) scrim.classList.toggle("show", open);
+  }
+  if (toggle && side) toggle.addEventListener("click", function () { setNav(!side.classList.contains("open")); });
+  if (scrim) scrim.addEventListener("click", function () { setNav(false); });
+  var closeBtn = side && side.querySelector(".navclose");
+  if (closeBtn) closeBtn.addEventListener("click", function () { setNav(false); });
+  document.querySelectorAll("#sidenav a").forEach(function (a) {
+    a.addEventListener("click", function () { setNav(false); });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setNav(false); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 1024) setNav(false); });
+
+  var boxes = document.querySelectorAll("li.task, .cb[data-task]");
+  if (!boxes.length) return;
+  var KEY = "g4f-course:" + location.pathname.split("/").slice(-2).join("/");
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+
+  var bar = document.createElement("div");
+  bar.className = "progress";
+  document.querySelector("article").prepend(bar);
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function render() {
+    var done = 0;
+    boxes.forEach(function (el) { if (el.classList.contains("done")) done++; });
+    var pct = Math.round(100 * done / boxes.length);
+    bar.innerHTML = "<span><b>" + done + "</b> " + DIST.done + " " + boxes.length +
+      " · " + pct + "%</span><i style=\"width:" + pct + "%\"></i>";
+  }
+  boxes.forEach(function (el, i) {
+    var id = "t" + i;
+    if (state[id]) el.classList.add("done");
+    el.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") return;
+      el.classList.toggle("done");
+      state[id] = el.classList.contains("done");
+      save(); render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

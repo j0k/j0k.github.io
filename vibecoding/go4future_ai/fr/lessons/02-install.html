@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02. Installer OpenCode et Snaper · Vibecoding avec l'IA</title>
+<meta property="og:title" content="02. Installer OpenCode et Snaper · Vibecoding avec l'IA">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="side" id="sidenav">
+    <button type="button" class="navclose" aria-label="Fermer le menu">×</button>
+    <a class="brand" href="../../index.html"><b>Vibecoding avec l'IA</b><span>Go4Future · de l'idée à votre site</span></a>
+    <div class="ratio">17 leçons · pratique dès le premier jour</div>
+    <div class="group-title">Cours</div>
+    <a class="nav" href="../../index.html">Aperçu<small>Programme et règles</small></a>
+    <div class="group-title">Leçons</div>
+    <a class="nav" href="00-intro.html"><span class="num">00</span>Présentation<small>qui nous sommes, ce qu'on construit, comment ça marche</small></a>
+    <a class="nav" href="01-basics.html"><span class="num">01</span>Base : modèles, contexte, mémoire<small>comment le modèle pense et ce qu'il retient</small></a>
+    <a class="nav active" href="02-install.html"><span class="num">02</span>Installer OpenCode et Snaper<small>deux outils, cinq minutes</small></a>
+    <a class="nav" href="03-platforms.html"><span class="num">03</span>Installation sur toute plateforme<small>macOS, Windows, Linux</small></a>
+    <a class="nav" href="04-snaper.html"><span class="num">04</span>Si l'installation échoue : Snaper<small>solution de repli via snaper.ru</small></a>
+    <a class="nav" href="05-goal.html"><span class="num">05</span>Objectif : un site vitrine<small>un premier projet présentable</small></a>
+    <a class="nav" href="06-git.html"><span class="num">06</span>Git : commits et retours<small>une assurance à chaque étape</small></a>
+    <a class="nav" href="07-prompts.html"><span class="num">07</span>Deux voies : prompt et AGENTS.md<small>conversation et instruction</small></a>
+    <a class="nav" href="08-onefolder.html"><span class="num">08</span>Un dossier, un projet<small>pourquoi cette règle fait gagner des semaines</small></a>
+    <a class="nav" href="09-newline.html"><span class="num">09</span>Ctrl-J : nouvelle ligne<small>et pourquoi Shift+Entrée déçoit</small></a>
+    <a class="nav" href="10-tabs.html"><span class="num">10</span>Shift+Tab et Ctrl+Tab<small>agents, modèles, onglets</small></a>
+    <a class="nav" href="11-tables.html"><span class="num">11</span>Tableaux et prompts<small>de la structure plutôt qu'un mur de texte</small></a>
+    <a class="nav" href="12-sessions.html"><span class="num">12</span>Ctrl+P, session-id, reprise<small>comment reprendre le travail de la veille</small></a>
+    <a class="nav" href="13-build.html"><span class="num">13</span>Ajouter des éléments et lancer<small>modifier, lancer, vérifier dans le navigateur</small></a>
+    <a class="nav" href="14-yourproject.html"><span class="num">14</span>Du site d'entraînement au vôtre<small>site personnel et site de projet</small></a>
+    <a class="nav" href="15-tgbot.html"><span class="num">15</span>Bonus : un bot Telegram<small>parle comme vous et prend les rendez-vous</small></a>
+    <a class="nav" href="16-dating.html"><span class="num">16</span>Bonus : une app de rencontre<small>profils, matchs, messagerie</small></a>
+    <div class="group-title">Ressources</div>
+    <a class="nav" href="prompt.html">Le prompt de cette leçon<small>le texte que vous lisez</small></a>
+    <div class="foot">
+      <a href="../../index.html">← Tous les cours</a><br>
+      <a class="club" href="https://t.me/go4future_club" target="_blank" rel="noopener">Groupe du club sur Telegram →</a><br>
+      <a href="https://go4future.timepad.ru/event/4350158/" target="_blank" rel="noopener">Annonce sur Timepad →</a>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main>
+<div class="topbar">
+  <button type="button" class="navtoggle" id="navtoggle" aria-label="Menu" aria-controls="sidenav" aria-expanded="false"><span class="bars" aria-hidden="true">☰</span><span class="lbl">Menu</span></button>
+  <a class="home" href="../../index.html">← Vibecoding</a>
+  <span class="sep">·</span>
+  <span class="here">Vibecoding avec l'IA</span>
+  <span class="spacer"></span>
+  <button type="button" class="share" data-share="vibecoding/go4future_ai/fr/lessons/02-install.html" data-copied="Lien copié" title="Partager">Partager</button>
+  <a class="switch" href="../../lessons/02-install.html" title="Русский">RU</a>
+  <a class="switch" href="../../en/lessons/02-install.html" title="English">EN</a>
+</div>
+    <article>
+<h1 id="02-installer-opencode-et-snaper">02. Installer OpenCode et Snaper</h1>
+<p><strong>20 minutes · tous devant les ordinateurs</strong></p>
+<hr />
+<h2 id="ce-quon-installe">Ce qu'on installe</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>À quoi ça sert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OpenCode</strong></td>
+<td>un agent dans le terminal : lit les fichiers, les modifie, lance des commandes</td>
+</tr>
+<tr>
+<td><strong>Snaper</strong></td>
+<td>la voie de secours si OpenCode ne s'installe pas (snaper.ru)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Si vous travaillez déjà dans Claude Code, Cursor, Gemini CLI, Codex, Qoder ou
+GigaCode — <strong>c'est normal</strong>. Les principes sont les mêmes, la syntaxe diffère.
+Restez dans votre outil et transposez les exemples du cours par le sens.</p>
+<hr />
+<h2 id="etape-1-verifier-ce-qui-est-deja-installe">Étape 1. Vérifier ce qui est déjà installé</h2>
+<pre><code class="language-bash">opencode --version
+git --version
+node --version
+</code></pre>
+<p>Si <code>opencode</code> est introuvable — on l'installe. <code>git</code> est indispensable, <code>node</code> —
+pour l'une des méthodes d'installation.</p>
+<hr />
+<h2 id="etape-2-installer-opencode">Étape 2. Installer OpenCode</h2>
+<p>Choisissez <strong>une</strong> méthode adaptée à votre système.</p>
+<p><strong>macOS / Linux (curl) :</strong></p>
+<pre><code class="language-bash">curl -fsSL https://opencode.ai/v2/install | bash
+</code></pre>
+<p><strong>macOS (Homebrew) :</strong></p>
+<pre><code class="language-bash">brew install anomalyco/tap/opencode-v2
+</code></pre>
+<p><strong>Via npm (tout système où Node est présent) :</strong></p>
+<pre><code class="language-bash">npm install -g @opencode/cli
+</code></pre>
+<blockquote>
+<p>OpenCode pour Windows via les gestionnaires de paquets n'est pas pris en
+charge — utilisez WSL ou le binaire standalone (voir séance 03).</p>
+</blockquote>
+<hr />
+<h2 id="etape-3-connecter-un-modele">Étape 3. Connecter un modèle</h2>
+<p>Lancez OpenCode dans n'importe quel dossier :</p>
+<pre><code class="language-bash">opencode
+</code></pre>
+<p>À l'intérieur, saisissez :</p>
+<pre><code>/connect
+</code></pre>
+<p>et choisissez un fournisseur — OpenCode Console, Anthropic, OpenAI, Google ou le
+vôtre. La clé se colle une fois, ensuite elle est conservée dans la config.</p>
+<hr />
+<h2 id="etape-4-premier-lancement">Étape 4. Premier lancement</h2>
+<pre><code class="language-bash">mkdir -p ~/edu/sandbox &amp;&amp; cd ~/edu/sandbox
+opencode
+</code></pre>
+<p>Posez une question simple :</p>
+<pre><code>Quel est le projet dans ce dossier ? Quels fichiers y a-t-il, et que font-ils ?
+</code></pre>
+<p><strong>Critère d'acceptation :</strong> l'agent a énuméré des fichiers réellement présents
+et n'a rien inventé.</p>
+<hr />
+<h2 id="si-quelque-chose-sest-mal-passe">Si quelque chose s'est mal passé</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symptôme</th>
+<th>Que faire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>command not found: opencode</code></td>
+<td>redémarrer le terminal, vérifier le <code>PATH</code></td>
+</tr>
+<tr>
+<td>l'installation échoue sur le CPU</td>
+<td>il faut un processeur plus récent que 2010, voir séance 03</td>
+</tr>
+<tr>
+<td>impossible de connecter le modèle</td>
+<td>vérifier la clé, essayer un autre fournisseur</td>
+</tr>
+<tr>
+<td>rien ne fonctionne</td>
+<td>Snaper, séance 04</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="checklist">Checklist</h2>
+<ul>
+<li class="task"><span class="cb"></span><code>opencode --version</code> affiche une version</li>
+<li class="task"><span class="cb"></span><code>/connect</code> passe, un modèle est choisi</li>
+<li class="task"><span class="cb"></span>L'agent a répondu sur les fichiers de <code>~/edu/sandbox</code> sans rien inventer</li>
+</ul>
+    </article>
+    <div class="pager"><a class="prev" href="01-basics.html">← Base : modèles, contexte, mémoire</a>
+      <a class="next" href="03-platforms.html">Installation sur toute plateforme →</a></div>
+  </main>
+</div>
+<script>var DIST = { done: "sur" };</script>
+<script>
+(function () {
+  var SHARE_ORIGIN = "https://juri-konoplev.pro/vibecoding/";
+  document.querySelectorAll(".share").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var path = btn.getAttribute("data-share") || "";
+      var url = (location.protocol === "file:")
+        ? SHARE_ORIGIN + path
+        : location.origin + location.pathname + location.search + location.hash;
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = btn.getAttribute("data-copied") || "OK";
+        btn.classList.add("copied");
+        setTimeout(function () { btn.textContent = old; btn.classList.remove("copied"); }, 1600);
+      };
+      var fail = function () { window.prompt(btn.getAttribute("data-copied") || "", url); };
+      if (navigator.clipboard && (location.protocol !== "file:" || window.isSecureContext)) {
+        navigator.clipboard.writeText(url).then(done, fail);
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        ok ? done() : fail();
+      }
+    });
+  });
+
+  var side = document.getElementById("sidenav");
+  var toggle = document.getElementById("navtoggle");
+  var scrim = document.getElementById("scrim");
+  function setNav(open) {
+    if (!side || !toggle) return;
+    side.classList.toggle("open", open);
+    document.body.classList.toggle("nav-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (scrim) scrim.classList.toggle("show", open);
+  }
+  if (toggle && side) toggle.addEventListener("click", function () { setNav(!side.classList.contains("open")); });
+  if (scrim) scrim.addEventListener("click", function () { setNav(false); });
+  var closeBtn = side && side.querySelector(".navclose");
+  if (closeBtn) closeBtn.addEventListener("click", function () { setNav(false); });
+  document.querySelectorAll("#sidenav a").forEach(function (a) {
+    a.addEventListener("click", function () { setNav(false); });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setNav(false); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 1024) setNav(false); });
+
+  var boxes = document.querySelectorAll("li.task, .cb[data-task]");
+  if (!boxes.length) return;
+  var KEY = "g4f-course:" + location.pathname.split("/").slice(-2).join("/");
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+
+  var bar = document.createElement("div");
+  bar.className = "progress";
+  document.querySelector("article").prepend(bar);
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function render() {
+    var done = 0;
+    boxes.forEach(function (el) { if (el.classList.contains("done")) done++; });
+    var pct = Math.round(100 * done / boxes.length);
+    bar.innerHTML = "<span><b>" + done + "</b> " + DIST.done + " " + boxes.length +
+      " · " + pct + "%</span><i style=\"width:" + pct + "%\"></i>";
+  }
+  boxes.forEach(function (el, i) {
+    var id = "t" + i;
+    if (state[id]) el.classList.add("done");
+    el.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") return;
+      el.classList.toggle("done");
+      state[id] = el.classList.contains("done");
+      save(); render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

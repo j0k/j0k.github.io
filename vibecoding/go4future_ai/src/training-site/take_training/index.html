@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренировочный сайт — заготовка</title>
+<style>
+  :root{
+    --bg:#fbfaf7; --panel:#ffffff; --ink:#1a1a1a; --muted:#6b6b6b;
+    --line:#e6e2da; --accent:#2f5d50;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,
+         "Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:48px 20px 72px}
+  header{padding-bottom:24px; border-bottom:2px solid var(--accent); margin-bottom:36px}
+  h1{margin:0 0 6px; font-size:32px; line-height:1.2; letter-spacing:-.01em}
+  .role{margin:0; color:var(--muted); font-size:17px}
+  h2{font-size:14px; text-transform:uppercase; letter-spacing:.1em;
+     color:var(--muted); margin:0 0 16px; font-weight:700}
+  section{margin:0 0 40px}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px}
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    padding:18px 20px;
+  }
+  .card h3{margin:0 0 8px; font-size:16px}
+  .card p{margin:0 0 12px; color:var(--muted); font-size:14px; line-height:1.5}
+  .price{font-weight:650; color:var(--accent); font-size:15px}
+  .about p{margin:0; max-width:60ch}
+  ul.contacts{list-style:none; margin:0; padding:0}
+  ul.contacts li{margin:0 0 8px}
+  ul.contacts a{color:var(--accent); text-decoration:none; border-bottom:1px solid #c8d8d2}
+  ul.contacts a:hover{border-bottom-color:var(--accent)}
+  footer{
+    margin-top:56px; padding-top:20px; border-top:1px solid var(--line);
+    color:var(--muted); font-size:13px;
+  }
+  @media (max-width:420px){
+    .wrap{padding:32px 16px 56px}
+    h1{font-size:25px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1><!-- заполнить: имя --></h1>
+    <p class="role"><!-- заполнить: профессия, 3–5 слов --></p>
+  </header>
+
+  <section>
+    <h2>Услуги</h2>
+    <div class="cards">
+      <div class="card">
+        <h3><!-- заполнить: услуга --></h3>
+        <p><!-- заполнить: две строки о том, что входит --></p>
+        <div class="price"><!-- заполнить: цена --></div>
+      </div>
+      <div class="card">
+        <h3><!-- заполнить: услуга --></h3>
+        <p><!-- заполнить: две строки о том, что входит --></p>
+        <div class="price"><!-- заполнить: цена --></div>
+      </div>
+      <div class="card">
+        <h3><!-- заполнить: услуга --></h3>
+        <p><!-- заполнить: две строки о том, что входит --></p>
+        <div class="price"><!-- заполнить: цена --></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <h2>Обо мне</h2>
+    <p><!-- заполнить: короткий абзац о том, чем вы занимаетесь и кому помогаете --></p>
+  </section>
+
+  <section>
+    <h2>Контакты</h2>
+    <ul class="contacts">
+      <li><a href="https://t.me/"><!-- заполнить: ник в Telegram --></a></li>
+      <li><a href="mailto:"><!-- заполнить: e-mail --></a></li>
+      <li><!-- заполнить: телефон --></li>
+    </ul>
+  </section>
+
+  <footer>
+    © <!-- заполнить: год --> <!-- заполнить: имя -->
+  </footer>
+
+</div>
+</body>
+</html>

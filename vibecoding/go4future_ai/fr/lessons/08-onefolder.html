@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08. Un dossier, un projet · Vibecoding avec l'IA</title>
+<meta property="og:title" content="08. Un dossier, un projet · Vibecoding avec l'IA">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="side" id="sidenav">
+    <button type="button" class="navclose" aria-label="Fermer le menu">×</button>
+    <a class="brand" href="../../index.html"><b>Vibecoding avec l'IA</b><span>Go4Future · de l'idée à votre site</span></a>
+    <div class="ratio">17 leçons · pratique dès le premier jour</div>
+    <div class="group-title">Cours</div>
+    <a class="nav" href="../../index.html">Aperçu<small>Programme et règles</small></a>
+    <div class="group-title">Leçons</div>
+    <a class="nav" href="00-intro.html"><span class="num">00</span>Présentation<small>qui nous sommes, ce qu'on construit, comment ça marche</small></a>
+    <a class="nav" href="01-basics.html"><span class="num">01</span>Base : modèles, contexte, mémoire<small>comment le modèle pense et ce qu'il retient</small></a>
+    <a class="nav" href="02-install.html"><span class="num">02</span>Installer OpenCode et Snaper<small>deux outils, cinq minutes</small></a>
+    <a class="nav" href="03-platforms.html"><span class="num">03</span>Installation sur toute plateforme<small>macOS, Windows, Linux</small></a>
+    <a class="nav" href="04-snaper.html"><span class="num">04</span>Si l'installation échoue : Snaper<small>solution de repli via snaper.ru</small></a>
+    <a class="nav" href="05-goal.html"><span class="num">05</span>Objectif : un site vitrine<small>un premier projet présentable</small></a>
+    <a class="nav" href="06-git.html"><span class="num">06</span>Git : commits et retours<small>une assurance à chaque étape</small></a>
+    <a class="nav" href="07-prompts.html"><span class="num">07</span>Deux voies : prompt et AGENTS.md<small>conversation et instruction</small></a>
+    <a class="nav active" href="08-onefolder.html"><span class="num">08</span>Un dossier, un projet<small>pourquoi cette règle fait gagner des semaines</small></a>
+    <a class="nav" href="09-newline.html"><span class="num">09</span>Ctrl-J : nouvelle ligne<small>et pourquoi Shift+Entrée déçoit</small></a>
+    <a class="nav" href="10-tabs.html"><span class="num">10</span>Shift+Tab et Ctrl+Tab<small>agents, modèles, onglets</small></a>
+    <a class="nav" href="11-tables.html"><span class="num">11</span>Tableaux et prompts<small>de la structure plutôt qu'un mur de texte</small></a>
+    <a class="nav" href="12-sessions.html"><span class="num">12</span>Ctrl+P, session-id, reprise<small>comment reprendre le travail de la veille</small></a>
+    <a class="nav" href="13-build.html"><span class="num">13</span>Ajouter des éléments et lancer<small>modifier, lancer, vérifier dans le navigateur</small></a>
+    <a class="nav" href="14-yourproject.html"><span class="num">14</span>Du site d'entraînement au vôtre<small>site personnel et site de projet</small></a>
+    <a class="nav" href="15-tgbot.html"><span class="num">15</span>Bonus : un bot Telegram<small>parle comme vous et prend les rendez-vous</small></a>
+    <a class="nav" href="16-dating.html"><span class="num">16</span>Bonus : une app de rencontre<small>profils, matchs, messagerie</small></a>
+    <div class="group-title">Ressources</div>
+    <a class="nav" href="prompt.html">Le prompt de cette leçon<small>le texte que vous lisez</small></a>
+    <div class="foot">
+      <a href="../../index.html">← Tous les cours</a><br>
+      <a class="club" href="https://t.me/go4future_club" target="_blank" rel="noopener">Groupe du club sur Telegram →</a><br>
+      <a href="https://go4future.timepad.ru/event/4350158/" target="_blank" rel="noopener">Annonce sur Timepad →</a>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main>
+<div class="topbar">
+  <button type="button" class="navtoggle" id="navtoggle" aria-label="Menu" aria-controls="sidenav" aria-expanded="false"><span class="bars" aria-hidden="true">☰</span><span class="lbl">Menu</span></button>
+  <a class="home" href="../../index.html">← Vibecoding</a>
+  <span class="sep">·</span>
+  <span class="here">Vibecoding avec l'IA</span>
+  <span class="spacer"></span>
+  <button type="button" class="share" data-share="vibecoding/go4future_ai/fr/lessons/08-onefolder.html" data-copied="Lien copié" title="Partager">Partager</button>
+  <a class="switch" href="../../lessons/08-onefolder.html" title="Русский">RU</a>
+  <a class="switch" href="../../en/lessons/08-onefolder.html" title="English">EN</a>
+</div>
+    <article>
+<h1 id="08-un-dossier-un-projet">08. Un dossier, un projet</h1>
+<p><strong>5 minutes · la règle qui fait gagner des semaines</strong></p>
+<hr />
+<h2 id="la-regle">La règle</h2>
+<pre><code>~/edu/my-site/        ← site vitrine
+~/edu/landing/        ← landing du projet
+~/edu/telegram-bot/   ← bot
+</code></pre>
+<p>Chaque projet — son propre dossier. Toujours. Sans exception.</p>
+<hr />
+<h2 id="pourquoi-ce-nest-pas-une-formalite">Pourquoi ce n'est pas une formalité</h2>
+<p>L'agent lit les fichiers du dossier courant. Si deux projets y sont posés, il
+voit les deux et commence à <strong>mélanger le contexte</strong> :</p>
+<ul>
+<li>les modifications d'un projet atterrissent dans l'autre ;</li>
+<li>le <code>AGENTS.md</code> d'un projet s'applique à l'autre ;</li>
+<li><code>git</code> à la racine ne sait pas quoi commiter ;</li>
+<li>« pourquoi ça a cassé » devient une question insoluble.</li>
+</ul>
+<p>Ce n'est pas un problème hypothétique. C'est la cause la plus fréquente du fait
+que « l'agent devient bête ».</p>
+<hr />
+<h2 id="a-quoi-ressemble-la-catastrophe">À quoi ressemble la catastrophe</h2>
+<pre><code>~/Documents/
+├── index.html          ← le site de qui ?
+├── index-2.html
+├── final.html
+├── AGENTS.md           ← pour quel projet ?
+├── bot.py
+└── ancien-site/
+</code></pre>
+<p>Dans un tel dossier, on ne peut ni revenir en arrière, ni comprendre ce qui se
+passe. L'agent se trompera avec assurance, et vous accuserez le modèle.</p>
+<hr />
+<h2 id="comment-faire-correctement">Comment faire correctement</h2>
+<pre><code class="language-bash">mkdir -p ~/edu/my-site
+cd ~/edu/my-site
+git init
+</code></pre>
+<p>Un dossier. Un <code>AGENTS.md</code>. Un dépôt git. Une tâche.</p>
+<hr />
+<h2 id="comment-demenager-si-cest-deja-melange">Comment déménager si c'est déjà mélangé</h2>
+<ol>
+<li>Créez un nouveau dossier propre pour le projet concerné.</li>
+<li>Ne déplacez que les fichiers de ce projet.</li>
+<li><code>git init</code> dans le nouveau dossier.</li>
+<li>Dans l'ancien dossier, déposez un fichier <code>ПЕРЕЕХАЛО.md</code> avec un lien vers le
+   nouvel emplacement — pour ne pas le chercher dans un mois.</li>
+<li>Ne supprimez pas l'ancien dossier pendant deux semaines.</li>
+</ol>
+<hr />
+<h2 id="checklist">Checklist</h2>
+<ul>
+<li class="task"><span class="cb"></span>Chacun de mes projets a son propre dossier</li>
+<li class="task"><span class="cb"></span>Dans un dossier de projet, il y a un <code>AGENTS.md</code> et un dépôt git</li>
+<li class="task"><span class="cb"></span>Je comprends pourquoi mélanger les projets casse l'agent</li>
+</ul>
+    </article>
+    <div class="pager"><a class="prev" href="07-prompts.html">← Deux voies : prompt et AGENTS.md</a>
+      <a class="next" href="09-newline.html">Ctrl-J : nouvelle ligne →</a></div>
+  </main>
+</div>
+<script>var DIST = { done: "sur" };</script>
+<script>
+(function () {
+  var SHARE_ORIGIN = "https://juri-konoplev.pro/vibecoding/";
+  document.querySelectorAll(".share").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var path = btn.getAttribute("data-share") || "";
+      var url = (location.protocol === "file:")
+        ? SHARE_ORIGIN + path
+        : location.origin + location.pathname + location.search + location.hash;
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = btn.getAttribute("data-copied") || "OK";
+        btn.classList.add("copied");
+        setTimeout(function () { btn.textContent = old; btn.classList.remove("copied"); }, 1600);
+      };
+      var fail = function () { window.prompt(btn.getAttribute("data-copied") || "", url); };
+      if (navigator.clipboard && (location.protocol !== "file:" || window.isSecureContext)) {
+        navigator.clipboard.writeText(url).then(done, fail);
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        ok ? done() : fail();
+      }
+    });
+  });
+
+  var side = document.getElementById("sidenav");
+  var toggle = document.getElementById("navtoggle");
+  var scrim = document.getElementById("scrim");
+  function setNav(open) {
+    if (!side || !toggle) return;
+    side.classList.toggle("open", open);
+    document.body.classList.toggle("nav-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (scrim) scrim.classList.toggle("show", open);
+  }
+  if (toggle && side) toggle.addEventListener("click", function () { setNav(!side.classList.contains("open")); });
+  if (scrim) scrim.addEventListener("click", function () { setNav(false); });
+  var closeBtn = side && side.querySelector(".navclose");
+  if (closeBtn) closeBtn.addEventListener("click", function () { setNav(false); });
+  document.querySelectorAll("#sidenav a").forEach(function (a) {
+    a.addEventListener("click", function () { setNav(false); });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setNav(false); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 1024) setNav(false); });
+
+  var boxes = document.querySelectorAll("li.task, .cb[data-task]");
+  if (!boxes.length) return;
+  var KEY = "g4f-course:" + location.pathname.split("/").slice(-2).join("/");
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+
+  var bar = document.createElement("div");
+  bar.className = "progress";
+  document.querySelector("article").prepend(bar);
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function render() {
+    var done = 0;
+    boxes.forEach(function (el) { if (el.classList.contains("done")) done++; });
+    var pct = Math.round(100 * done / boxes.length);
+    bar.innerHTML = "<span><b>" + done + "</b> " + DIST.done + " " + boxes.length +
+      " · " + pct + "%</span><i style=\"width:" + pct + "%\"></i>";
+  }
+  boxes.forEach(function (el, i) {
+    var id = "t" + i;
+    if (state[id]) el.classList.add("done");
+    el.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") return;
+      el.classList.toggle("done");
+      state[id] = el.classList.contains("done");
+      save(); render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

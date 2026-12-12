@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01. Base : modèles, contexte, mémoire · Vibecoding avec l'IA</title>
+<meta property="og:title" content="01. Base : modèles, contexte, mémoire · Vibecoding avec l'IA">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="side" id="sidenav">
+    <button type="button" class="navclose" aria-label="Fermer le menu">×</button>
+    <a class="brand" href="../../index.html"><b>Vibecoding avec l'IA</b><span>Go4Future · de l'idée à votre site</span></a>
+    <div class="ratio">17 leçons · pratique dès le premier jour</div>
+    <div class="group-title">Cours</div>
+    <a class="nav" href="../../index.html">Aperçu<small>Programme et règles</small></a>
+    <div class="group-title">Leçons</div>
+    <a class="nav" href="00-intro.html"><span class="num">00</span>Présentation<small>qui nous sommes, ce qu'on construit, comment ça marche</small></a>
+    <a class="nav active" href="01-basics.html"><span class="num">01</span>Base : modèles, contexte, mémoire<small>comment le modèle pense et ce qu'il retient</small></a>
+    <a class="nav" href="02-install.html"><span class="num">02</span>Installer OpenCode et Snaper<small>deux outils, cinq minutes</small></a>
+    <a class="nav" href="03-platforms.html"><span class="num">03</span>Installation sur toute plateforme<small>macOS, Windows, Linux</small></a>
+    <a class="nav" href="04-snaper.html"><span class="num">04</span>Si l'installation échoue : Snaper<small>solution de repli via snaper.ru</small></a>
+    <a class="nav" href="05-goal.html"><span class="num">05</span>Objectif : un site vitrine<small>un premier projet présentable</small></a>
+    <a class="nav" href="06-git.html"><span class="num">06</span>Git : commits et retours<small>une assurance à chaque étape</small></a>
+    <a class="nav" href="07-prompts.html"><span class="num">07</span>Deux voies : prompt et AGENTS.md<small>conversation et instruction</small></a>
+    <a class="nav" href="08-onefolder.html"><span class="num">08</span>Un dossier, un projet<small>pourquoi cette règle fait gagner des semaines</small></a>
+    <a class="nav" href="09-newline.html"><span class="num">09</span>Ctrl-J : nouvelle ligne<small>et pourquoi Shift+Entrée déçoit</small></a>
+    <a class="nav" href="10-tabs.html"><span class="num">10</span>Shift+Tab et Ctrl+Tab<small>agents, modèles, onglets</small></a>
+    <a class="nav" href="11-tables.html"><span class="num">11</span>Tableaux et prompts<small>de la structure plutôt qu'un mur de texte</small></a>
+    <a class="nav" href="12-sessions.html"><span class="num">12</span>Ctrl+P, session-id, reprise<small>comment reprendre le travail de la veille</small></a>
+    <a class="nav" href="13-build.html"><span class="num">13</span>Ajouter des éléments et lancer<small>modifier, lancer, vérifier dans le navigateur</small></a>
+    <a class="nav" href="14-yourproject.html"><span class="num">14</span>Du site d'entraînement au vôtre<small>site personnel et site de projet</small></a>
+    <a class="nav" href="15-tgbot.html"><span class="num">15</span>Bonus : un bot Telegram<small>parle comme vous et prend les rendez-vous</small></a>
+    <a class="nav" href="16-dating.html"><span class="num">16</span>Bonus : une app de rencontre<small>profils, matchs, messagerie</small></a>
+    <div class="group-title">Ressources</div>
+    <a class="nav" href="prompt.html">Le prompt de cette leçon<small>le texte que vous lisez</small></a>
+    <div class="foot">
+      <a href="../../index.html">← Tous les cours</a><br>
+      <a class="club" href="https://t.me/go4future_club" target="_blank" rel="noopener">Groupe du club sur Telegram →</a><br>
+      <a href="https://go4future.timepad.ru/event/4350158/" target="_blank" rel="noopener">Annonce sur Timepad →</a>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main>
+<div class="topbar">
+  <button type="button" class="navtoggle" id="navtoggle" aria-label="Menu" aria-controls="sidenav" aria-expanded="false"><span class="bars" aria-hidden="true">☰</span><span class="lbl">Menu</span></button>
+  <a class="home" href="../../index.html">← Vibecoding</a>
+  <span class="sep">·</span>
+  <span class="here">Vibecoding avec l'IA</span>
+  <span class="spacer"></span>
+  <button type="button" class="share" data-share="vibecoding/go4future_ai/fr/lessons/01-basics.html" data-copied="Lien copié" title="Partager">Partager</button>
+  <a class="switch" href="../../lessons/01-basics.html" title="Русский">RU</a>
+  <a class="switch" href="../../en/lessons/01-basics.html" title="English">EN</a>
+</div>
+    <article>
+<h1 id="01-base-modeles-contexte-memoire">01. Base : modèles, contexte, mémoire</h1>
+<p><strong>20 minutes · théorie avec exemples</strong></p>
+<hr />
+<h2 id="1-ce-quest-reellement-un-modele-de-langage">1. Ce qu'est réellement un modèle de langage</h2>
+<p>Un modèle est une fonction qui, à partir d'un texte, prédit le token suivant :</p>
+<pre><code>next_token(contexte) → distribution de probabilités
+</code></pre>
+<p>Tout le reste en découle. Il ne « pense » pas, ne « se souvient pas de vous »,
+ne « connaît pas votre activité ». Il prolonge le texte comme le faisaient des
+textes similaires dans les données d'apprentissage.</p>
+<p>Ce n'est pas une dévalorisation. C'est une explication de <strong>pourquoi il se
+trompe avec tant d'assurance</strong> : une suite plausible et un fait exact sont deux
+choses différentes.</p>
+<hr />
+<h2 id="2-le-contexte-est-une-memoire-de-travail-pas-un-entrepot">2. Le contexte est une mémoire de travail, pas un entrepôt</h2>
+<p>Chaque requête est reconstituée à partir de :</p>
+<pre><code>politique système → instructions du projet → fichiers ouverts → historique → votre question
+</code></pre>
+<p>Tout cela est un budget. Plus il y a de déchets dans le contexte, moins il reste
+de place pour l'essentiel.</p>
+<p><strong>Modèle mental :</strong> l'agent n'a pas de « mémoire du projet », il a une table sur
+laquelle vous posez les documents à chaque fois. Ce que vous n'avez pas posé
+n'existe pas.</p>
+<hr />
+<h2 id="3-ce-que-le-modele-retient-entre-les-sessions">3. Ce que le modèle retient entre les sessions</h2>
+<p>Réponse courte : <strong>rien, si vous ne l'avez pas mis dans des fichiers.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quoi</th>
+<th>Où ça vit</th>
+<th>Survit au redémarrage ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Historique de la session en cours</td>
+<td>dans la session</td>
+<td>tant que la session est ouverte</td>
+</tr>
+<tr>
+<td>Vos règles</td>
+<td><code>AGENTS.md</code> dans le projet</td>
+<td>oui</td>
+</tr>
+<tr>
+<td>Le code et la structure du projet</td>
+<td>fichiers sur le disque</td>
+<td>oui</td>
+</tr>
+<tr>
+<td>« Je te l'avais dit hier »</td>
+<td>nulle part</td>
+<td>non</td>
+</tr>
+</tbody>
+</table></div>
+<p>D'où la conclusion pratique principale : <strong>la mémoire du projet, ce sont les
+fichiers, pas la conversation.</strong> Tout ce qui doit survivre au redémarrage
+s'écrit dans <code>AGENTS.md</code> et dans le code.</p>
+<hr />
+<h2 id="4-ce-quest-un-agent-et-en-quoi-il-differe-dun-chat">4. Ce qu'est un agent et en quoi il diffère d'un chat</h2>
+<p>Un chat répond par du texte. Un agent <strong>agit</strong> : il lit les fichiers, les
+modifie, lance des commandes, demande des autorisations.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Chat ordinaire</th>
+<th>Agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>produit du texte que vous copiez</td>
+<td>crée lui-même les fichiers</td>
+</tr>
+<tr>
+<td>ne voit pas votre projet</td>
+<td>lit votre projet</td>
+</tr>
+<tr>
+<td>se trompe dans le texte</td>
+<td>se trompe dans les fichiers</td>
+</tr>
+<tr>
+<td>rien pour vérifier</td>
+<td>on peut lancer et regarder</td>
+</tr>
+</tbody>
+</table></div>
+<p>C'est précisément pourquoi le vibecoding fonctionne : le résultat peut être
+<strong>lancé</strong> et vu, pas seulement lu.</p>
+<hr />
+<h2 id="5-ordre-dinfluence-sur-le-resultat">5. Ordre d'influence sur le résultat</h2>
+<pre><code>contexte et formulation  &gt;  présence d'une vérification  &gt;  itérativité  &gt;  modèle  &gt;  mots du prompt
+</code></pre>
+<p>Traduction : un bon <code>AGENTS.md</code> et une vérification qui fonctionne apportent plus
+qu'un changement de modèle. Et les « mots magiques » du genre « réfléchis étape
+par étape » — le moins.</p>
+<hr />
+<h2 id="checklist-de-comprehension">Checklist de compréhension</h2>
+<ul>
+<li class="task"><span class="cb"></span>Je peux expliquer avec mes mots pourquoi le modèle se trompe avec assurance</li>
+<li class="task"><span class="cb"></span>Je comprends que le contexte est un budget, pas une mémoire infinie</li>
+<li class="task"><span class="cb"></span>Je sais où vit la « mémoire du projet » et pourquoi ce sont des fichiers</li>
+<li class="task"><span class="cb"></span>Je distingue un chat d'un agent par trois signes</li>
+</ul>
+    </article>
+    <div class="pager"><a class="prev" href="00-intro.html">← Présentation</a>
+      <a class="next" href="02-install.html">Installer OpenCode et Snaper →</a></div>
+  </main>
+</div>
+<script>var DIST = { done: "sur" };</script>
+<script>
+(function () {
+  var SHARE_ORIGIN = "https://juri-konoplev.pro/vibecoding/";
+  document.querySelectorAll(".share").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var path = btn.getAttribute("data-share") || "";
+      var url = (location.protocol === "file:")
+        ? SHARE_ORIGIN + path
+        : location.origin + location.pathname + location.search + location.hash;
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = btn.getAttribute("data-copied") || "OK";
+        btn.classList.add("copied");
+        setTimeout(function () { btn.textContent = old; btn.classList.remove("copied"); }, 1600);
+      };
+      var fail = function () { window.prompt(btn.getAttribute("data-copied") || "", url); };
+      if (navigator.clipboard && (location.protocol !== "file:" || window.isSecureContext)) {
+        navigator.clipboard.writeText(url).then(done, fail);
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        ok ? done() : fail();
+      }
+    });
+  });
+
+  var side = document.getElementById("sidenav");
+  var toggle = document.getElementById("navtoggle");
+  var scrim = document.getElementById("scrim");
+  function setNav(open) {
+    if (!side || !toggle) return;
+    side.classList.toggle("open", open);
+    document.body.classList.toggle("nav-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (scrim) scrim.classList.toggle("show", open);
+  }
+  if (toggle && side) toggle.addEventListener("click", function () { setNav(!side.classList.contains("open")); });
+  if (scrim) scrim.addEventListener("click", function () { setNav(false); });
+  var closeBtn = side && side.querySelector(".navclose");
+  if (closeBtn) closeBtn.addEventListener("click", function () { setNav(false); });
+  document.querySelectorAll("#sidenav a").forEach(function (a) {
+    a.addEventListener("click", function () { setNav(false); });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setNav(false); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 1024) setNav(false); });
+
+  var boxes = document.querySelectorAll("li.task, .cb[data-task]");
+  if (!boxes.length) return;
+  var KEY = "g4f-course:" + location.pathname.split("/").slice(-2).join("/");
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+
+  var bar = document.createElement("div");
+  bar.className = "progress";
+  document.querySelector("article").prepend(bar);
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function render() {
+    var done = 0;
+    boxes.forEach(function (el) { if (el.classList.contains("done")) done++; });
+    var pct = Math.round(100 * done / boxes.length);
+    bar.innerHTML = "<span><b>" + done + "</b> " + DIST.done + " " + boxes.length +
+      " · " + pct + "%</span><i style=\"width:" + pct + "%\"></i>";
+  }
+  boxes.forEach(function (el, i) {
+    var id = "t" + i;
+    if (state[id]) el.classList.add("done");
+    el.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") return;
+      el.classList.toggle("done");
+      state[id] = el.classList.contains("done");
+      save(); render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
