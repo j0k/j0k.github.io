@@ -100,16 +100,20 @@ Relecteur             →  lit le diff, attrape les mensonges, valide le commit
 <p>Si vous cumulez les trois rôles et rognez sur la relecture, vous gagnez en vitesse d'écriture
 et en vitesse d'accumulation de dette en même temps.</p>
 <h2 id="3-ou-lagent-est-fort-et-ou-il-echoue">3. Où l'agent est fort et où il échoue</h2>
-<p><strong>Fort sur :</strong>
-- le code répétitif, le code typique (CRUD, configs, tests par l'exemple) ;
-- le portage entre langages et bibliothèques ;
-- l'explication du code d'autrui ;
-- les modifications massives et répétitives.</p>
-<p><strong>Échoue sur :</strong>
-- le contexte interne inconnu (« comment on fait les choses ici ») ;
-- les longues chaînes d'exigences sans vérification ;
-- les versions exactes d'API absentes des données d'entraînement ;
-- les tâches où « correct » = « ce que le métier a décidé », et non « ce que fait internet ».</p>
+<p><strong>Fort sur :</strong></p>
+<ul>
+<li>le code répétitif, le code typique (CRUD, configs, tests par l'exemple) ;</li>
+<li>le portage entre langages et bibliothèques ;</li>
+<li>l'explication du code d'autrui ;</li>
+<li>les modifications massives et répétitives.</li>
+</ul>
+<p><strong>Échoue sur :</strong></p>
+<ul>
+<li>le contexte interne inconnu (« comment on fait les choses ici ») ;</li>
+<li>les longues chaînes d'exigences sans vérification ;</li>
+<li>les versions exactes d'API absentes des données d'entraînement ;</li>
+<li>les tâches où « correct » = « ce que le métier a décidé », et non « ce que fait internet ».</li>
+</ul>
 <p>Conclusion : donnez à l'agent ce qui se vérifie, gardez pour vous ce qui demande du jugement.</p>
 <h2 id="4-le-modele-nest-pas-le-facteur-principal">4. Le modèle n'est pas le facteur principal</h2>
 <p>Ordre d'influence sur le résultat :</p>
@@ -162,7 +166,7 @@ et en vitesse d'accumulation de dette en même temps.</p>
 <script>
 (function () {
   /* --- кнопка «Поделиться» --- */
-  var SHARE_ORIGIN = "https://j0k.github.io/vibecoding/";
+  var SHARE_ORIGIN = "https://juri-konoplev.pro/vibecoding/";
   document.querySelectorAll(".share").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var path = btn.getAttribute("data-share") || "";

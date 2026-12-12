@@ -38,12 +38,14 @@ and debt accumulation speed at the same time.
 ## 3. Where the agent is strong and where it fails
 
 **Strong at:**
+
 - boilerplate, typical code (CRUD, configs, tests by example);
 - porting between languages and libraries;
 - explaining someone else's code;
 - mass, repetitive edits.
 
 **Fails at:**
+
 - unfamiliar internal context ("how we do things here");
 - long chains of requirements without verification;
 - exact API versions that are not in the training data;

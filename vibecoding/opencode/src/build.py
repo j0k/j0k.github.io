@@ -290,7 +290,11 @@ def rewrite_links(text, module_slug=None):
 
 
 def escape_placeholders(text):
-    """Экранировать < и > в обычном тексте, чтобы <плейсхолдеры> не стали тегами."""
+    """Экранирует < и > в обычном тексте, чтобы <плейсхолдеры> не стали тегами.
+
+    Важно: ведущие ">" в начале строки — это разметка цитаты (blockquote).
+    Их экранировать нельзя, иначе цитата превращается в текст "&gt; ...".
+    """
     out = []
     in_fence = False
     for line in text.splitlines(keepends=True):
@@ -302,12 +306,28 @@ def escape_placeholders(text):
         if in_fence:
             out.append(line)
             continue
-        parts = re.split(r"(`[^`]*`)", line)
+
+        body, nl = line, ""
+        if body.endswith("\r\n"):
+            body, nl = body[:-2], "\r\n"
+        elif body.endswith("\n"):
+            body, nl = body[:-1], "\n"
+
+        # отрезаем маркеры цитаты "> ", ">", "> > " и т.п.
+        m = re.match(r"^(\s*(?:>\s?)+)", body)
+        prefix = m.group(1) if m else ""
+        rest = body[len(prefix):]
+
+        if "</" in rest or "<a " in rest or "<code>" in rest:
+            out.append(line)
+            continue
+
+        parts = re.split(r"(`[^`]*`)", rest)
         for i, part in enumerate(parts):
             if part.startswith("`") and part.endswith("`") and len(part) > 1:
                 continue
             parts[i] = part.replace("<", "&lt;").replace(">", "&gt;")
-        out.append("".join(parts))
+        out.append(prefix + "".join(parts) + nl)
     return "".join(out)
 
 
@@ -438,7 +458,7 @@ TEMPLATE = """<!DOCTYPE html>
 SCRIPT = """<script>
 (function () {
   /* --- кнопка «Поделиться» --- */
-  var SHARE_ORIGIN = "https://j0k.github.io/vibecoding/";
+  var SHARE_ORIGIN = "https://juri-konoplev.pro/vibecoding/";
   document.querySelectorAll(".share").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var path = btn.getAttribute("data-share") || "";

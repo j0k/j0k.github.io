@@ -69,10 +69,12 @@
 <pre><code class="language-bash">pytest -q      # or your test command
 ruff check .
 </code></pre>
-<p><strong>Critère d'acceptation :</strong>
-- Toutes les commandes de <code>AGENTS.md</code> s'exécutent sans erreur.
-- Le fichier ne contient pas de mots génériques (« écris du bon code ») — uniquement des règles vérifiables.
-- Pas plus de 40 lignes.</p>
+<p><strong>Critère d'acceptation :</strong></p>
+<ul>
+<li>Toutes les commandes de <code>AGENTS.md</code> s'exécutent sans erreur.</li>
+<li>Le fichier ne contient pas de mots génériques (« écris du bon code ») — uniquement des règles vérifiables.</li>
+<li>Pas plus de 40 lignes.</li>
+</ul>
 <hr />
 <h2 id="tache-2-leffet-dagentsmd-30-min">Tâche 2. L'effet d'AGENTS.md (30 min)</h2>
 <p>Faites la même tâche deux fois dans des sessions <strong>nouvelles</strong> :</p>
@@ -83,13 +85,38 @@ B) avec AGENTS.md
 <pre><code>Ajoute une fonction qui additionne les nombres d'une liste de chaînes,
 en ignorant les valeurs non numériques. Écris des tests.
 </code></pre>
-<p><strong>Consignez dans le rapport :</strong>
-| | A (sans) | B (avec) |
-| --- | --- | --- |
-| le style correspondait au projet | | |
-| le bon framework de test a été utilisé | | |
-| nombre d'itérations | | |
-| coût de la session | | |</p>
+<p><strong>Consignez dans le rapport :</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>A (sans)</th>
+<th>B (avec)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>le style correspondait au projet</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>le bon framework de test a été utilisé</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>nombre d'itérations</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>coût de la session</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
 <p><strong>Critère d'acceptation :</strong> une sortie montre au moins une différence.</p>
 <hr />
 <h2 id="tache-3-des-liens-plutot-que-des-paraphrases-25-min">Tâche 3. Des liens plutôt que des paraphrases (25 min)</h2>
@@ -164,7 +191,7 @@ et pourquoi.</p>
 <script>
 (function () {
   /* --- кнопка «Поделиться» --- */
-  var SHARE_ORIGIN = "https://j0k.github.io/vibecoding/";
+  var SHARE_ORIGIN = "https://juri-konoplev.pro/vibecoding/";
   document.querySelectorAll(".share").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var path = btn.getAttribute("data-share") || "";

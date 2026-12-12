@@ -69,10 +69,12 @@
 <pre><code class="language-bash">pytest -q      # или ваша команда тестов
 ruff check .
 </code></pre>
-<p><strong>Приёмка:</strong>
-- Все команды из <code>AGENTS.md</code> запускаются без ошибок.
-- В файле нет общих слов («пишите хороший код») — только проверяемые правила.
-- Не больше 40 строк.</p>
+<p><strong>Приёмка:</strong></p>
+<ul>
+<li>Все команды из <code>AGENTS.md</code> запускаются без ошибок.</li>
+<li>В файле нет общих слов («пишите хороший код») — только проверяемые правила.</li>
+<li>Не больше 40 строк.</li>
+</ul>
 <hr />
 <h2 id="2-agentsmd-30">Задание 2. Эффект AGENTS.md (30 мин)</h2>
 <p>Выполните одну и ту же задачу дважды в <strong>новых</strong> сессиях:</p>
@@ -83,13 +85,38 @@ B) с AGENTS.md
 <pre><code>Добавь функцию, которая считает сумму чисел из списка строк,
 пропуская нечисловые значения. Напиши тесты.
 </code></pre>
-<p><strong>Записать в отчёт:</strong>
-| | A (без) | B (с) |
-| --- | --- | --- |
-| стиль совпал с проектом | | |
-| использован правильный тест-фреймворк | | |
-| число итераций | | |
-| стоимость сессии | | |</p>
+<p><strong>Записать в отчёт:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>A (без)</th>
+<th>B (с)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>стиль совпал с проектом</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>использован правильный тест-фреймворк</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>число итераций</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>стоимость сессии</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
 <p><strong>Приёмка:</strong> есть вывод, в котором видна хотя бы одна разница.</p>
 <hr />
 <h2 id="3-25">Задание 3. Ссылки вместо пересказа (25 мин)</h2>
@@ -163,7 +190,7 @@ B) с AGENTS.md
 <script>
 (function () {
   /* --- кнопка «Поделиться» --- */
-  var SHARE_ORIGIN = "https://j0k.github.io/vibecoding/";
+  var SHARE_ORIGIN = "https://juri-konoplev.pro/vibecoding/";
   document.querySelectorAll(".share").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var path = btn.getAttribute("data-share") || "";

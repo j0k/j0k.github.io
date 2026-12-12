@@ -18,6 +18,7 @@ ruff check .
 ```
 
 **Acceptance:**
+
 - All commands from `AGENTS.md` run without errors.
 - The file contains no generic words ("write good code") — only verifiable rules.
 - No more than 40 lines.
@@ -41,6 +42,7 @@ skipping non-numeric values. Write tests.
 ```
 
 **Record in the report:**
+
 | | A (without) | B (with) |
 | --- | --- | --- |
 | style matched the project | | |

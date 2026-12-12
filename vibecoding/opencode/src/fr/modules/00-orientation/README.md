@@ -38,12 +38,14 @@ et en vitesse d'accumulation de dette en même temps.
 ## 3. Où l'agent est fort et où il échoue
 
 **Fort sur :**
+
 - le code répétitif, le code typique (CRUD, configs, tests par l'exemple) ;
 - le portage entre langages et bibliothèques ;
 - l'explication du code d'autrui ;
 - les modifications massives et répétitives.
 
 **Échoue sur :**
+
 - le contexte interne inconnu (« comment on fait les choses ici ») ;
 - les longues chaînes d'exigences sans vérification ;
 - les versions exactes d'API absentes des données d'entraînement ;

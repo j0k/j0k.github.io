@@ -18,6 +18,7 @@ ruff check .
 ```
 
 **Critère d'acceptation :**
+
 - Toutes les commandes de `AGENTS.md` s'exécutent sans erreur.
 - Le fichier ne contient pas de mots génériques (« écris du bon code ») — uniquement des règles vérifiables.
 - Pas plus de 40 lignes.
@@ -41,6 +42,7 @@ en ignorant les valeurs non numériques. Écris des tests.
 ```
 
 **Consignez dans le rapport :**
+
 | | A (sans) | B (avec) |
 | --- | --- | --- |
 | le style correspondait au projet | | |

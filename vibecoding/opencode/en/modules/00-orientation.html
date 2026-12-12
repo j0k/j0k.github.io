@@ -100,16 +100,20 @@ Reviewer     →  reads the diff, catches lies, commits
 <p>If you combine all three and cut corners on review, you get writing speed
 and debt accumulation speed at the same time.</p>
 <h2 id="3-where-the-agent-is-strong-and-where-it-fails">3. Where the agent is strong and where it fails</h2>
-<p><strong>Strong at:</strong>
-- boilerplate, typical code (CRUD, configs, tests by example);
-- porting between languages and libraries;
-- explaining someone else's code;
-- mass, repetitive edits.</p>
-<p><strong>Fails at:</strong>
-- unfamiliar internal context ("how we do things here");
-- long chains of requirements without verification;
-- exact API versions that are not in the training data;
-- tasks where "correct" = "what the business decided", not "what the internet does".</p>
+<p><strong>Strong at:</strong></p>
+<ul>
+<li>boilerplate, typical code (CRUD, configs, tests by example);</li>
+<li>porting between languages and libraries;</li>
+<li>explaining someone else's code;</li>
+<li>mass, repetitive edits.</li>
+</ul>
+<p><strong>Fails at:</strong></p>
+<ul>
+<li>unfamiliar internal context ("how we do things here");</li>
+<li>long chains of requirements without verification;</li>
+<li>exact API versions that are not in the training data;</li>
+<li>tasks where "correct" = "what the business decided", not "what the internet does".</li>
+</ul>
 <p>Conclusion: give the agent what can be verified, and keep for yourself what requires judgment.</p>
 <h2 id="4-the-model-is-not-the-main-factor">4. The model is not the main factor</h2>
 <p>Order of influence on the result:</p>
@@ -162,7 +166,7 @@ than one properly applied <code>AGENTS.md</code> and one working test.</p>
 <script>
 (function () {
   /* --- кнопка «Поделиться» --- */
-  var SHARE_ORIGIN = "https://j0k.github.io/vibecoding/";
+  var SHARE_ORIGIN = "https://juri-konoplev.pro/vibecoding/";
   document.querySelectorAll(".share").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var path = btn.getAttribute("data-share") || "";

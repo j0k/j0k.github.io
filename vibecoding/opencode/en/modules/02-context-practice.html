@@ -69,10 +69,12 @@
 <pre><code class="language-bash">pytest -q      # or your test command
 ruff check .
 </code></pre>
-<p><strong>Acceptance:</strong>
-- All commands from <code>AGENTS.md</code> run without errors.
-- The file contains no generic words ("write good code") — only verifiable rules.
-- No more than 40 lines.</p>
+<p><strong>Acceptance:</strong></p>
+<ul>
+<li>All commands from <code>AGENTS.md</code> run without errors.</li>
+<li>The file contains no generic words ("write good code") — only verifiable rules.</li>
+<li>No more than 40 lines.</li>
+</ul>
 <hr />
 <h2 id="task-2-the-effect-of-agentsmd-30-min">Task 2. The effect of AGENTS.md (30 min)</h2>
 <p>Do the same task twice in <strong>new</strong> sessions:</p>
@@ -83,13 +85,38 @@ B) with AGENTS.md
 <pre><code>Add a function that sums the numbers from a list of strings,
 skipping non-numeric values. Write tests.
 </code></pre>
-<p><strong>Record in the report:</strong>
-| | A (without) | B (with) |
-| --- | --- | --- |
-| style matched the project | | |
-| the correct test framework was used | | |
-| number of iterations | | |
-| session cost | | |</p>
+<p><strong>Record in the report:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>A (without)</th>
+<th>B (with)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>style matched the project</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>the correct test framework was used</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>number of iterations</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>session cost</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
 <p><strong>Acceptance:</strong> there is output that shows at least one difference.</p>
 <hr />
 <h2 id="task-3-links-instead-of-retelling-25-min">Task 3. Links instead of retelling (25 min)</h2>
@@ -163,7 +190,7 @@ plus a conclusion on which one you would pick and why.</p>
 <script>
 (function () {
   /* --- кнопка «Поделиться» --- */
-  var SHARE_ORIGIN = "https://j0k.github.io/vibecoding/";
+  var SHARE_ORIGIN = "https://juri-konoplev.pro/vibecoding/";
   document.querySelectorAll(".share").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var path = btn.getAttribute("data-share") || "";
