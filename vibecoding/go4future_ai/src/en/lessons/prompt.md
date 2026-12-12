@@ -1,6 +1,6 @@
-# Prompt for this lesson
+# Prompt for this topic
 
-The very text from which this course was assembled. You can copy it in full and
+The very text from which this workshop was assembled. You can copy it in full and
 repeat the structure yourself — or take it as an example of how to formulate
 a task for the agent.
 
@@ -53,7 +53,7 @@ a task for the agent.
 
 ## What's worth noticing here
 
-This prompt is an example of what the whole course is about. It works because:
+This prompt is an example of what the whole workshop is about. It works because:
 
 - **structure is set** — a numbered list, not "make it beautiful";
 - **there are criteria** — "the same design", "in three languages", "convenient

@@ -6,7 +6,7 @@
 
 ## When you need this
 
-OpenCode won't install or won't start, and the lesson time is running. This is not a failure —
+OpenCode won't install or won't start, and the workshop time is running. This is not a failure —
 it's a normal situation, and there is a second tool for it.
 
 **Snaper** is an environment for working with AI agents through a browser and a local client.
@@ -37,7 +37,7 @@ The main thing: **changing the tool doesn't change the method.**
 | `AGENTS.md` as project memory | the look of the interface |
 | checking the result in the browser | — |
 
-That's why all lessons 05 through 13 work in OpenCode, in Snaper, in Claude
+That's why all topics 05 through 13 work in OpenCode, in Snaper, in Claude
 Code, and in Cursor. The difference is in the buttons, not in the approach.
 
 ---
@@ -49,8 +49,8 @@ Three options, in increasing order of effort:
 1. **Work in pairs.** Sit next to a neighbor who has already installed it and do the steps
    together. The method matters more than your personal terminal.
 2. **A browser agent.** Any agent with access to files will do for practice
-   in the lesson.
-3. **At home.** All course materials are here, you'll go through the steps after the lesson —
+   in the workshop.
+3. **At home.** All workshop materials are here, you'll go through the steps after the workshop —
    nothing will be lost.
 
 ---

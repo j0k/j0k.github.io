@@ -35,7 +35,7 @@ mix them in one session.
 
 | Key | What it does |
 | --- | --- |
-| `Ctrl+P` | list of commands (see lesson 12) |
+| `Ctrl+P` | list of commands (see topic 12) |
 | `Shift+Tab` | next agent |
 | `Ctrl+Tab` | next session tab |
 | `Esc` | interrupt the agent's current work |

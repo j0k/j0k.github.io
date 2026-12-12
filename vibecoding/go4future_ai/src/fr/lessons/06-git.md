@@ -71,7 +71,7 @@ pas commité. À utiliser en connaissance de cause.
 ## Ce que nous ne faisons PAS aujourd'hui
 
 Nous ne configurons pas GitHub, nous ne poussons pas vers le cloud, nous ne
-travaillons pas avec des branches. C'est l'étape suivante, après la séance.
+travaillons pas avec des branches. C'est l'étape suivante, après le thème.
 Aujourd'hui, un historique local suffit.
 
 ---

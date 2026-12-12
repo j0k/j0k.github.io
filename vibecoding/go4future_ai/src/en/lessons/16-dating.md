@@ -4,7 +4,7 @@
 
 ---
 
-> Like lesson 15, this is not part of the two-hour master class.
+> Like topic 15, this is not part of the two-hour workshop.
 > It's a starting point: what you need for a dating app and where to begin.
 
 ---

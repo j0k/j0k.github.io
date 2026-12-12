@@ -36,7 +36,7 @@ mélanger dans une seule session.
 
 | Touche | Ce qu'elle fait |
 | --- | --- |
-| `Ctrl+P` | liste des commandes (voir séance 12) |
+| `Ctrl+P` | liste des commandes (voir thème 12) |
 | `Shift+Tab` | l'agent suivant |
 | `Ctrl+Tab` | l'onglet de session suivant |
 | `Esc` | interrompre le travail en cours de l'agent |

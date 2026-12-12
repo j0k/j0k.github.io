@@ -53,7 +53,7 @@ npm install -g @opencode/cli
 ```
 
 > OpenCode pour Windows via les gestionnaires de paquets n'est pas pris en
-> charge — utilisez WSL ou le binaire standalone (voir séance 03).
+> charge — utilisez WSL ou le binaire standalone (voir thème 03).
 
 ---
 
@@ -99,9 +99,9 @@ et n'a rien inventé.
 | Symptôme | Que faire |
 | --- | --- |
 | `command not found: opencode` | redémarrer le terminal, vérifier le `PATH` |
-| l'installation échoue sur le CPU | il faut un processeur plus récent que 2010, voir séance 03 |
+| l'installation échoue sur le CPU | il faut un processeur plus récent que 2010, voir thème 03 |
 | impossible de connecter le modèle | vérifier la clé, essayer un autre fournisseur |
-| rien ne fonctionne | Snaper, séance 04 |
+| rien ne fonctionne | Snaper, thème 04 |
 
 ---
 

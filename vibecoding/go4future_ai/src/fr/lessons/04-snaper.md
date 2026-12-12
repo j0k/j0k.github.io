@@ -6,7 +6,7 @@
 
 ## Quand c'est nécessaire
 
-OpenCode ne s'installe pas ou ne démarre pas, et le temps de la séance file. Ce
+OpenCode ne s'installe pas ou ne démarre pas, et le temps du thème file. Ce
 n'est pas un échec — c'est une situation prévue, il existe un second outil pour
 ça.
 
@@ -39,7 +39,7 @@ L'essentiel : **changer d'outil ne change pas la méthode.**
 | `AGENTS.md` comme mémoire du projet | l'apparence de l'interface |
 | la vérification du résultat dans le navigateur | — |
 
-C'est pourquoi toutes les séances de 05 à 13 fonctionnent dans OpenCode, dans
+C'est pourquoi tous les thèmes de 05 à 13 fonctionnent dans OpenCode, dans
 Snaper, dans Claude Code et dans Cursor. La différence tient aux boutons, pas à
 l'approche.
 
@@ -53,9 +53,9 @@ Trois options, par effort croissant :
    et faites les étapes ensemble. La méthode compte plus que votre terminal
    personnel.
 2. **Un agent dans le navigateur.** N'importe quel agent ayant accès aux fichiers
-   conviendra pour pratiquer pendant la séance.
+   conviendra pour pratiquer pendant le thème.
 3. **À la maison.** Toutes les ressources du cours sont ici, vous ferez les
-   étapes après la séance — rien ne se perdra.
+   étapes après le thème — rien ne se perdra.
 
 ---
 

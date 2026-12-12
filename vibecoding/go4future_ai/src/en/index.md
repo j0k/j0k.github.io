@@ -1,12 +1,13 @@
-# Vibe coding with AI: from idea to your own site
+# Workshop #01: from idea to your own site
 
-**Go4Future · practical master class · 2 hours**
+**Go4Future · 12 December 2026 · 16:00–18:00 · Saint Petersburg**
 
-A course about how to stop asking AI to "write something" and start building
-things that work: first a training site, then your own personal one, then a project.
+This is the material of the **first practical workshop**, not the whole course.
+Two hours, bring your laptop, no slides: install the tools, build the first site,
+learn to roll back when something breaks.
 
-In two hours you will install the tools, make your first site from scratch, see it
-in the browser, and understand how to roll back if something breaks.
+More workshops will follow — your own site, a project site, a bot. Here is what
+we covered on 12 December, plus the starting points for what comes next.
 
 ---
 
@@ -18,7 +19,7 @@ that is impossible to maintain.
 
 **You don't need to be a programmer.** You need a laptop and two hours.
 
-## What you'll take away from the session
+## What you took away from the workshop
 
 - A working OpenCode on your laptop.
 - One local git repository with a commit history.
@@ -28,7 +29,7 @@ that is impossible to maintain.
 
 ## Program
 
-| # | Lesson | Why |
+| # | Topic | Why |
 | --- | --- | --- |
 | 00 | Introduction | format, expectations, rules |
 | 01 | Basics: models, context, memory | understand what the agent remembers and what it doesn't |
@@ -48,8 +49,10 @@ that is impossible to maintain.
 | 15 | Bonus: a Telegram bot | answers like you and books meetings |
 | 16 | Bonus: a dating app | profiles, matches, messaging |
 
-Lessons 15 and 16 are marked with an asterisk as separate tasks: we don't go
-through them in full, but the materials and prompts for them are right here.
+Topics 00–14 are the two hours of the workshop, in order. Topics 15 and 16 are
+marked with an asterisk in the announcement: they are separate tasks we do not
+go through in full. Their materials and prompts are here — in case you want to
+start on them.
 
 ## Three rules, more important than everything else
 
@@ -62,13 +65,20 @@ through them in full, but the materials and prompts for them are right here.
 
 ## Materials
 
+The workshop took place on 12 December 2026, 16:00–18:00, Saint Petersburg,
+51 Rimskogo-Korsakova Ave., "Mamin bazar" cafe.
+
 **[Download the training site](downloads/training-site.zip)** — the
 `training-site.zip` archive with a ready skeleton: `index.html` and `AGENTS.md`.
 Unpack it into `~/edu/my-site`, open `index.html` in a browser — and you can
-start.
+follow the steps from the workshop.
+
+**[Download the whole workshop](downloads/go4future-ai-course.zip)** — this
+site in full: all topics, three languages, the Markdown sources and the builder.
+Works offline, no server needed.
 
 Club group: [t.me/go4future_club](https://t.me/go4future_club).
-Event page: [go4future.timepad.ru/event/4350158](https://go4future.timepad.ru/event/4350158/).
+Workshop page: [go4future.timepad.ru/event/4350158](https://go4future.timepad.ru/event/4350158/).
 
 ## What you need in advance
 
@@ -79,12 +89,12 @@ Event page: [go4future.timepad.ru/event/4350158](https://go4future.timepad.ru/ev
 - 2 hours without distractions.
 
 If OpenCode won't install — that's normal, there is Snaper for that
-(lesson 04) and support on site.
+(topic 04) and support on site.
 
 ---
 
-## About this lesson
+## About this workshop
 
 Everything you are reading was assembled from one prompt — the very one you can
-open on the [«Prompt for this lesson»](lessons/prompt.html) page. It is also part of
-the course materials: if you want to repeat this site yourself, start with it.
+open on the [«Prompt for this workshop»](lessons/prompt.html) page. It is also part of
+the workshop materials: if you want to repeat this site yourself, start with it.

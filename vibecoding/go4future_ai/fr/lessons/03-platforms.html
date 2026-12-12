@@ -12,12 +12,12 @@
 <div class="layout">
   <aside class="side" id="sidenav">
     <button type="button" class="navclose" aria-label="Fermer le menu">×</button>
-    <a class="brand" href="../../index.html"><b>Vibecoding avec l'IA</b><span>Go4Future · de l'idée à votre site</span></a>
-    <div class="ratio">17 leçons · pratique dès le premier jour</div>
-    <div class="group-title">Cours</div>
+    <a class="brand" href="../../index.html"><b>Vibecoding avec l'IA</b><span>Go4Future · atelier #01 · 12.12.2026</span></a>
+    <div class="ratio">17 thèmes · 2 heures · pratique dès le premier jour</div>
+    <div class="group-title">Atelier</div>
     <a class="nav" href="../../index.html">Aperçu<small>Programme et règles</small></a>
-    <div class="group-title">Leçons</div>
-    <a class="nav" href="00-intro.html"><span class="num">00</span>Présentation<small>qui nous sommes, ce qu'on construit, comment ça marche</small></a>
+    <div class="group-title">Thèmes</div>
+    <a class="nav" href="00-intro.html"><span class="num">00</span>Présentation<small>qui nous sommes, ce qu'on construit, comment ça se passe</small></a>
     <a class="nav" href="01-basics.html"><span class="num">01</span>Base : modèles, contexte, mémoire<small>comment le modèle pense et ce qu'il retient</small></a>
     <a class="nav" href="02-install.html"><span class="num">02</span>Installer OpenCode et Snaper<small>deux outils, cinq minutes</small></a>
     <a class="nav active" href="03-platforms.html"><span class="num">03</span>Installation sur toute plateforme<small>macOS, Windows, Linux</small></a>
@@ -32,10 +32,11 @@
     <a class="nav" href="12-sessions.html"><span class="num">12</span>Ctrl+P, session-id, reprise<small>comment reprendre le travail de la veille</small></a>
     <a class="nav" href="13-build.html"><span class="num">13</span>Ajouter des éléments et lancer<small>modifier, lancer, vérifier dans le navigateur</small></a>
     <a class="nav" href="14-yourproject.html"><span class="num">14</span>Du site d'entraînement au vôtre<small>site personnel et site de projet</small></a>
+    <div class="group-title">Tâches bonus</div>
     <a class="nav" href="15-tgbot.html"><span class="num">15</span>Bonus : un bot Telegram<small>parle comme vous et prend les rendez-vous</small></a>
     <a class="nav" href="16-dating.html"><span class="num">16</span>Bonus : une app de rencontre<small>profils, matchs, messagerie</small></a>
     <div class="group-title">Ressources</div>
-    <a class="nav" href="prompt.html">Le prompt de cette leçon<small>le texte que vous lisez</small></a>
+    <a class="nav" href="prompt.html">Le prompt de cet atelier<small>le texte que vous lisez</small></a>
     <div class="foot">
       <a href="../../index.html">← Tous les cours</a><br>
       <a class="club" href="https://t.me/go4future_club" target="_blank" rel="noopener">Groupe du club sur Telegram →</a><br>
@@ -57,6 +58,86 @@
     <article>
 <h1 id="03-installation-sur-toute-plateforme">03. Installation sur toute plateforme</h1>
 <p><strong>10 minutes · un aide-mémoire, pas une conférence</strong></p>
+<hr />
+<h2 id="dabord-ouvrir-un-terminal">D'abord, ouvrir un terminal</h2>
+<p>Le terminal, c'est la fenêtre où l'on tape des commandes. OpenCode y vit aussi,
+donc la première chose à régler, c'est où se trouve cette fenêtre sur votre
+machine.</p>
+<p><strong>macOS</strong></p>
+<p><code>⌘ + Space</code>, tapez <code>Terminal</code>, Entrée. Ou Finder → Applications → Utilitaires →
+Terminal. Celui d'origine suffit ; iTerm2 seulement si vous l'utilisez déjà.</p>
+<p><strong>Windows</strong></p>
+<p>C'est ici que trois fenêtres différentes se confondent — et c'est la première
+raison pour laquelle l'installation « ne marche pas »  :</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fenêtre</th>
+<th>À quoi ça ressemble</th>
+<th>Pour quoi faire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows Terminal</strong></td>
+<td>moderne, avec des onglets</td>
+<td>recommandé  : y ouvrent PowerShell et Ubuntu</td>
+</tr>
+<tr>
+<td><strong>PowerShell</strong></td>
+<td>fond bleu, invite <code>PS C:\&gt;</code></td>
+<td>c'est là que tourne <code>wsl --install</code></td>
+</tr>
+<tr>
+<td><strong>cmd</strong></td>
+<td>fenêtre noire, <code>C:\&gt;</code></td>
+<td>ne convient pas  : les commandes de l'atelier n'y marchent pas</td>
+</tr>
+</tbody>
+</table></div>
+<p>Comment l'ouvrir  :</p>
+<ol>
+<li>Clic droit sur le bouton Démarrer → <strong>Terminal</strong> (Windows 11) ou
+   <strong>Windows PowerShell (administrateur)</strong>.</li>
+<li>Ou <code>Win + X</code> — la même liste.</li>
+<li>Pas de Windows Terminal  ? Microsoft Store → « Windows Terminal », gratuit,
+   en un clic.</li>
+</ol>
+<p>Deux étapes que l'on saute le plus souvent  :</p>
+<ul>
+<li><code>wsl --install</code> se lance <strong>en administrateur</strong>, sinon il refuse.</li>
+<li>Après le redémarrage, <strong>Ubuntu</strong> apparaît dans le menu Démarrer. Ouvrez-le,
+  pas PowerShell  : on installe OpenCode par la commande Linux, et dans Ubuntu
+  elle fonctionne telle quelle. Le premier lancement demande un identifiant et un
+  mot de passe — le mot de passe ne s'affiche pas pendant la saisie, c'est
+  normal, tapez et appuyez sur Entrée.</li>
+</ul>
+<p><strong>Linux</strong></p>
+<p><code>Ctrl + Alt + T</code> dans la plupart des distributions, ou « Terminal » dans le menu.</p>
+<p><strong>Comment coller les commandes</strong></p>
+<p><code>Ctrl + V</code> ne marche pas dans un terminal — il tape <code>^V</code>. Collez ainsi  :</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Système</th>
+<th>Coller</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>⌘ + V</code></td>
+</tr>
+<tr>
+<td>Windows Terminal, Ubuntu</td>
+<td>clic droit à la souris ou <code>Ctrl + Shift + V</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Pour vérifier que la fenêtre est la bonne, tapez <code>echo $SHELL</code> — la réponse
+ressemble à <code>/bin/zsh</code> ou <code>/bin/bash</code>. Dans PowerShell la même commande
+n'affiche rien  : si vous vouliez travailler dans Ubuntu, ce n'est pas la bonne
+fenêtre.</p>
 <hr />
 <h2 id="macos">macOS</h2>
 <p><strong>Apple Silicon (M1–M4) :</strong></p>
@@ -137,6 +218,7 @@ si vous avez besoin d'aide.</p>
 <hr />
 <h2 id="checklist">Checklist</h2>
 <ul>
+<li class="task"><span class="cb"></span>J'ai ouvert un terminal et je sais coller des commandes</li>
 <li class="task"><span class="cb"></span>Je connais ma plateforme et mon architecture</li>
 <li class="task"><span class="cb"></span>OpenCode est installé et répond à <code>--version</code></li>
 <li class="task"><span class="cb"></span>Je comprends où chercher le problème s'il ne démarre pas</li>

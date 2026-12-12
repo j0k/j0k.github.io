@@ -1,6 +1,6 @@
 # 07. Two ways: prompt and AGENTS.md
 
-**15 minutes · the key lesson**
+**15 minutes · the key topic**
 
 ---
 

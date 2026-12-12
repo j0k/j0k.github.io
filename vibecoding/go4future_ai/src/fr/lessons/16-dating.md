@@ -4,7 +4,7 @@
 
 ---
 
-> Comme la séance 15, ce n'est pas une partie de l'atelier de deux heures.
+> Comme le thème 15, ce n'est pas une partie de l'atelier de deux heures.
 > C'est une entrée en matière : ce qu'il faut pour une application de rencontre et par où commencer.
 
 ---

@@ -11,7 +11,7 @@
 | sert à maîtriser le processus | sert à travailler |
 | peut être jeté | ne peut pas être jeté |
 | texte de remplissage | votre texte réel et votre expérience |
-| se fait pendant la séance | se fait après |
+| se fait pendant le thème | se fait après |
 
 Le site d'aujourd'hui est un brouillon du processus, pas votre vitrine. La
 vitrine, vous la construirez vous-même, en sachant déjà comment cela marche.
@@ -47,7 +47,7 @@ Si vous avez un produit, il doit avoir **son** site et **son** dossier :
 ```
 
 Pourquoi à part : autre contexte, autre audience, autre `AGENTS.md`. Les
-mélanger, c'est la même erreur qu'avec les dossiers (séance 08).
+mélanger, c'est la même erreur qu'avec les dossiers (thème 08).
 
 ---
 
@@ -81,7 +81,7 @@ semblable à vous, et non à tous les autres.
 
 - Votre domaine et la publication du site.
 - Un second projet : le site du produit ou un bot.
-- Les séances bonus 15 et 16 — si vous en voulez davantage.
+- Les thèmes bonus 15 et 16 — si vous en voulez davantage.
 
 Les ressources restent avec vous. Rien ne disparaît après l'atelier.
 

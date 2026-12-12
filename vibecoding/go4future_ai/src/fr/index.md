@@ -1,15 +1,13 @@
-# Vibecoding avec l'IA : de l'idée à votre site
+# Atelier #01 : de l'idée à votre site
 
-**Go4Future · atelier pratique · 2 heures**
+**Go4Future · 12 décembre 2026 · 16h00–18h00 · Saint-Pétersbourg**
 
-Un cours sur comment arrêter de demander à l'IA « écris quelque chose » et
-commencer à assembler des choses qui fonctionnent : d'abord un site
-d'entraînement, puis votre site personnel, puis un projet.
+Ceci est le contenu du **premier atelier pratique**, pas du cours entier.
+Deux heures, avec votre ordinateur, sans diapositives  : on installe les outils,
+on construit le premier site, on apprend à revenir en arrière quand ça casse.
 
-En deux heures, vous installerez les outils, réaliserez un premier site de zéro,
-le verrez dans le navigateur et comprendrez comment revenir en arrière si
-quelque chose casse.
-
+D'autres ateliers suivront — votre site personnel, le site d'un projet, un bot.
+Ici se trouve ce que nous avons vu le 12 décembre, et les pistes pour la suite.
 ---
 
 ## Pour qui
@@ -20,7 +18,7 @@ une belle bouillie impossible à maintenir.
 
 **Pas besoin d'être développeur.** Il faut un ordinateur portable et deux heures.
 
-## Ce que vous emportez de la séance
+## Ce que vous avez emporté de l'atelier
 
 - OpenCode qui fonctionne sur votre ordinateur portable.
 - Un dépôt git local avec un historique de commits.
@@ -30,7 +28,7 @@ une belle bouillie impossible à maintenir.
 
 ## Programme
 
-| # | Séance | Pourquoi |
+| # | Thème | Pourquoi |
 | --- | --- | --- |
 | 00 | Présentation | format, attentes, règles |
 | 01 | Base : modèles, contexte, mémoire | comprendre ce que l'agent retient et ce qu'il ne retient pas |
@@ -50,9 +48,10 @@ une belle bouillie impossible à maintenir.
 | 15 | Bonus : un bot Telegram | répond comme vous et prend les rendez-vous |
 | 16 | Bonus : une app de rencontre | profils, matchs, messagerie |
 
-Les séances 15 et 16 sont marquées d'une étoile comme des tâches à part : nous
-ne les parcourons pas entièrement, mais les supports et les prompts
-correspondants se trouvent ici.
+Les thèmes 00–14 sont les deux heures de l'atelier, dans l'ordre. Les thèmes 15
+et 16 sont marqués d'une étoile dans l'annonce  : ce sont des tâches à part,
+que nous ne parcourons pas entièrement. Leurs supports et prompts sont ici —
+au cas où vous voudriez commencer.
 
 ## Trois règles, plus importantes que tout le reste
 
@@ -67,13 +66,20 @@ correspondants se trouvent ici.
 
 ## Ressources
 
+L'atelier a eu lieu le 12 décembre 2026, de 16h00 à 18h00, à Saint-Pétersbourg,
+51 av. Rimski-Korsakov, café « Mamin bazar ».
+
 **[Télécharger le site d'entraînement](downloads/training-site.zip)** —
 l'archive `training-site.zip` avec une base prête : `index.html` et `AGENTS.md`.
 Décompressez-la dans `~/edu/my-site`, ouvrez `index.html` dans le navigateur —
-et vous pouvez commencer.
+et vous pouvez refaire les étapes de l'atelier.
+
+**[Télécharger tout l'atelier](downloads/go4future-ai-course.zip)** — ce site
+en entier  : tous les thèmes, trois langues, les sources Markdown et le
+générateur. Fonctionne hors ligne, sans serveur.
 
 Groupe du club : [t.me/go4future_club](https://t.me/go4future_club).
-Page de l'événement : [go4future.timepad.ru/event/4350158](https://go4future.timepad.ru/event/4350158/).
+Page de l'atelier : [go4future.timepad.ru/event/4350158](https://go4future.timepad.ru/event/4350158/).
 
 ## Ce qu'il faut prévoir
 
@@ -84,13 +90,13 @@ Page de l'événement : [go4future.timepad.ru/event/4350158](https://go4future
 - 2 heures sans distractions.
 
 Si OpenCode ne s'installe pas — c'est normal, il y a Snaper pour ça
-(séance 04) et le support sur place.
+(thème 04) et le support sur place.
 
 ---
 
-## À propos de cette séance
+## À propos de cet atelier
 
 Tout ce que vous lisez est assemblé à partir d'un seul prompt — celui qu'on
-peut ouvrir sur la page [« Le prompt de cette leçon »](lessons/prompt.html). Il fait
-aussi partie des ressources du cours : si vous voulez reproduire ce site chez
+peut ouvrir sur la page [« Le prompt de ce thème »](lessons/prompt.html). Il fait
+aussi partie des ressources de l'atelier : si vous voulez reproduire ce site chez
 vous, commencez par lui.

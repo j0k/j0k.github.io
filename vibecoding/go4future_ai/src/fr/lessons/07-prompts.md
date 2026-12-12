@@ -1,6 +1,6 @@
 # 07. Deux voies : prompt et AGENTS.md
 
-**15 minutes · la séance clé**
+**15 minutes · le thème clé**
 
 ---
 

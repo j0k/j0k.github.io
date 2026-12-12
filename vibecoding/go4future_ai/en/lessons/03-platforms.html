@@ -12,12 +12,12 @@
 <div class="layout">
   <aside class="side" id="sidenav">
     <button type="button" class="navclose" aria-label="Close menu">×</button>
-    <a class="brand" href="../../index.html"><b>Vibecoding with AI</b><span>Go4Future · from idea to your own site</span></a>
-    <div class="ratio">17 lessons · practice from day one</div>
-    <div class="group-title">Course</div>
+    <a class="brand" href="../../index.html"><b>Vibecoding with AI</b><span>Go4Future · workshop #01 · 12.12.2026</span></a>
+    <div class="ratio">17 topics · 2 hours · practice from day one</div>
+    <div class="group-title">Workshop</div>
     <a class="nav" href="../../index.html">Overview<small>Program and rules</small></a>
-    <div class="group-title">Lessons</div>
-    <a class="nav" href="00-intro.html"><span class="num">00</span>Introduction<small>who we are, what we build, how the lesson works</small></a>
+    <div class="group-title">Topics</div>
+    <a class="nav" href="00-intro.html"><span class="num">00</span>Introduction<small>who we are, what we build, how the workshop works</small></a>
     <a class="nav" href="01-basics.html"><span class="num">01</span>Basics: models, context, memory<small>how the model thinks and what it remembers</small></a>
     <a class="nav" href="02-install.html"><span class="num">02</span>Install OpenCode and Snaper<small>two tools, five minutes</small></a>
     <a class="nav active" href="03-platforms.html"><span class="num">03</span>Install on any platform<small>macOS, Windows, Linux</small></a>
@@ -32,10 +32,11 @@
     <a class="nav" href="12-sessions.html"><span class="num">12</span>Ctrl+P, session-id, resume<small>how to return to yesterday's work</small></a>
     <a class="nav" href="13-build.html"><span class="num">13</span>Add elements and run locally<small>edit, run, check in the browser</small></a>
     <a class="nav" href="14-yourproject.html"><span class="num">14</span>From the training site to yours<small>personal site and project site</small></a>
+    <div class="group-title">Bonus tasks</div>
     <a class="nav" href="15-tgbot.html"><span class="num">15</span>Bonus: a Telegram bot<small>talks like you and books meetings</small></a>
     <a class="nav" href="16-dating.html"><span class="num">16</span>Bonus: a dating app<small>profiles, matches, messaging</small></a>
     <div class="group-title">Materials</div>
-    <a class="nav" href="prompt.html">This lesson's prompt<small>the very text you are reading</small></a>
+    <a class="nav" href="prompt.html">This workshop's prompt<small>the very text you are reading</small></a>
     <div class="foot">
       <a href="../../index.html">← All courses</a><br>
       <a class="club" href="https://t.me/go4future_club" target="_blank" rel="noopener">Club group on Telegram →</a><br>
@@ -57,6 +58,82 @@
     <article>
 <h1 id="03-installation-on-any-platform">03. Installation on any platform</h1>
 <p><strong>10 minutes · a reference, not a lecture</strong></p>
+<hr />
+<h2 id="first-open-a-terminal">First, open a terminal</h2>
+<p>The terminal is the window where you type commands. OpenCode lives there too,
+so the first thing to sort out is where that window is on your machine.</p>
+<p><strong>macOS</strong></p>
+<p><code>⌘ + Space</code>, type <code>Terminal</code>, press Enter. Or Finder → Applications → Utilities →
+Terminal. The built-in one is enough; iTerm2 only if you already use it.</p>
+<p><strong>Windows</strong></p>
+<p>This is where three different windows get mixed up — and it is the main reason
+installation "does not work":</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Window</th>
+<th>What it looks like</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows Terminal</strong></td>
+<td>modern, with tabs</td>
+<td>recommended: opens both PowerShell and Ubuntu</td>
+</tr>
+<tr>
+<td><strong>PowerShell</strong></td>
+<td>blue background, prompt <code>PS C:\&gt;</code></td>
+<td>this is where <code>wsl --install</code> runs</td>
+</tr>
+<tr>
+<td><strong>cmd</strong></td>
+<td>black window, <code>C:\&gt;</code></td>
+<td>not suitable: the commands from this workshop do not work there</td>
+</tr>
+</tbody>
+</table></div>
+<p>How to open it:</p>
+<ol>
+<li>Right-click the Start button → <strong>Terminal</strong> (Windows 11) or
+   <strong>Windows PowerShell (Administrator)</strong>.</li>
+<li>Or press <code>Win + X</code> — same list.</li>
+<li>No Windows Terminal? Microsoft Store → "Windows Terminal", free, one click.</li>
+</ol>
+<p>Two steps people skip most often:</p>
+<ul>
+<li><code>wsl --install</code> must run <strong>as administrator</strong>, otherwise it refuses.</li>
+<li>After the reboot <strong>Ubuntu</strong> appears in the Start menu. Open that, not
+  PowerShell: we install OpenCode with the Linux command, and in Ubuntu it works
+  as is. The first launch asks you to pick a username and password — the
+  password is not shown while you type, that is normal, just type and press Enter.</li>
+</ul>
+<p><strong>Linux</strong></p>
+<p><code>Ctrl + Alt + T</code> in most distributions, or "Terminal" in the menu.</p>
+<p><strong>How to paste commands</strong></p>
+<p><code>Ctrl + V</code> does not work in a terminal — it types <code>^V</code>. Paste like this:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>Paste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>⌘ + V</code></td>
+</tr>
+<tr>
+<td>Windows Terminal, Ubuntu</td>
+<td>right-click with the mouse or <code>Ctrl + Shift + V</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>To check you are in the right window, type <code>echo $SHELL</code> — the answer looks like
+<code>/bin/zsh</code> or <code>/bin/bash</code>. In PowerShell the same command prints nothing: if you
+meant to work in Ubuntu, that is the wrong window.</p>
 <hr />
 <h2 id="macos">macOS</h2>
 <p><strong>Apple Silicon (M1–M4):</strong></p>
@@ -135,6 +212,7 @@ you need help.</p>
 <hr />
 <h2 id="checklist">Checklist</h2>
 <ul>
+<li class="task"><span class="cb"></span>I opened a terminal and know how to paste commands</li>
 <li class="task"><span class="cb"></span>I know my platform and architecture</li>
 <li class="task"><span class="cb"></span>OpenCode is installed and responds to <code>--version</code></li>
 <li class="task"><span class="cb"></span>I understand where to look for the problem if it won't start</li>

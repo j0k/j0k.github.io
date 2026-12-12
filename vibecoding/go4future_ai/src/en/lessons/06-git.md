@@ -70,7 +70,7 @@ Use it deliberately.
 ## What we do NOT do today
 
 We don't set up GitHub, don't push to the cloud, don't work with branches.
-That's the next step, after the lesson. Today a local history is enough.
+That's the next step, after the workshop. Today a local history is enough.
 
 ---
 

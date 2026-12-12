@@ -28,7 +28,7 @@ The minimum set that makes the page meaningful:
 | Contacts | how to get in touch |
 | Experience or cases | why you can be trusted |
 
-That's it. Nothing more is needed in the first lesson. Beauty — later, structure first.
+That's it. Nothing more is needed in the first topic. Beauty — later, structure first.
 
 ---
 

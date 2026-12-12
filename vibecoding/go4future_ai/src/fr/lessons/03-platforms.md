@@ -4,6 +4,65 @@
 
 ---
 
+## D'abord, ouvrir un terminal
+
+Le terminal, c'est la fenêtre où l'on tape des commandes. OpenCode y vit aussi,
+donc la première chose à régler, c'est où se trouve cette fenêtre sur votre
+machine.
+
+**macOS**
+
+`⌘ + Space`, tapez `Terminal`, Entrée. Ou Finder → Applications → Utilitaires →
+Terminal. Celui d'origine suffit ; iTerm2 seulement si vous l'utilisez déjà.
+
+**Windows**
+
+C'est ici que trois fenêtres différentes se confondent — et c'est la première
+raison pour laquelle l'installation « ne marche pas »  :
+
+| Fenêtre | À quoi ça ressemble | Pour quoi faire |
+| --- | --- | --- |
+| **Windows Terminal** | moderne, avec des onglets | recommandé  : y ouvrent PowerShell et Ubuntu |
+| **PowerShell** | fond bleu, invite `PS C:\>` | c'est là que tourne `wsl --install` |
+| **cmd** | fenêtre noire, `C:\>` | ne convient pas  : les commandes de l'atelier n'y marchent pas |
+
+Comment l'ouvrir  :
+
+1. Clic droit sur le bouton Démarrer → **Terminal** (Windows 11) ou
+   **Windows PowerShell (administrateur)**.
+2. Ou `Win + X` — la même liste.
+3. Pas de Windows Terminal  ? Microsoft Store → « Windows Terminal », gratuit,
+   en un clic.
+
+Deux étapes que l'on saute le plus souvent  :
+
+- `wsl --install` se lance **en administrateur**, sinon il refuse.
+- Après le redémarrage, **Ubuntu** apparaît dans le menu Démarrer. Ouvrez-le,
+  pas PowerShell  : on installe OpenCode par la commande Linux, et dans Ubuntu
+  elle fonctionne telle quelle. Le premier lancement demande un identifiant et un
+  mot de passe — le mot de passe ne s'affiche pas pendant la saisie, c'est
+  normal, tapez et appuyez sur Entrée.
+
+**Linux**
+
+`Ctrl + Alt + T` dans la plupart des distributions, ou « Terminal » dans le menu.
+
+**Comment coller les commandes**
+
+`Ctrl + V` ne marche pas dans un terminal — il tape `^V`. Collez ainsi  :
+
+| Système | Coller |
+| --- | --- |
+| macOS | `⌘ + V` |
+| Windows Terminal, Ubuntu | clic droit à la souris ou `Ctrl + Shift + V` |
+
+Pour vérifier que la fenêtre est la bonne, tapez `echo $SHELL` — la réponse
+ressemble à `/bin/zsh` ou `/bin/bash`. Dans PowerShell la même commande
+n'affiche rien  : si vous vouliez travailler dans Ubuntu, ce n'est pas la bonne
+fenêtre.
+
+---
+
 ## macOS
 
 **Apple Silicon (M1–M4) :**
@@ -98,6 +157,7 @@ si vous avez besoin d'aide.
 
 ## Checklist
 
+- [ ] J'ai ouvert un terminal et je sais coller des commandes
 - [ ] Je connais ma plateforme et mon architecture
 - [ ] OpenCode est installé et répond à `--version`
 - [ ] Je comprends où chercher le problème s'il ne démarre pas

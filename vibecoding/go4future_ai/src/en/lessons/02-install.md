@@ -53,7 +53,7 @@ npm install -g @opencode/cli
 ```
 
 > OpenCode for Windows via package managers is not supported —
-> use WSL or the standalone binary (see lesson 03).
+> use WSL or the standalone binary (see topic 03).
 
 ---
 
@@ -98,9 +98,9 @@ What project is in this folder? What files are there and what do they do?
 | Symptom | What to do |
 | --- | --- |
 | `command not found: opencode` | restart the terminal, check `PATH` |
-| installation fails on CPU | you need a processor newer than 2010, see lesson 03 |
+| installation fails on CPU | you need a processor newer than 2010, see topic 03 |
 | the model won't connect | check the key, try another provider |
-| nothing helps | Snaper, lesson 04 |
+| nothing helps | Snaper, topic 04 |
 
 ---
 

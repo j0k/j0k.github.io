@@ -30,9 +30,9 @@ DEFAULT_LANG = "ru"
 # slug -> {lang: (название, подпись)}
 LESSONS = [
     ("00-intro", {
-        "ru": ("Знакомство", "кто мы, что строим, как устроено занятие"),
-        "en": ("Introduction", "who we are, what we build, how the lesson works"),
-        "fr": ("Présentation", "qui nous sommes, ce qu'on construit, comment ça marche"),
+        "ru": ("Знакомство", "кто мы, что строим, как устроена встреча"),
+        "en": ("Introduction", "who we are, what we build, how the workshop works"),
+        "fr": ("Présentation", "qui nous sommes, ce qu'on construit, comment ça se passe"),
     }),
     ("01-basics", {
         "ru": ("База: модели, контекст, память", "как думает модель и что она помнит"),
@@ -118,22 +118,23 @@ LESSONS = [
 
 # отдельная страница — исходный промпт этого занятия
 PROMPT_PAGE = ("prompt", {
-    "ru": ("Промпт этого занятия", "тот самый текст, который вы видите"),
-    "en": ("This lesson's prompt", "the very text you are reading"),
-    "fr": ("Le prompt de cette leçon", "le texte que vous lisez"),
+    "ru": ("Промпт этой встречи", "тот самый текст, который вы видите"),
+    "en": ("This workshop's prompt", "the very text you are reading"),
+    "fr": ("Le prompt de cet atelier", "le texte que vous lisez"),
 })
 
 DOCS = [PROMPT_PAGE]
 
 UI = {
     "ru": {
-        "title": "Обзор курса",
+        "title": "Практическая встреча #01",
         "site": "Вайбкодинг с ИИ",
         "brand_b": "Вайбкодинг с ИИ",
-        "brand_span": "Go4Future · от идеи до своего сайта",
-        "ratio": "17 занятий · практика с первого дня",
-        "group_course": "Курс",
-        "group_modules": "Занятия",
+        "brand_span": "Go4Future · встреча #01 · 12.12.2026",
+        "ratio": "17 тем · 2 часа · практика с первого дня",
+        "group_course": "Встреча",
+        "group_modules": "Темы встречи",
+        "group_bonus": "Бонусные задачи",
         "group_docs": "Материалы",
         "overview": "Обзор",
         "overview_sub": "Программа и правила",
@@ -148,13 +149,14 @@ UI = {
         "done": "из",
     },
     "en": {
-        "title": "Course overview",
+        "title": "Workshop #01",
         "site": "Vibecoding with AI",
         "brand_b": "Vibecoding with AI",
-        "brand_span": "Go4Future · from idea to your own site",
-        "ratio": "17 lessons · practice from day one",
-        "group_course": "Course",
-        "group_modules": "Lessons",
+        "brand_span": "Go4Future · workshop #01 · 12.12.2026",
+        "ratio": "17 topics · 2 hours · practice from day one",
+        "group_course": "Workshop",
+        "group_modules": "Topics",
+        "group_bonus": "Bonus tasks",
         "group_docs": "Materials",
         "overview": "Overview",
         "overview_sub": "Program and rules",
@@ -169,13 +171,14 @@ UI = {
         "done": "of",
     },
     "fr": {
-        "title": "Aperçu du cours",
+        "title": "Atelier #01",
         "site": "Vibecoding avec l'IA",
         "brand_b": "Vibecoding avec l'IA",
-        "brand_span": "Go4Future · de l'idée à votre site",
-        "ratio": "17 leçons · pratique dès le premier jour",
-        "group_course": "Cours",
-        "group_modules": "Leçons",
+        "brand_span": "Go4Future · atelier #01 · 12.12.2026",
+        "ratio": "17 thèmes · 2 heures · pratique dès le premier jour",
+        "group_course": "Atelier",
+        "group_modules": "Thèmes",
+        "group_bonus": "Tâches bonus",
         "group_docs": "Ressources",
         "overview": "Aperçu",
         "overview_sub": "Programme et règles",
@@ -351,13 +354,18 @@ def first_h1(text, fallback=""):
 
 # ---------------------------------------------------------------- навигация
 
+# занятия, которые не входят в два часа встречи, а вынесены отдельно
+BONUS_SLUGS = {"15-tgbot", "16-dating"}
+
+
 def build_nav(active_key, prefix, lang, target):
     t = UI[lang]
     page_dir = posixpath.dirname(target) or "."
     items = []
+    bonus = []
     for slug, names in LESSONS:
         num = slug.split("-")[0]
-        items.append(
+        link = (
             '<a class="nav%s" href="%s"><span class="num">%s</span>%s'
             "<small>%s</small></a>"
             % (
@@ -366,6 +374,7 @@ def build_nav(active_key, prefix, lang, target):
                 num, names[lang][0], names[lang][1],
             )
         )
+        (bonus if slug in BONUS_SLUGS else items).append(link)
     docs = []
     for key, labels in DOCS:
         docs.append(
@@ -376,7 +385,7 @@ def build_nav(active_key, prefix, lang, target):
                 labels[lang][0], labels[lang][1],
             )
         )
-    return "\n    ".join(items), "\n    ".join(docs)
+    return "\n    ".join(items), "\n    ".join(bonus), "\n    ".join(docs)
 
 
 def build_chain(lang):
@@ -434,6 +443,8 @@ TEMPLATE = """<!DOCTYPE html>
     <a class="nav{cls_index}" href="{prefix}index.html">{overview}<small>{overview_sub}</small></a>
     <div class="group-title">{group_modules}</div>
     {nav_modules}
+    <div class="group-title">{group_bonus}</div>
+    {nav_bonus}
     <div class="group-title">{group_docs}</div>
     {nav_docs}
     <div class="foot">
@@ -551,7 +562,7 @@ def write_page(key, title, body, lang, pager=""):
     t = UI[lang]
     target = out_path(key, lang)
     prefix = prefix_for(target)
-    nav_modules, nav_docs = build_nav(key, prefix, lang, target)
+    nav_modules, nav_bonus, nav_docs = build_nav(key, prefix, lang, target)
 
     html = TEMPLATE.format(
         lang=lang,
@@ -563,11 +574,13 @@ def write_page(key, title, body, lang, pager=""):
         ratio=t["ratio"],
         group_course=t["group_course"],
         group_modules=t["group_modules"],
+        group_bonus=t["group_bonus"],
         group_docs=t["group_docs"],
         overview=t["overview"],
         overview_sub=t["overview_sub"],
         cls_index=" active" if key == "index" else "",
         nav_modules=nav_modules,
+        nav_bonus=nav_bonus,
         nav_docs=nav_docs,
         menu=t["menu"],
         nav_close=t["nav_close"],

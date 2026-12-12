@@ -12,12 +12,12 @@
 <div class="layout">
   <aside class="side" id="sidenav">
     <button type="button" class="navclose" aria-label="Закрыть меню">×</button>
-    <a class="brand" href="../index.html"><b>Вайбкодинг с ИИ</b><span>Go4Future · от идеи до своего сайта</span></a>
-    <div class="ratio">17 занятий · практика с первого дня</div>
-    <div class="group-title">Курс</div>
+    <a class="brand" href="../index.html"><b>Вайбкодинг с ИИ</b><span>Go4Future · встреча #01 · 12.12.2026</span></a>
+    <div class="ratio">17 тем · 2 часа · практика с первого дня</div>
+    <div class="group-title">Встреча</div>
     <a class="nav" href="../index.html">Обзор<small>Программа и правила</small></a>
-    <div class="group-title">Занятия</div>
-    <a class="nav" href="00-intro.html"><span class="num">00</span>Знакомство<small>кто мы, что строим, как устроено занятие</small></a>
+    <div class="group-title">Темы встречи</div>
+    <a class="nav" href="00-intro.html"><span class="num">00</span>Знакомство<small>кто мы, что строим, как устроена встреча</small></a>
     <a class="nav" href="01-basics.html"><span class="num">01</span>База: модели, контекст, память<small>как думает модель и что она помнит</small></a>
     <a class="nav" href="02-install.html"><span class="num">02</span>Ставим OpenCode и Snaper<small>два инструмента, пять минут</small></a>
     <a class="nav active" href="03-platforms.html"><span class="num">03</span>Установка на любой платформе<small>macOS, Windows, Linux</small></a>
@@ -32,10 +32,11 @@
     <a class="nav" href="12-sessions.html"><span class="num">12</span>Ctrl+P, session-id, продолжение<small>как вернуться к вчерашней работе</small></a>
     <a class="nav" href="13-build.html"><span class="num">13</span>Добавляем элементы и запускаем<small>правка, запуск, проверка в браузере</small></a>
     <a class="nav" href="14-yourproject.html"><span class="num">14</span>От тренировочного сайта к своему<small>личный сайт и сайт проекта</small></a>
+    <div class="group-title">Бонусные задачи</div>
     <a class="nav" href="15-tgbot.html"><span class="num">15</span>Бонус: бот в Telegram<small>отвечает как вы и записывает на встречу</small></a>
     <a class="nav" href="16-dating.html"><span class="num">16</span>Бонус: дейтинг-приложение<small>анкеты, матчи, переписка</small></a>
     <div class="group-title">Материалы</div>
-    <a class="nav" href="prompt.html">Промпт этого занятия<small>тот самый текст, который вы видите</small></a>
+    <a class="nav" href="prompt.html">Промпт этой встречи<small>тот самый текст, который вы видите</small></a>
     <div class="foot">
       <a href="../../index.html">← К списку курсов</a><br>
       <a class="club" href="https://t.me/go4future_club" target="_blank" rel="noopener">Группа клуба в Telegram →</a><br>
@@ -57,6 +58,83 @@
     <article>
 <h1 id="03">03. Установка на любой платформе</h1>
 <p><strong>10 минут · справочник, а не лекция</strong></p>
+<hr />
+<h2 id="_1">Сначала — открыть терминал</h2>
+<p>Терминал — это окно, в котором вы печатаете команды. OpenCode живёт там же,
+поэтому первым делом надо понять, где это окно на вашей машине.</p>
+<p><strong>macOS</strong></p>
+<p><code>⌘ + Space</code>, наберите <code>Terminal</code>, Enter. Или Finder → Программы → Утилиты →
+Терминал. Стандартного достаточно; iTerm2 — если привычка уже есть.</p>
+<p><strong>Windows</strong></p>
+<p>Здесь легко перепутать три разных окна — и это главная причина, почему
+установка «не идёт»:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Окно</th>
+<th>Как выглядит</th>
+<th>Для чего</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows Terminal</strong></td>
+<td>современное, со вкладками</td>
+<td>рекомендуем: в нём открывается и PowerShell, и Ubuntu</td>
+</tr>
+<tr>
+<td><strong>PowerShell</strong></td>
+<td>синий фон, приглашение <code>PS C:\&gt;</code></td>
+<td>в нём выполняется <code>wsl --install</code></td>
+</tr>
+<tr>
+<td><strong>cmd</strong></td>
+<td>чёрное окно, <code>C:\&gt;</code></td>
+<td>не подходит: команды из этой встречи в нём не работают</td>
+</tr>
+</tbody>
+</table></div>
+<p>Как открыть:</p>
+<ol>
+<li>Правый клик по кнопке «Пуск» → <strong>Терминал</strong> (Windows 11) или
+   <strong>Windows PowerShell (администратор)</strong>.</li>
+<li>Либо <code>Win + X</code> — тот же список.</li>
+<li>Если Windows Terminal нет — Microsoft Store → «Windows Terminal», бесплатно,
+   ставится в один клик.</li>
+</ol>
+<p>Два шага, которые чаще всего пропускают:</p>
+<ul>
+<li><code>wsl --install</code> запускается <strong>от имени администратора</strong>, иначе откажет.</li>
+<li>После перезагрузки в «Пуске» появится <strong>Ubuntu</strong>. Открывайте её, а не
+  PowerShell: OpenCode мы ставим linux-командой, и в Ubuntu она работает как
+  есть. Первый запуск попросит придумать логин и пароль — пароль при вводе не
+  виден, это нормально, просто печатайте и жмите Enter.</li>
+</ul>
+<p><strong>Linux</strong></p>
+<p><code>Ctrl + Alt + T</code> в большинстве дистрибутивов, либо «Терминал» в меню.</p>
+<p><strong>Как вставлять команды</strong></p>
+<p><code>Ctrl + V</code> в терминале не работает — он печатает <code>^V</code>. Вставляйте так:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Система</th>
+<th>Вставить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>⌘ + V</code></td>
+</tr>
+<tr>
+<td>Windows Terminal, Ubuntu</td>
+<td>правый клик мышью или <code>Ctrl + Shift + V</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Проверка, что окно то самое: наберите <code>echo $SHELL</code> — ответ вида <code>/bin/zsh</code>
+или <code>/bin/bash</code>. В PowerShell та же команда ничего не выведет: если вы
+собирались работать в Ubuntu, значит окно не то.</p>
 <hr />
 <h2 id="macos">macOS</h2>
 <p><strong>Apple Silicon (M1–M4):</strong></p>
@@ -96,7 +174,7 @@ tar -xzf opencode-linux-x64-musl.tar.gz
 sudo mv opencode /usr/local/bin/
 </code></pre>
 <hr />
-<h2 id="_1">Требования к железу</h2>
+<h2 id="_2">Требования к железу</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -126,7 +204,7 @@ sudo mv opencode /usr/local/bin/
 <p>На старых процессорах (Core 2, Athlon II, Phenom II) OpenCode не запустится —
 это ограничение сборки, а не настройки.</p>
 <hr />
-<h2 id="_2">Проверка после установки</h2>
+<h2 id="_3">Проверка после установки</h2>
 <pre><code class="language-bash">opencode --version
 opencode debug paths
 </code></pre>
@@ -135,6 +213,7 @@ opencode debug paths
 <hr />
 <h2 id="-">Чек-лист</h2>
 <ul>
+<li class="task"><span class="cb"></span>Открыл терминал и знаю, как вставлять команды</li>
 <li class="task"><span class="cb"></span>Знаю свою платформу и архитектуру</li>
 <li class="task"><span class="cb"></span>OpenCode установлен и отвечает на <code>--version</code></li>
 <li class="task"><span class="cb"></span>Понимаю, где искать проблему, если не запускается</li>

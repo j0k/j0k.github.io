@@ -20,12 +20,12 @@ coding only works when the task is formulated as a business task, not as
 
 ---
 
-## What this master class is about
+## What this workshop is about
 
 Not about "secret prompts" and not about "AI will replace everyone".
 About something concrete: **how to delegate routine work and free up time for what matters.**
 
-By the end of the lesson you will have a working project on your laptop. Not a picture,
+By the end of the workshop you will have a working project on your laptop. Not a picture,
 not a screenshot from someone else's video — your own site that opens in the browser.
 
 ---
@@ -41,9 +41,9 @@ not a screenshot from someone else's video — your own site that opens in the b
 | 17:25–17:50 | adding elements, looking in the browser, rolling back |
 | 17:50–18:00 | where next: your own site, a bot, an app |
 
-Rule of the master class: **if something doesn't work — say it right away.**
+Rule of the workshop: **if something doesn't work — say it right away.**
 It's easier to fix it in front of you in two minutes than to leave you with a broken
-terminal after the lesson.
+terminal after the workshop.
 
 ---
 

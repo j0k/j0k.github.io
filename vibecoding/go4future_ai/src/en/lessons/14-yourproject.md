@@ -11,7 +11,7 @@
 | needed to master the process | needed to work |
 | can be thrown away | can't be thrown away |
 | placeholder text | your real text and experience |
-| made during the lesson | made after |
+| made during the workshop | made after |
 
 Today's site is a draft of the process, not your business card.
 You'll build the business card yourself, already knowing how it works.
@@ -46,7 +46,7 @@ If you have a product, it should have its **own** site and its **own** folder:
 ```
 
 Why separately: different context, different audience, different `AGENTS.md`.
-Mixing them is the same mistake as with folders (lesson 08).
+Mixing them is the same mistake as with folders (topic 08).
 
 ---
 
@@ -80,9 +80,9 @@ and not like everyone else.
 
 - Your own domain and publishing the site.
 - A second project: a product site or a bot.
-- Bonus lessons 15 and 16 — if you want more.
+- Bonus topics 15 and 16 — if you want more.
 
-The materials stay with you. Nothing will be lost after the master class.
+The materials stay with you. Nothing will be lost after the workshop.
 
 ---
 

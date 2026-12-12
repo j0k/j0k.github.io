@@ -28,7 +28,7 @@ L'ensemble minimal qui rend la page sensée :
 | Contacts | comment vous joindre |
 | Expérience ou cas | pourquoi on peut vous faire confiance |
 
-C'est tout. Rien de plus n'est nécessaire pour la première séance. L'esthétique —
+C'est tout. Rien de plus n'est nécessaire pour le premier thème. L'esthétique —
 plus tard, d'abord la structure.
 
 ---

@@ -26,7 +26,7 @@ Pas de « prompts secrets » et pas de « l'IA va remplacer tout le monde ».
 Du concret : **comment déléguer la routine et libérer du temps pour
 l'essentiel.**
 
-À la fin de la séance, vous aurez sur votre ordinateur portable un projet qui
+À la fin du thème, vous aurez sur votre ordinateur portable un projet qui
 fonctionne. Pas une image, pas une capture d'écran d'une vidéo d'autrui — votre
 site, qui s'ouvre dans le navigateur.
 
@@ -45,7 +45,7 @@ site, qui s'ouvre dans le navigateur.
 
 Règle de l'atelier : **si quelque chose ne fonctionne pas — on le dit tout de
 suite.** Il est plus simple de réparer devant vous en deux minutes que de vous
-laisser avec un terminal hors service après la séance.
+laisser avec un terminal hors service après le thème.
 
 ---
 

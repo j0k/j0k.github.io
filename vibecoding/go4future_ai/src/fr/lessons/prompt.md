@@ -1,6 +1,6 @@
-# Le prompt de cette leçon
+# Le prompt de cet atelier
 
-Le texte même à partir duquel ce cours a été assemblé. On peut le copier
+Le texte même à partir duquel cet atelier a été assemblé. On peut le copier
 intégralement et reproduire la structure chez soi — ou le prendre comme modèle
 de la façon de formuler une tâche à l'agent.
 
@@ -53,7 +53,7 @@ de la façon de formuler une tâche à l'agent.
 
 ## Ce qu'il faut y remarquer
 
-Ce prompt est un exemple de ce dont parle tout le cours. Il fonctionne parce
+Ce prompt est un exemple de ce dont parle tout l'atelier. Il fonctionne parce
 que :
 
 - **une structure est donnée** — une liste numérotée, pas « fais quelque chose

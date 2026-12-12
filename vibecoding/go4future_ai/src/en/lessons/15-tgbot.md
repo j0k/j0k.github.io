@@ -4,9 +4,9 @@
 
 ---
 
-> This lesson is not part of the two-hour master class. It contains a starting point:
+> This topic is not part of the two-hour workshop. It contains a starting point:
 > what you need to make a bot, and prompts to start with. We won't do it
-> in full during the lesson.
+> in full during the workshop.
 
 ---
 

@@ -4,9 +4,9 @@
 
 ---
 
-> Cette séance ne fait pas partie des deux heures d'atelier. Ici se trouve une
+> Ce thème ne fait pas partie des deux heures d'atelier. Ici se trouve une
 > entrée en matière : ce qu'il faut pour faire un bot, et des prompts pour
-> démarrer. Nous ne le ferons pas entièrement pendant la séance.
+> démarrer. Nous ne le ferons pas entièrement pendant le thème.
 
 ---
 
