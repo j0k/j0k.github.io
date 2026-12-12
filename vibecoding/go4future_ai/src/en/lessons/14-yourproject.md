@@ -86,6 +86,30 @@ The materials stay with you. Nothing will be lost after the workshop.
 
 ---
 
+## Next workshop — January 2027
+
+Today your site lives on your laptop. In January we put it on the internet
+and build a team around it.
+
+{{fig:roadmap}}
+
+**What we do at workshop #02:**
+
+1. **Publish the site.** GitHub Pages (`github.io`) — free and one step,
+   or your own hosting and your own folder on the server.
+2. **Connect a domain name.** Buy a domain, set the `A` and `CNAME` records,
+   wait for DNS to propagate and check HTTPS.
+3. **Build an AI team with roles.** Not one agent for everything but several:
+   a researcher, an editor, a developer, a reviewer. Each has its own
+   instructions, its own boundaries and its own area of responsibility.
+
+That is a multi-agent system already: the same principles as today, only with
+several performers handing work to each other.
+
+The exact date and registration are in the [club group](https://t.me/go4future_club).
+
+---
+
 ## Checklist
 
 - [ ] I created a folder for my personal site

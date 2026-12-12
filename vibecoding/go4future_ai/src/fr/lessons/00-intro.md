@@ -71,3 +71,4 @@ facultative.
 - [ ] Le site s'ouvre dans le navigateur
 - [ ] Vous avez fait au moins un commit et un retour en arrière
 - [ ] Vous comprenez ce qu'est `AGENTS.md` et à quoi il sert
+- [ ] Vous avez échangé vos contacts avec au moins une ou deux personnes

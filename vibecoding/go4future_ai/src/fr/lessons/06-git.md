@@ -25,6 +25,8 @@ git commit -m "premier commit : ébauche vide"
 
 À partir de ce moment, chaque modification sensée est un commit séparé.
 
+{{shot:git}}
+
 ---
 
 ## Étape 2. Rituel à chaque étape
@@ -35,8 +37,12 @@ oui → git add . && git commit -m "ce que j'ai fait"
 non → git checkout -- .
 ```
 
+{{fig:git-cycle}}
+
 La dernière commande annule les modifications **non commitées**. C'est votre
 outil principal quand l'agent a « amélioré » ce qu'il ne fallait pas.
+
+{{shot:rollback}}
 
 ---
 

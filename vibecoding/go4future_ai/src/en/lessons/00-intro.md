@@ -67,3 +67,4 @@ Checking is part of the process, not an optional step.
 - [ ] The site opens in the browser
 - [ ] You have made at least one commit and one rollback
 - [ ] You understand what `AGENTS.md` is and why it's needed
+- [ ] You exchanged contacts with at least one or two participants

@@ -15,11 +15,14 @@
 
 Зависимость: markdown  (pip install markdown)
 """
+import json
 import os
 import posixpath
 import re
 
 import markdown
+
+import figs
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(SRC)  # папка go4future_ai/
@@ -146,6 +149,14 @@ UI = {
         "foot_back": "← К списку курсов",
         "foot_event": "Анонс на Timepad →",
         "foot_club": "Группа клуба в Telegram →",
+        "lang_group": "Язык",
+        "prog_label": "Прогресс встречи",
+        "prog_reset": "Сбросить все галочки",
+        "prog_reset_ask": "Сбросить все галочки во всех темах?",
+        "prog_none": "Пока ничего не отмечено",
+        "foot_all": "Все темы встречи",
+        "foot_map": "Как добраться",
+        "foot_links": "Ссылки встречи",
         "done": "из",
     },
     "en": {
@@ -168,6 +179,14 @@ UI = {
         "foot_back": "← All courses",
         "foot_event": "Event on Timepad →",
         "foot_club": "Club group on Telegram →",
+        "lang_group": "Language",
+        "prog_label": "Workshop progress",
+        "prog_reset": "Clear all checkmarks",
+        "prog_reset_ask": "Clear all checkmarks in every topic?",
+        "prog_none": "Nothing marked yet",
+        "foot_all": "All workshop topics",
+        "foot_map": "How to get there",
+        "foot_links": "Workshop links",
         "done": "of",
     },
     "fr": {
@@ -190,6 +209,14 @@ UI = {
         "foot_back": "← Tous les cours",
         "foot_event": "Annonce sur Timepad →",
         "foot_club": "Groupe du club sur Telegram →",
+        "lang_group": "Langue",
+        "prog_label": "Progression de l'atelier",
+        "prog_reset": "Effacer toutes les cases",
+        "prog_reset_ask": "Effacer toutes les cases de tous les thèmes ?",
+        "prog_none": "Rien n'est encore coché",
+        "foot_all": "Tous les thèmes de l'atelier",
+        "foot_map": "Comment venir",
+        "foot_links": "Liens de l'atelier",
         "done": "sur",
     },
 }
@@ -200,6 +227,7 @@ LANG_TITLE = {"ru": "Русский", "en": "English", "fr": "Français"}
 EVENT_URL = "https://go4future.timepad.ru/event/4350158/"
 CLUB_URL = "https://t.me/go4future_club"
 SHARE_ORIGIN = "https://juri-konoplev.pro/vibecoding/"
+MAP_URL = "https://www.openstreetmap.org/?mlat=59.9225605&mlon=30.2940847#map=17/59.9225605/30.2940847"
 
 
 # ---------------------------------------------------------------- ключи и пути
@@ -253,6 +281,10 @@ def escape_placeholders(text):
         prefix = m.group(1) if m else ""
         rest = body[len(prefix):]
 
+        # строки с настоящей HTML-разметкой (ссылки, картинки, фигуры) не трогаем
+        if re.match(r"<\/?(a|figure|figcaption|img|div|span|p|br|iframe|video|table|thead|tbody|tr|th|td|input|label)\b", rest):
+            out.append(line)
+            continue
         if "</" in rest or "<a " in rest or "<code>" in rest:
             out.append(line)
             continue
@@ -295,7 +327,26 @@ def demote_extra_h1(html):
     return re.sub(r"<h1([^>]*)>(.*?)</h1>", repl, html, flags=re.S)
 
 
-def md_to_html(text):
+FIG_RE = re.compile(r"^\{\{(?:fig|shot):([a-z0-9-]+)\}\}\s*$", re.M)
+
+
+def expand_figures(text, lang):
+    """Заменяет {{fig:имя}} схемами и {{shot:имя}} скриншотами на нужном языке."""
+    def repl(m):
+        name = m.group(1)
+        line = m.group(0)
+        if line.lstrip().startswith("{{shot:"):
+            if name not in figs.SHOTS:
+                raise SystemExit("неизвестный скриншот: %s" % name)
+            return figs.render_shot(name, lang)
+        if name not in figs.FIGURES:
+            raise SystemExit("неизвестная схема: %s" % name)
+        return figs.render(name, lang)
+    return FIG_RE.sub(repl, text)
+
+
+def md_to_html(text, lang="ru"):
+    text = expand_figures(text, lang)
     text = escape_placeholders(text)
     md = markdown.Markdown(
         extensions=["tables", "fenced_code", "toc", "sane_lists", "attr_list"],
@@ -305,6 +356,9 @@ def md_to_html(text):
     html = mark_tasks(html)
     html = demote_extra_h1(html)
     html = html.replace("<table>", '<div class="table-wrap"><table>')
+    # таблицы, написанные прямо в HTML (data-sortable), тоже получают обёртку,
+    # иначе горизонтальная прокрутка и панель фильтра встают не на место
+    html = re.sub(r'<table\s', '<div class="table-wrap"><table ', html)
     html = html.replace("</table>", "</table></div>")
     return html
 
@@ -320,12 +374,12 @@ def rebase_links(html, lang, target):
     глубже, поэтому здесь ссылка раскладывается от корня языка и собирается
     заново уже с учётом языковой подпапки.
     """
-    if lang == DEFAULT_LANG:
-        return html
-
     page_dir = posixpath.dirname(target) or "."
     # путь страницы внутри языка: убираем префикс "en/" или "fr/"
-    inner = target.split("/", 1)[1] if "/" in target else target
+    if lang == DEFAULT_LANG:
+        inner = target
+    else:
+        inner = target.split("/", 1)[1] if "/" in target else target
     inner_dir = posixpath.dirname(inner) or "."
 
     def repl(m):
@@ -334,11 +388,16 @@ def rebase_links(html, lang, target):
                                         "tel:", "//", "data:"))):
             return m.group(0)
         clean = link.split("#", 1)[0].split("?", 1)[0]
-        absolute = posixpath.normpath(posixpath.join(inner_dir, clean))
+        # ссылки на общие папки курса (assets/, downloads/) пишутся от корня
+        # курса, а не от папки страницы: иначе из lessons/ они «уезжают»
+        if clean.split("/", 1)[0] in SHARED_DIRS:
+            absolute = posixpath.normpath(clean)
+        else:
+            absolute = posixpath.normpath(posixpath.join(inner_dir, clean))
         if absolute.startswith(".."):
             return m.group(0)  # выходит за пределы курса — не трогаем
         # общие папки курса (downloads/, assets/) лежат в корне, не в языке
-        if absolute.split("/", 1)[0] in SHARED_DIRS:
+        if absolute.split("/", 1)[0] in SHARED_DIRS or lang == DEFAULT_LANG:
             new_link = posixpath.relpath(absolute, page_dir)
         else:
             new_link = posixpath.relpath(lang + "/" + absolute, page_dir)
@@ -410,15 +469,28 @@ def build_pager(chain, index, lang, target):
 
 
 def lang_links_html(key, lang, target):
+    """Плашка языков: все три всегда видны, текущий подсвечен.
+
+    Ссылки несут data-lang — по клику скрипт запоминает место чтения,
+    чтобы после переключения остаться на том же абзаце.
+    """
     here = posixpath.dirname(target) or "."
-    out = []
-    for other in LANGS:
+    out = ['<div class="langbar" role="group" aria-label="%s">'
+           % UI[lang]["lang_group"]]
+    for i, other in enumerate(LANGS):
+        if i:
+            out.append('<span class="langsep" aria-hidden="true">|</span>')
         if other == lang:
-            continue
-        out.append('<a class="switch" href="%s" title="%s">%s</a>'
-                   % (posixpath.relpath(out_path(key, other), here),
-                      LANG_TITLE[other], LANG_LABEL[other]))
-    return "\n  ".join(out)
+            out.append('<a class="lang active" href="%s" data-lang="%s" '
+                       'aria-current="true">%s</a>'
+                       % (posixpath.relpath(out_path(key, other), here),
+                          other, LANG_LABEL[other]))
+        else:
+            out.append('<a class="lang" href="%s" data-lang="%s" title="%s">%s</a>'
+                       % (posixpath.relpath(out_path(key, other), here),
+                          other, LANG_TITLE[other], LANG_LABEL[other]))
+    out.append("</div>")
+    return "".join(out)
 
 
 # ---------------------------------------------------------------- шаблон
@@ -462,12 +534,31 @@ TEMPLATE = """<!DOCTYPE html>
   <span class="here">{site}</span>
   <span class="spacer"></span>
   <button type="button" class="share" data-share="{share_path}" data-copied="{copied}" title="{share}">{share}</button>
-  {lang_links}
+  <button type="button" class="progpill" id="progpill" aria-expanded="false" aria-controls="progpanel" title="{prog_label}">
+    <span class="ring" aria-hidden="true"><i></i></span><b id="progpillNum">0%</b>
+  </button>
+  <span class="langwrap">{lang_links}</span>
+  <div class="progpanel" id="progpanel" hidden>
+    <div class="progpanel-head"><b id="progpanelTitle"></b></div>
+    <ul class="progpanel-list" id="progpanelList"></ul>
+    <div class="progpanel-foot">
+      <button type="button" class="progreset" id="progreset">{prog_reset}</button>
+    </div>
+  </div>
 </div>
     <article>
 {body}
     </article>
     <div class="pager">{pager}</div>
+    <footer class="pagefoot">
+      <div class="pagefoot-title">{foot_links}</div>
+      <div class="pagefoot-links">
+        <a href="{club_url}" target="_blank" rel="noopener">Telegram · {club_short}</a>
+        <a href="{event_url}" target="_blank" rel="noopener">{foot_event}</a>
+        <a href="{map_url}" target="_blank" rel="noopener">{foot_map}</a>
+        <a href="{prefix}index.html">{foot_all}</a>
+      </div>
+    </footer>
   </main>
 </div>
 {script}
@@ -475,7 +566,7 @@ TEMPLATE = """<!DOCTYPE html>
 </html>
 """
 
-SCRIPT = """<script>
+SCRIPT = r"""<script>
 (function () {
   var SHARE_ORIGIN = "%SHARE_ORIGIN%";
   document.querySelectorAll(".share").forEach(function (btn) {
@@ -525,37 +616,261 @@ SCRIPT = """<script>
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setNav(false); });
   window.addEventListener("resize", function () { if (window.innerWidth > 1024) setNav(false); });
 
+  // --- language switch that keeps your place on the page ----------------
+  // The key ignores the /en/ or /fr/ prefix, so RU, EN and FR of the same
+  // page share one slot.
+  var LANG_RE = new RegExp("^/(en|fr)/");
+  var LANG_POS = "g4f:pos:" + location.pathname.replace(LANG_RE, "/");
+
+  function headings() {
+    var a = document.querySelectorAll("article h2, article h3");
+    return Array.prototype.slice.call(a);
+  }
+
+  function savePos() {
+    var hs = headings(), top = window.pageYOffset || document.documentElement.scrollTop;
+    var idx = -1, off = 0;
+    for (var i = 0; i < hs.length; i++) {
+      var htop = hs[i].getBoundingClientRect().top + top;
+      if (htop <= top + 8) { idx = i; off = top - htop; }
+    }
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var data = { i: idx, o: Math.round(off), r: max > 0 ? top / max : 0 };
+    try { sessionStorage.setItem(LANG_POS, JSON.stringify(data)); } catch (e) {}
+  }
+
+  var langLinks = document.querySelectorAll(".langbar a.lang");
+  langLinks.forEach(function (a) { a.addEventListener("click", savePos); });
+
+  var saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(LANG_POS) || "null"); } catch (e) {}
+  if (saved) {
+    try { sessionStorage.removeItem(LANG_POS); } catch (e) {}
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    var hs = headings();
+    if (saved.i >= 0 && hs[saved.i]) {
+      var y = hs[saved.i].getBoundingClientRect().top + (window.pageYOffset || 0) + (saved.o || 0);
+      window.scrollTo(0, y);
+    } else if (saved.r) {
+      var max2 = root.scrollHeight - window.innerHeight;
+      window.scrollTo(0, Math.round(max2 * saved.r));
+    }
+    root.style.scrollBehavior = prev;
+  }
+
+  // --- tables: sort by clicking a header, filter by typing -----------------
+  document.querySelectorAll("table[data-sortable]").forEach(function (table) {
+    var thead = table.tHead, tbody = table.tBodies[0];
+    if (!thead || !tbody) return;
+    var rows = Array.prototype.slice.call(tbody.rows);
+
+    function num(v) {
+      var t = (v || "").replace(/[^0-9.,-]/g, "").replace(",", ".");
+      var n = parseFloat(t);
+      return isNaN(n) ? null : n;
+    }
+
+    function sortBy(i, dir) {
+      var body = tbody;
+      rows.slice().sort(function (a, b) {
+        var x = a.cells[i] ? a.cells[i].textContent.trim() : "";
+        var y = b.cells[i] ? b.cells[i].textContent.trim() : "";
+        var nx = num(x), ny = num(y);
+        if (nx !== null && ny !== null) return (nx - ny) * dir;
+        return x.localeCompare(y, document.documentElement.lang || "ru") * dir;
+      }).forEach(function (r) { body.appendChild(r); });
+      Array.prototype.forEach.call(thead.rows[0].cells, function (th, k) {
+        th.removeAttribute("aria-sort");
+        if (k === i) th.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending");
+      });
+    }
+
+    Array.prototype.forEach.call(thead.rows[0].cells, function (th, i) {
+      th.setAttribute("role", "button");
+      th.setAttribute("tabindex", "0");
+      th.classList.add("sortable");
+      var dir = 1;
+      function go() {
+        sortBy(i, dir);
+        dir = -dir;
+      }
+      th.addEventListener("click", go);
+      th.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
+      });
+    });
+
+    var wrap = table.closest(".table-wrap") || table.parentNode;
+    var box = document.createElement("div");
+    box.className = "tbl-tools";
+    var ph = table.getAttribute("data-filter-placeholder") || "Filter";
+    box.innerHTML = '<input type="search" class="tbl-filter" placeholder="' +
+      ph.replace(/"/g, "&quot;") + '" aria-label="' + ph.replace(/"/g, "&quot;") + '">' +
+      '<span class="tbl-count"></span>';
+    wrap.parentNode.insertBefore(box, wrap);
+
+    var input = box.querySelector(".tbl-filter");
+    var count = box.querySelector(".tbl-count");
+    function apply() {
+      var q = input.value.trim().toLowerCase();
+      var shown = 0;
+      rows.forEach(function (r) {
+        var hit = r.textContent.toLowerCase().indexOf(q) !== -1;
+        r.hidden = !hit;
+        if (hit) shown++;
+      });
+      count.textContent = shown + " / " + rows.length;
+    }
+    input.addEventListener("input", apply);
+    apply();
+  });
+
+  // --- checkboxes: one store for the whole course, kept in localStorage -----
+  // the key ignores the language: "02-install:t0" is the same in ru/en/fr
+  var STORE = "g4f-check:v1";
+  var page = location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
+  var all = {};
+  try { all = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { all = {}; }
+
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(all)); } catch (e) {} }
+  function tkey(slug, i) { return slug + ":t" + i; }
+
   var boxes = document.querySelectorAll("li.task, .cb[data-task]");
-  if (!boxes.length) return;
-  var KEY = "g4f-course:" + location.pathname.split("/").slice(-2).join("/");
-  var state = {};
-  try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
 
-  var bar = document.createElement("div");
-  bar.className = "progress";
-  document.querySelector("article").prepend(bar);
+  var bar = document.querySelector("article > .progress");
+  if (boxes.length && !bar) {
+    bar = document.createElement("div");
+    bar.className = "progress";
+    document.querySelector("article").prepend(bar);
+  }
 
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
-  function render() {
+  function paintBar() {
+    if (!bar) return;
     var done = 0;
     boxes.forEach(function (el) { if (el.classList.contains("done")) done++; });
-    var pct = Math.round(100 * done / boxes.length);
+    var pct = boxes.length ? Math.round(100 * done / boxes.length) : 0;
     bar.innerHTML = "<span><b>" + done + "</b> " + DIST.done + " " + boxes.length +
-      " · " + pct + "%</span><i style=\\"width:" + pct + "%\\"></i>";
+      " · " + pct + '%</span><i style="width:' + pct + '%"></i>';
   }
+
   boxes.forEach(function (el, i) {
-    var id = "t" + i;
-    if (state[id]) el.classList.add("done");
-    el.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") return;
+    var id = tkey(page, i);
+    if (all[id]) el.classList.add("done");
+    el.setAttribute("role", "checkbox");
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("aria-checked", el.classList.contains("done") ? "true" : "false");
+    function flip(e) {
+      if (e && e.target && e.target.tagName === "A") return;
       el.classList.toggle("done");
-      state[id] = el.classList.contains("done");
-      save(); render();
+      var on = el.classList.contains("done");
+      el.setAttribute("aria-checked", on ? "true" : "false");
+      if (on) all[id] = 1; else delete all[id];
+      save(); paintBar(); paintPill();
+    }
+    el.addEventListener("click", flip);
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(e); }
     });
   });
-  render();
+  paintBar();
+
+  // --- whole-course progress in the top bar --------------------------------
+  var pill = document.getElementById("progpill");
+  var pillNum = document.getElementById("progpillNum");
+  var panel = document.getElementById("progpanel");
+  var list = document.getElementById("progpanelList");
+  var title = document.getElementById("progpanelTitle");
+  var reset = document.getElementById("progreset");
+
+  function topicDone(slug) {
+    var n = 0, total = MANIFEST[slug] || 0;
+    for (var i = 0; i < total; i++) if (all[tkey(slug, i)]) n++;
+    return n;
+  }
+
+  function paintPill() {
+    if (!pill) return;
+    var total = 0, done = 0;
+    for (var slug in MANIFEST) {
+      total += MANIFEST[slug];
+      done += topicDone(slug);
+    }
+    var pct = total ? Math.round(100 * done / total) : 0;
+    pillNum.textContent = pct + "%";
+    pill.classList.toggle("has", done > 0);
+    pill.setAttribute("aria-label", LABEL.prog + ": " + done + " " + LABEL.done + " " + total);
+    var ring = pill.querySelector(".ring i");
+    if (ring) ring.style.setProperty("--p", pct + "%");
+  }
+
+  function paintPanel() {
+    if (!list) return;
+    var html = "", any = false;
+    for (var key in TITLES) {
+      var total = MANIFEST[key] || 0;
+      if (!total) continue;
+      var d = topicDone(key);
+      any = any || d > 0;
+      html += '<li' + (key === page ? ' class="here"' : "") + '>' +
+        '<a href="' + (LINKS[key] || "#") + '"><span class="nm">' + TITLES[key] + '</span>' +
+        '<span class="ct">' + d + "/" + total + "</span></a></li>";
+    }
+    list.innerHTML = html || "<li class='none'>" + LABEL.none + "</li>";
+    if (title) title.textContent = LABEL.prog;
+  }
+
+  if (pill && panel) {
+    paintPill();
+    paintPanel();
+    pill.addEventListener("click", function () {
+      var open = panel.hasAttribute("hidden");
+      if (open) { panel.removeAttribute("hidden"); }
+      else { panel.setAttribute("hidden", ""); }
+      pill.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function (e) {
+      if (!panel.hasAttribute("hidden") && !panel.contains(e.target) && !pill.contains(e.target)) {
+        panel.setAttribute("hidden", "");
+        pill.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        panel.setAttribute("hidden", "");
+        pill.setAttribute("aria-expanded", "false");
+      }
+    });
+    if (reset) reset.addEventListener("click", function () {
+      if (!window.confirm(LABEL.resetAsk)) return;
+      all = {};
+      save();
+      boxes.forEach(function (el) {
+        el.classList.remove("done");
+        el.setAttribute("aria-checked", "false");
+      });
+      paintBar(); paintPill(); paintPanel();
+    });
+  }
 })();
 </script>"""
+
+
+def check_data(lang, target):
+    """Данные для плашки прогресса: сколько галочек в каждой теме и куда ведут ссылки.
+
+    Считаем по исходникам, чтобы цифры в шапке не пришлось поддерживать руками.
+    """
+    here = posixpath.dirname(target) or "."
+    manifest, titles, links = {}, {}, {}
+    for slug, names in LESSONS:
+        text = read("lessons/%s.md" % slug, lang)
+        manifest[slug] = len(re.findall(r"^- \[ \]", text, re.M)) or \
+                         len(re.findall(r"^- \[[xX]\]", text, re.M))
+        titles[slug] = names[lang][0]
+        links[slug] = posixpath.relpath(out_path(slug, lang), here)
+    return manifest, titles, links
 
 
 def write_page(key, title, body, lang, pager=""):
@@ -589,6 +904,15 @@ def write_page(key, title, body, lang, pager=""):
         share_path="vibecoding/go4future_ai/" + target,
         lang_links=lang_links_html(key, lang, target),
         topbar_home=t["topbar_home"],
+        prog_label=t["prog_label"],
+        prog_reset=t["prog_reset"],
+        prog_reset_ask=t["prog_reset_ask"],
+        prog_none=t["prog_none"],
+        foot_links=t["foot_links"],
+        foot_all=t["foot_all"],
+        foot_map=t["foot_map"],
+        club_short="t.me/go4future_club",
+        map_url=MAP_URL,
         foot_back=t["foot_back"],
         foot_event=t["foot_event"],
         foot_club=t["foot_club"],
@@ -596,7 +920,17 @@ def write_page(key, title, body, lang, pager=""):
         club_url=CLUB_URL,
         body=body,
         pager=pager,
-        script='<script>var DIST = { done: "%s" };</script>\n' % t["done"]
+        script=('<script>var DIST = { done: "%s" };\n'
+                'var MANIFEST = %s;\n'
+                'var TITLES = %s;\n'
+                'var LINKS = %s;\n'
+                'var LABEL = { prog: "%s", done: "%s", none: "%s", resetAsk: "%s" };'
+                '</script>\n' % (
+                    t["done"],
+                    json.dumps(check_data(lang, target)[0], ensure_ascii=False),
+                    json.dumps(check_data(lang, target)[1], ensure_ascii=False),
+                    json.dumps(check_data(lang, target)[2], ensure_ascii=False),
+                    t["prog_label"], t["done"], t["prog_none"], t["prog_reset_ask"]))
                + SCRIPT.replace("%SHARE_ORIGIN%", SHARE_ORIGIN),
     )
     path = os.path.join(OUT, target.replace("/", os.sep))
@@ -615,19 +949,19 @@ def build():
             for i, (key, _label) in enumerate(chain)
         }
         write_page("index", UI[lang]["title"],
-                   rebase_links(md_to_html(read("index.md", lang)), lang,
+                   rebase_links(md_to_html(read("index.md", lang), lang), lang,
                                 out_path("index", lang)), lang,
                    pager=pager_of["index"])
         for slug, names in LESSONS:
             text = read("lessons/%s.md" % slug, lang)
             write_page(slug, first_h1(text, names[lang][0]),
-                       rebase_links(md_to_html(text), lang,
+                       rebase_links(md_to_html(text, lang), lang,
                                     out_path(slug, lang)), lang,
                        pager=pager_of[slug])
         for key, labels in DOCS:
             text = read("lessons/%s.md" % key, lang)
             write_page(key, labels[lang][0],
-                       rebase_links(md_to_html(text), lang,
+                       rebase_links(md_to_html(text, lang), lang,
                                     out_path(key, lang)), lang, pager="")
 
 

@@ -318,6 +318,10 @@ def escape_placeholders(text):
         prefix = m.group(1) if m else ""
         rest = body[len(prefix):]
 
+        # строки с настоящей HTML-разметкой (ссылки, картинки, фигуры) не трогаем
+        if re.match(r"<\/?(a|figure|figcaption|img|div|span|p|br|iframe|video|table|thead|tbody|tr|th|td|input|label)\b", rest):
+            out.append(line)
+            continue
         if "</" in rest or "<a " in rest or "<code>" in rest:
             out.append(line)
             continue

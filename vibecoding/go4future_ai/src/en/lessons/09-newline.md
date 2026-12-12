@@ -50,6 +50,8 @@ control character — that's why it works everywhere.
 
 **Acceptance:** there are two lines in the input field, the message wasn't sent.
 
+{{shot:ctrlj}}
+
 ---
 
 ## If you want Shift+Enter

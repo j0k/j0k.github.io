@@ -66,9 +66,7 @@ without your involvement.
 
 Order of influence on the result:
 
-```
-context and statement  >  check  >  iterations  >  model  >  prompt words
-```
+{{fig:agents-graph}}
 
 `AGENTS.md` is exactly "context and statement". The strongest part.
 

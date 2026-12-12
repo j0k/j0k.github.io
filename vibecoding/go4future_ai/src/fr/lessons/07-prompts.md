@@ -67,9 +67,7 @@ votre intervention.
 
 Ordre d'influence sur le résultat :
 
-```
-contexte et formulation  >  vérification  >  itérations  >  modèle  >  mots du prompt
-```
+{{fig:agents-graph}}
 
 `AGENTS.md`, c'est justement « le contexte et la formulation ». La partie la plus
 forte.

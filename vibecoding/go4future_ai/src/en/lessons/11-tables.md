@@ -16,6 +16,8 @@ Tables are useful when you need to:
 - put requirements into a checklist;
 - break down services or pricing plans.
 
+{{shot:table}}
+
 ---
 
 ## Prompt: comparing options
@@ -76,3 +78,4 @@ The agent will generate it itself if you write "make a table".
 - [ ] I understand when a table is better than text
 - [ ] I can set the columns in a prompt
 - [ ] I got at least one table from the agent and put it into the project
+- [ ] I checked the table in the browser: sorting and filtering work

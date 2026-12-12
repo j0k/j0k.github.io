@@ -87,6 +87,31 @@ Les ressources restent avec vous. Rien ne disparaît après l'atelier.
 
 ---
 
+## Prochain atelier — janvier 2027
+
+Aujourd'hui, votre site vit sur votre ordinateur portable. En janvier, nous le
+mettons en ligne et nous construisons une équipe autour de lui.
+
+{{fig:roadmap}}
+
+**Ce que nous faisons à l'atelier #02 :**
+
+1. **Publier le site.** GitHub Pages (`github.io`) — gratuit et en une étape,
+   ou votre propre hébergement et votre dossier sur le serveur.
+2. **Brancher un nom de domaine.** Acheter un domaine, renseigner les
+   enregistrements `A` et `CNAME`, attendre la propagation du DNS et vérifier
+   le HTTPS.
+3. **Constituer une équipe IA avec des rôles.** Pas un seul agent pour tout,
+   mais plusieurs : un chercheur, un rédacteur, un développeur, un vérificateur.
+   Chacun a ses instructions, ses limites et son domaine de responsabilité.
+
+C'est déjà un système multi-agents : les mêmes principes qu'aujourd'hui, avec
+plusieurs exécutants qui se passent le travail.
+
+La date exacte et l'inscription sont dans le [groupe du club](https://t.me/go4future_club).
+
+---
+
 ## Checklist
 
 - [ ] J'ai créé un dossier pour mon site personnel

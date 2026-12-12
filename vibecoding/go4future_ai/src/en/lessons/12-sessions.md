@@ -14,6 +14,8 @@
 
 This is your OpenCode "map" if something got lost.
 
+{{shot:sessions}}
+
 ---
 
 ## What a session is

@@ -25,9 +25,7 @@ a plausible continuation and a correct fact are different things.
 
 Every request is assembled anew from:
 
-```
-system policy → project instructions → open files → history → your question
-```
+{{fig:context-pie}}
 
 All of it is a budget. The more junk in the context, the less is left
 for what matters.
@@ -68,13 +66,13 @@ commands, asks for permission.
 This is exactly why vibe coding works at all: the result can be **run**
 and seen, not just read.
 
+{{fig:venn-chat}}
+
 ---
 
 ## 5. Order of influence on the result
 
-```
-context and statement  >  presence of a check  >  iterativeness  >  model  >  prompt words
-```
+{{fig:influence}}
 
 In translation: a correct `AGENTS.md` and a working check give more than a change of
 model. And "magic words" like "think step by step" give the least.

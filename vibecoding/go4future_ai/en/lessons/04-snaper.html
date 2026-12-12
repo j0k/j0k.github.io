@@ -52,28 +52,89 @@
   <span class="here">Vibecoding with AI</span>
   <span class="spacer"></span>
   <button type="button" class="share" data-share="vibecoding/go4future_ai/en/lessons/04-snaper.html" data-copied="Link copied" title="Share">Share</button>
-  <a class="switch" href="../../lessons/04-snaper.html" title="Русский">RU</a>
-  <a class="switch" href="../../fr/lessons/04-snaper.html" title="Français">FR</a>
+  <button type="button" class="progpill" id="progpill" aria-expanded="false" aria-controls="progpanel" title="Workshop progress">
+    <span class="ring" aria-hidden="true"><i></i></span><b id="progpillNum">0%</b>
+  </button>
+  <span class="langwrap"><div class="langbar" role="group" aria-label="Language"><a class="lang" href="../../lessons/04-snaper.html" data-lang="ru" title="Русский">RU</a><span class="langsep" aria-hidden="true">|</span><a class="lang active" href="04-snaper.html" data-lang="en" aria-current="true">EN</a><span class="langsep" aria-hidden="true">|</span><a class="lang" href="../../fr/lessons/04-snaper.html" data-lang="fr" title="Français">FR</a></div></span>
+  <div class="progpanel" id="progpanel" hidden>
+    <div class="progpanel-head"><b id="progpanelTitle"></b></div>
+    <ul class="progpanel-list" id="progpanelList"></ul>
+    <div class="progpanel-foot">
+      <button type="button" class="progreset" id="progreset">Clear all checkmarks</button>
+    </div>
+  </div>
 </div>
     <article>
 <h1 id="04-if-it-wont-install-snaper">04. If it won't install: Snaper</h1>
 <p><strong>5 minutes · a fallback path</strong></p>
 <hr />
 <h2 id="when-you-need-this">When you need this</h2>
-<p>OpenCode won't install or won't start, and the workshop time is running. This is not a failure —
-it's a normal situation, and there is a second tool for it.</p>
-<p><strong>Snaper</strong> is an environment for working with AI agents through a browser and a local client.
-It installs more easily than a terminal agent and lets you go through the whole workshop.</p>
+<p>OpenCode won't install or won't start, and the workshop time is running. This is
+not a failure — it's a normal situation, and it has two ways out.</p>
+<p><strong>Snaper</strong> is an AI agent with a graphical interface: it works with files, runs
+commands, installs programs. It installs with a double click, no terminal.</p>
 <p>Website: <a href="https://snaper.ru">snaper.ru</a></p>
 <hr />
-<h2 id="what-to-do-step-by-step">What to do, step by step</h2>
+<h2 id="way-out-1-let-snaper-install-opencode-for-you">Way out 1. Let Snaper install OpenCode for you</h2>
+<p>The fastest path: don't give up on OpenCode, hand the installation to an agent
+whose installation definitely works. You don't need a terminal — Snaper runs the
+commands.</p>
+<p><strong>Step 1. Install Snaper.</strong> Download the build for your system and launch it:</p>
+<ul>
+<li><strong>Windows:</strong> <code>Snaper-...-amd64-installer.exe</code>. SmartScreen will say "Windows
+  protected your PC" — that is normal, the installer has no paid certificate:
+  "More info" → "Run anyway". No administrator rights needed.</li>
+<li><strong>macOS:</strong> <code>Snaper-...-universal.dmg</code>, drag it to Applications, then
+  <strong>right-click → "Open"</strong> (a plain double click will refuse). If there is no
+  "Open" button: System Settings → Privacy &amp; Security → "Open Anyway".</li>
+<li><strong>Linux:</strong> <code>.AppImage</code> — <code>chmod +x Snaper-*.AppImage</code> and run it.</li>
+</ul>
+<p>Sign in with the code from the email.</p>
+<p><strong>Step 2. Give it access to commands.</strong> Settings → Access → <strong>"Full access"</strong>:
+files, commands, installing programs. Without this Snaper cannot install
+anything — it will just write you instructions.</p>
+<p>Keep the <strong>"Ask for confirmation"</strong> checkbox on: you will see every command
+before it runs. That is convenient and safe — and it also shows what actually
+happens during installation.</p>
+<figure class="shot"><a class="shotwrap" href="../../assets/shots/snaper.png"><img src="../../assets/shots/snaper.png" alt="Snaper settings, Access tab, Full access selected" loading="lazy" decoding="async"></a><figcaption>Snaper: Settings → Access → Full access. The “ask for confirmation” switch sits below it.</figcaption></figure>
+<p><strong>Step 3. Open a folder.</strong> In the sidebar "open folder" → pick <code>~/edu</code>
+(or create an empty one). The agent works inside the selected folder.</p>
+<p><strong>Step 4. The prompt.</strong> Copy it in full, substituting your system:</p>
+<pre><code class="language-text">Install OpenCode CLI on this computer.
+System: macOS (Apple Silicon) / macOS (Intel) / Windows / Linux — pick one.
+
+Order of work:
+1. First show the command you will use and explain it in one line.
+2. Run it.
+3. Check the result with: opencode --version
+4. If something is missing (Node.js, Homebrew, PATH, permissions) — say
+   exactly what, and install that too.
+5. If the script install fails, use the standalone binary from
+   https://opencode.ai/update/api/latest/cli/opencode/ for my system.
+
+At the end show the output of opencode --version.
+</code></pre>
+<p><strong>Step 5. Check.</strong> Snaper shows the command output. If a version is printed,
+OpenCode is installed — go back to topic 02: launch, <code>/connect</code>, pick a model.</p>
+<blockquote>
+<p><strong>Why this works.</strong> Installing OpenCode is the same three commands you would
+type by hand. The only difference is who types them. Snaper with full access
+does it for you, and you see every step in the cards.</p>
+</blockquote>
+<hr />
+<h2 id="way-out-2-just-work-in-snaper">Way out 2. Just work in Snaper</h2>
+<p>If that did not work either — don't waste time, work in Snaper directly. It can
+do everything the workshop needs: read files in a folder, edit them, run a local
+server, open the result.</p>
 <ol>
-<li>Open <a href="https://snaper.ru">snaper.ru</a>.</li>
-<li>Download the client for your system (macOS / Windows / Linux).</li>
-<li>Install and launch — the first launch takes a couple of minutes.</li>
-<li>Connect a model with the same key you planned for OpenCode.</li>
-<li>Open the project folder — the very same one you would have created for OpenCode.</li>
+<li>Settings → Access → <strong>"Full access"</strong> (or "Internet and files" if you do not
+   need commands).</li>
+<li>Settings → Models → pick a model.</li>
+<li>"Open folder" → the same project folder you would have used with OpenCode.</li>
+<li>Set the task in plain words — as in topic 07.</li>
 </ol>
+<p>Everything else matches: folder, git, <code>AGENTS.md</code>, checking in the browser.
+Different buttons — same method.</p>
 <hr />
 <h2 id="what-stays-the-same">What stays the same</h2>
 <p>The main thing: <strong>changing the tool doesn't change the method.</strong></p>
@@ -109,26 +170,41 @@ Code, and in Cursor. The difference is in the buttons, not in the approach.</p>
 <h2 id="if-this-doesnt-work-either">If this doesn't work either</h2>
 <p>Three options, in increasing order of effort:</p>
 <ol>
-<li><strong>Work in pairs.</strong> Sit next to a neighbor who has already installed it and do the steps
-   together. The method matters more than your personal terminal.</li>
-<li><strong>A browser agent.</strong> Any agent with access to files will do for practice
-   in the workshop.</li>
-<li><strong>At home.</strong> All workshop materials are here, you'll go through the steps after the workshop —
-   nothing will be lost.</li>
+<li><strong>Work in pairs.</strong> Sit next to a neighbor who has already installed it and do
+   the steps together. The method matters more than your personal terminal.</li>
+<li><strong>A browser agent.</strong> <a href="https://web.snaper.ru/">web.snaper.ru</a> — the same logic
+   without installing, but files live in a sandbox on the server, not on your
+   disk. Fine for practice at the workshop, not for your own folder.</li>
+<li><strong>At home.</strong> All workshop materials are here, you'll go through the steps
+   after the workshop — nothing will be lost.</li>
 </ol>
 <hr />
 <h2 id="checklist">Checklist</h2>
 <ul>
+<li class="task"><span class="cb"></span>Snaper is installed, the email code worked</li>
+<li class="task"><span class="cb"></span>Settings → Access is set to "Full access", confirmation stays on</li>
+<li class="task"><span class="cb"></span>I know the prompt that asks Snaper to install OpenCode</li>
 <li class="task"><span class="cb"></span>It's clear that Snaper is not a "permanent replacement" but a workaround</li>
-<li class="task"><span class="cb"></span>I know the address: snaper.ru</li>
-<li class="task"><span class="cb"></span>I understand that the method doesn't depend on the tool</li>
 </ul>
     </article>
     <div class="pager"><a class="prev" href="03-platforms.html">← Install on any platform</a>
       <a class="next" href="05-goal.html">Goal: a one-page site →</a></div>
+    <footer class="pagefoot">
+      <div class="pagefoot-title">Workshop links</div>
+      <div class="pagefoot-links">
+        <a href="https://t.me/go4future_club" target="_blank" rel="noopener">Telegram · t.me/go4future_club</a>
+        <a href="https://go4future.timepad.ru/event/4350158/" target="_blank" rel="noopener">Event on Timepad →</a>
+        <a href="https://www.openstreetmap.org/?mlat=59.9225605&mlon=30.2940847#map=17/59.9225605/30.2940847" target="_blank" rel="noopener">How to get there</a>
+        <a href="../../index.html">All workshop topics</a>
+      </div>
+    </footer>
   </main>
 </div>
-<script>var DIST = { done: "of" };</script>
+<script>var DIST = { done: "of" };
+var MANIFEST = {"00-intro": 6, "01-basics": 4, "02-install": 4, "03-platforms": 5, "04-snaper": 4, "05-goal": 8, "06-git": 4, "07-prompts": 4, "08-onefolder": 3, "09-newline": 3, "10-tabs": 3, "11-tables": 4, "12-sessions": 3, "13-build": 9, "14-yourproject": 3, "15-tgbot": 3, "16-dating": 3};
+var TITLES = {"00-intro": "Introduction", "01-basics": "Basics: models, context, memory", "02-install": "Install OpenCode and Snaper", "03-platforms": "Install on any platform", "04-snaper": "If install fails: Snaper", "05-goal": "Goal: a one-page site", "06-git": "Git: commits and rollbacks", "07-prompts": "Two ways: prompt and AGENTS.md", "08-onefolder": "One folder, one project", "09-newline": "Ctrl-J: new line", "10-tabs": "Shift+Tab and Ctrl+Tab", "11-tables": "Tables and prompts for them", "12-sessions": "Ctrl+P, session-id, resume", "13-build": "Add elements and run locally", "14-yourproject": "From the training site to yours", "15-tgbot": "Bonus: a Telegram bot", "16-dating": "Bonus: a dating app"};
+var LINKS = {"00-intro": "00-intro.html", "01-basics": "01-basics.html", "02-install": "02-install.html", "03-platforms": "03-platforms.html", "04-snaper": "04-snaper.html", "05-goal": "05-goal.html", "06-git": "06-git.html", "07-prompts": "07-prompts.html", "08-onefolder": "08-onefolder.html", "09-newline": "09-newline.html", "10-tabs": "10-tabs.html", "11-tables": "11-tables.html", "12-sessions": "12-sessions.html", "13-build": "13-build.html", "14-yourproject": "14-yourproject.html", "15-tgbot": "15-tgbot.html", "16-dating": "16-dating.html"};
+var LABEL = { prog: "Workshop progress", done: "of", none: "Nothing marked yet", resetAsk: "Clear all checkmarks in every topic?" };</script>
 <script>
 (function () {
   var SHARE_ORIGIN = "https://juri-konoplev.pro/vibecoding/";
@@ -179,35 +255,243 @@ Code, and in Cursor. The difference is in the buttons, not in the approach.</p>
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setNav(false); });
   window.addEventListener("resize", function () { if (window.innerWidth > 1024) setNav(false); });
 
+  // --- language switch that keeps your place on the page ----------------
+  // The key ignores the /en/ or /fr/ prefix, so RU, EN and FR of the same
+  // page share one slot.
+  var LANG_RE = new RegExp("^/(en|fr)/");
+  var LANG_POS = "g4f:pos:" + location.pathname.replace(LANG_RE, "/");
+
+  function headings() {
+    var a = document.querySelectorAll("article h2, article h3");
+    return Array.prototype.slice.call(a);
+  }
+
+  function savePos() {
+    var hs = headings(), top = window.pageYOffset || document.documentElement.scrollTop;
+    var idx = -1, off = 0;
+    for (var i = 0; i < hs.length; i++) {
+      var htop = hs[i].getBoundingClientRect().top + top;
+      if (htop <= top + 8) { idx = i; off = top - htop; }
+    }
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var data = { i: idx, o: Math.round(off), r: max > 0 ? top / max : 0 };
+    try { sessionStorage.setItem(LANG_POS, JSON.stringify(data)); } catch (e) {}
+  }
+
+  var langLinks = document.querySelectorAll(".langbar a.lang");
+  langLinks.forEach(function (a) { a.addEventListener("click", savePos); });
+
+  var saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(LANG_POS) || "null"); } catch (e) {}
+  if (saved) {
+    try { sessionStorage.removeItem(LANG_POS); } catch (e) {}
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    var hs = headings();
+    if (saved.i >= 0 && hs[saved.i]) {
+      var y = hs[saved.i].getBoundingClientRect().top + (window.pageYOffset || 0) + (saved.o || 0);
+      window.scrollTo(0, y);
+    } else if (saved.r) {
+      var max2 = root.scrollHeight - window.innerHeight;
+      window.scrollTo(0, Math.round(max2 * saved.r));
+    }
+    root.style.scrollBehavior = prev;
+  }
+
+  // --- tables: sort by clicking a header, filter by typing -----------------
+  document.querySelectorAll("table[data-sortable]").forEach(function (table) {
+    var thead = table.tHead, tbody = table.tBodies[0];
+    if (!thead || !tbody) return;
+    var rows = Array.prototype.slice.call(tbody.rows);
+
+    function num(v) {
+      var t = (v || "").replace(/[^0-9.,-]/g, "").replace(",", ".");
+      var n = parseFloat(t);
+      return isNaN(n) ? null : n;
+    }
+
+    function sortBy(i, dir) {
+      var body = tbody;
+      rows.slice().sort(function (a, b) {
+        var x = a.cells[i] ? a.cells[i].textContent.trim() : "";
+        var y = b.cells[i] ? b.cells[i].textContent.trim() : "";
+        var nx = num(x), ny = num(y);
+        if (nx !== null && ny !== null) return (nx - ny) * dir;
+        return x.localeCompare(y, document.documentElement.lang || "ru") * dir;
+      }).forEach(function (r) { body.appendChild(r); });
+      Array.prototype.forEach.call(thead.rows[0].cells, function (th, k) {
+        th.removeAttribute("aria-sort");
+        if (k === i) th.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending");
+      });
+    }
+
+    Array.prototype.forEach.call(thead.rows[0].cells, function (th, i) {
+      th.setAttribute("role", "button");
+      th.setAttribute("tabindex", "0");
+      th.classList.add("sortable");
+      var dir = 1;
+      function go() {
+        sortBy(i, dir);
+        dir = -dir;
+      }
+      th.addEventListener("click", go);
+      th.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
+      });
+    });
+
+    var wrap = table.closest(".table-wrap") || table.parentNode;
+    var box = document.createElement("div");
+    box.className = "tbl-tools";
+    var ph = table.getAttribute("data-filter-placeholder") || "Filter";
+    box.innerHTML = '<input type="search" class="tbl-filter" placeholder="' +
+      ph.replace(/"/g, "&quot;") + '" aria-label="' + ph.replace(/"/g, "&quot;") + '">' +
+      '<span class="tbl-count"></span>';
+    wrap.parentNode.insertBefore(box, wrap);
+
+    var input = box.querySelector(".tbl-filter");
+    var count = box.querySelector(".tbl-count");
+    function apply() {
+      var q = input.value.trim().toLowerCase();
+      var shown = 0;
+      rows.forEach(function (r) {
+        var hit = r.textContent.toLowerCase().indexOf(q) !== -1;
+        r.hidden = !hit;
+        if (hit) shown++;
+      });
+      count.textContent = shown + " / " + rows.length;
+    }
+    input.addEventListener("input", apply);
+    apply();
+  });
+
+  // --- checkboxes: one store for the whole course, kept in localStorage -----
+  // the key ignores the language: "02-install:t0" is the same in ru/en/fr
+  var STORE = "g4f-check:v1";
+  var page = location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
+  var all = {};
+  try { all = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { all = {}; }
+
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(all)); } catch (e) {} }
+  function tkey(slug, i) { return slug + ":t" + i; }
+
   var boxes = document.querySelectorAll("li.task, .cb[data-task]");
-  if (!boxes.length) return;
-  var KEY = "g4f-course:" + location.pathname.split("/").slice(-2).join("/");
-  var state = {};
-  try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
 
-  var bar = document.createElement("div");
-  bar.className = "progress";
-  document.querySelector("article").prepend(bar);
+  var bar = document.querySelector("article > .progress");
+  if (boxes.length && !bar) {
+    bar = document.createElement("div");
+    bar.className = "progress";
+    document.querySelector("article").prepend(bar);
+  }
 
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
-  function render() {
+  function paintBar() {
+    if (!bar) return;
     var done = 0;
     boxes.forEach(function (el) { if (el.classList.contains("done")) done++; });
-    var pct = Math.round(100 * done / boxes.length);
+    var pct = boxes.length ? Math.round(100 * done / boxes.length) : 0;
     bar.innerHTML = "<span><b>" + done + "</b> " + DIST.done + " " + boxes.length +
-      " · " + pct + "%</span><i style=\"width:" + pct + "%\"></i>";
+      " · " + pct + '%</span><i style="width:' + pct + '%"></i>';
   }
+
   boxes.forEach(function (el, i) {
-    var id = "t" + i;
-    if (state[id]) el.classList.add("done");
-    el.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") return;
+    var id = tkey(page, i);
+    if (all[id]) el.classList.add("done");
+    el.setAttribute("role", "checkbox");
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("aria-checked", el.classList.contains("done") ? "true" : "false");
+    function flip(e) {
+      if (e && e.target && e.target.tagName === "A") return;
       el.classList.toggle("done");
-      state[id] = el.classList.contains("done");
-      save(); render();
+      var on = el.classList.contains("done");
+      el.setAttribute("aria-checked", on ? "true" : "false");
+      if (on) all[id] = 1; else delete all[id];
+      save(); paintBar(); paintPill();
+    }
+    el.addEventListener("click", flip);
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(e); }
     });
   });
-  render();
+  paintBar();
+
+  // --- whole-course progress in the top bar --------------------------------
+  var pill = document.getElementById("progpill");
+  var pillNum = document.getElementById("progpillNum");
+  var panel = document.getElementById("progpanel");
+  var list = document.getElementById("progpanelList");
+  var title = document.getElementById("progpanelTitle");
+  var reset = document.getElementById("progreset");
+
+  function topicDone(slug) {
+    var n = 0, total = MANIFEST[slug] || 0;
+    for (var i = 0; i < total; i++) if (all[tkey(slug, i)]) n++;
+    return n;
+  }
+
+  function paintPill() {
+    if (!pill) return;
+    var total = 0, done = 0;
+    for (var slug in MANIFEST) {
+      total += MANIFEST[slug];
+      done += topicDone(slug);
+    }
+    var pct = total ? Math.round(100 * done / total) : 0;
+    pillNum.textContent = pct + "%";
+    pill.classList.toggle("has", done > 0);
+    pill.setAttribute("aria-label", LABEL.prog + ": " + done + " " + LABEL.done + " " + total);
+    var ring = pill.querySelector(".ring i");
+    if (ring) ring.style.setProperty("--p", pct + "%");
+  }
+
+  function paintPanel() {
+    if (!list) return;
+    var html = "", any = false;
+    for (var key in TITLES) {
+      var total = MANIFEST[key] || 0;
+      if (!total) continue;
+      var d = topicDone(key);
+      any = any || d > 0;
+      html += '<li' + (key === page ? ' class="here"' : "") + '>' +
+        '<a href="' + (LINKS[key] || "#") + '"><span class="nm">' + TITLES[key] + '</span>' +
+        '<span class="ct">' + d + "/" + total + "</span></a></li>";
+    }
+    list.innerHTML = html || "<li class='none'>" + LABEL.none + "</li>";
+    if (title) title.textContent = LABEL.prog;
+  }
+
+  if (pill && panel) {
+    paintPill();
+    paintPanel();
+    pill.addEventListener("click", function () {
+      var open = panel.hasAttribute("hidden");
+      if (open) { panel.removeAttribute("hidden"); }
+      else { panel.setAttribute("hidden", ""); }
+      pill.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function (e) {
+      if (!panel.hasAttribute("hidden") && !panel.contains(e.target) && !pill.contains(e.target)) {
+        panel.setAttribute("hidden", "");
+        pill.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        panel.setAttribute("hidden", "");
+        pill.setAttribute("aria-expanded", "false");
+      }
+    });
+    if (reset) reset.addEventListener("click", function () {
+      if (!window.confirm(LABEL.resetAsk)) return;
+      all = {};
+      save();
+      boxes.forEach(function (el) {
+        el.classList.remove("done");
+        el.setAttribute("aria-checked", "false");
+      });
+      paintBar(); paintPill(); paintPanel();
+    });
+  }
 })();
 </script>
 </body>

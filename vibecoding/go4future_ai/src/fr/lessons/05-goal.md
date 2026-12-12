@@ -54,6 +54,8 @@ La différence tient à la vérifiabilité. La seconde requête peut être accep
 refusée sur des signes concrets, la première — seulement sur « ça me plaît / ça
 ne me plaît pas ».
 
+{{shot:build}}
+
 ---
 
 ## Critère de réussite

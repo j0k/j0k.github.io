@@ -29,6 +29,8 @@ voit les deux et commence à **mélanger le contexte** :
 Ce n'est pas un problème hypothétique. C'est la cause la plus fréquente du fait
 que « l'agent devient bête ».
 
+{{fig:folders-graph}}
+
 ---
 
 ## À quoi ressemble la catastrophe

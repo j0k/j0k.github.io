@@ -55,6 +55,8 @@ for lang in LANGS:
             continue
         page_dir = os.path.dirname(path)
         html = open(path, encoding="utf-8").read()
+        # ссылки, склеенные в JS (например LINKS[key]), статическими не являются
+        html = re.sub(r"<script.*?</script>", "", html, flags=re.S)
         for url in link_re.findall(html):
             if not url or url.startswith(("http:", "https:", "mailto:", "tel:",
                                           "//", "data:", "#")):
@@ -92,6 +94,8 @@ for lang in ("en", "fr"):
         body = html.split("<article>", 1)[-1]
         # вырезаем блоки кода — там допустимы команды и имена файлов
         body = re.sub(r"<pre>.*?</pre>", "", body, flags=re.S)
+        # и скрипты: комментарии в них не текст страницы
+        body = re.sub(r"<script.*?</script>", "", body, flags=re.S)
         if cyr.search(body):
             hits = set(re.findall(r"[А-Яа-яЁё]{3,}", body))
             hits -= ALLOWED_CYRILLIC

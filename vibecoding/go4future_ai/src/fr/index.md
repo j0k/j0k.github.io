@@ -69,6 +69,13 @@ au cas où vous voudriez commencer.
 L'atelier a eu lieu le 12 décembre 2026, de 16h00 à 18h00, à Saint-Pétersbourg,
 51 av. Rimski-Korsakov, café « Mamin bazar ».
 
+<figure class="mapfig">
+<a href="https://www.openstreetmap.org/?mlat=59.9225605&mlon=30.2940847#map=17/59.9225605/30.2940847"><img src="assets/map-venue.jpg" alt="Café « Mamin bazar », 51 av. Rimski-Korsakov — carte OpenStreetMap"></a>
+<figcaption>« Mamin bazar », 51 av. Rimski-Korsakov · <a href="https://www.openstreetmap.org/?mlat=59.9225605&mlon=30.2940847#map=17/59.9225605/30.2940847">ouvrir la carte</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></figcaption>
+</figure>
+
+Le café occupe le rez-de-chaussée du 51, entrée côté avenue Rimski-Korsakov.
+
 **[Télécharger le site d'entraînement](downloads/training-site.zip)** —
 l'archive `training-site.zip` avec une base prête : `index.html` et `AGENTS.md`.
 Décompressez-la dans `~/edu/my-site`, ouvrez `index.html` dans le navigateur —
@@ -84,7 +91,7 @@ Page de l'atelier : [go4future.timepad.ru/event/4350158](https://go4future.tim
 ## Ce qu'il faut prévoir
 
 - Un ordinateur portable avec accès à internet.
-- Un terminal (sur macOS — Terminal, sur Windows — PowerShell ou WSL).
+- Un terminal (sur macOS — Terminal, sur Windows — PowerShell ou Windows Terminal).
 - Un compte et une clé de n'importe quel modèle : OpenCode Console, Anthropic,
   OpenAI, Google, un modèle local — ce que vous avez.
 - 2 heures sans distractions.

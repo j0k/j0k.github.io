@@ -52,8 +52,17 @@
   <span class="here">Вайбкодинг с ИИ</span>
   <span class="spacer"></span>
   <button type="button" class="share" data-share="vibecoding/go4future_ai/lessons/11-tables.html" data-copied="Ссылка скопирована" title="Поделиться">Поделиться</button>
-  <a class="switch" href="../en/lessons/11-tables.html" title="English">EN</a>
-  <a class="switch" href="../fr/lessons/11-tables.html" title="Français">FR</a>
+  <button type="button" class="progpill" id="progpill" aria-expanded="false" aria-controls="progpanel" title="Прогресс встречи">
+    <span class="ring" aria-hidden="true"><i></i></span><b id="progpillNum">0%</b>
+  </button>
+  <span class="langwrap"><div class="langbar" role="group" aria-label="Язык"><a class="lang active" href="11-tables.html" data-lang="ru" aria-current="true">RU</a><span class="langsep" aria-hidden="true">|</span><a class="lang" href="../en/lessons/11-tables.html" data-lang="en" title="English">EN</a><span class="langsep" aria-hidden="true">|</span><a class="lang" href="../fr/lessons/11-tables.html" data-lang="fr" title="Français">FR</a></div></span>
+  <div class="progpanel" id="progpanel" hidden>
+    <div class="progpanel-head"><b id="progpanelTitle"></b></div>
+    <ul class="progpanel-list" id="progpanelList"></ul>
+    <div class="progpanel-foot">
+      <button type="button" class="progreset" id="progreset">Сбросить все галочки</button>
+    </div>
+  </div>
 </div>
     <article>
 <h1 id="11">11. Таблицы и промпты для них</h1>
@@ -69,6 +78,9 @@
 <li>свести требования в чек-лист;</li>
 <li>разложить услуги или тарифы.</li>
 </ul>
+<p>Дальше — три промпта и <strong>то, что агент по ним вернёт</strong>. Таблицы ниже уже
+отрендерены: именно так они выглядят на странице проекта.</p>
+<figure class="shot"><a class="shotwrap" href="../assets/shots/table.png"><img src="../assets/shots/table.png" alt="OpenCode answer rendered as a three-column table" loading="lazy" decoding="async"></a><figcaption>Таблица от агента: три колонки по промпту, без лишних вступлений.</figcaption></figure>
 <hr />
 <h2 id="_2">Промпт: сравнение вариантов</h2>
 <pre><code>Сравни в таблице три способа сделать сайт:
@@ -76,18 +88,146 @@
 Колонки: способ, скорость запуска, сложность поддержки, когда выбирать.
 Не больше 4 строк и 4 колонок. Без вступлений и выводов.
 </code></pre>
+<p><strong>Ответ агента:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Способ</th>
+<th>Скорость запуска</th>
+<th>Сложность поддержки</th>
+<th>Когда выбирать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Статический HTML</td>
+<td>сразу</td>
+<td>низкая: один файл</td>
+<td>визитка, лендинг, страница проекта</td>
+</tr>
+<tr>
+<td>Генератор на Python</td>
+<td>вечер</td>
+<td>средняя: нужен сервер</td>
+<td>много однотипных страниц</td>
+</tr>
+<tr>
+<td>Готовый конструктор</td>
+<td>час</td>
+<td>низкая, но чужая платформа</td>
+<td>нет времени и не важна своя папка</td>
+</tr>
+</tbody>
+</table></div>
 <hr />
 <h2 id="_3">Промпт: план работ</h2>
 <pre><code>Составь таблицу плана: шаг, что делаем, результат, как проверим.
 Пять шагов, каждый не больше 15 минут. Без пояснений после таблицы.
 </code></pre>
+<p><strong>Ответ агента:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Шаг</th>
+<th>Что делаем</th>
+<th>Результат</th>
+<th>Как проверим</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Создаём папку проекта и git</td>
+<td>пустой репозиторий</td>
+<td><code>git status</code> без ошибок</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Кладём <code>AGENTS.md</code> с правилами</td>
+<td>файл в корне папки</td>
+<td>агент ссылается на правила</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Просим первую страницу</td>
+<td><code>index.html</code></td>
+<td>открывается в браузере</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Добавляем заголовок и текст</td>
+<td>видимый текст на странице</td>
+<td>обновляем вкладку — текст на месте</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Коммитим</td>
+<td>один коммит в истории</td>
+<td><code>git log --oneline</code> показывает шаг</td>
+</tr>
+</tbody>
+</table></div>
 <hr />
 <h2 id="_4">Промпт: услуги и цены</h2>
 <pre><code>Сделай таблицу услуг: название, что входит, срок, цена.
 Три услуги. Цену оставь заглушкой «___ ₽», я заполню сам.
 </code></pre>
+<p><strong>Ответ агента:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Услуга</th>
+<th>Что входит</th>
+<th>Срок</th>
+<th>Цена</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Сайт-визитка</td>
+<td>одна страница, тексты, запуск</td>
+<td>3 дня</td>
+<td>___ ₽</td>
+</tr>
+<tr>
+<td>Сайт проекта</td>
+<td>3–5 страниц, форма заявки</td>
+<td>неделя</td>
+<td>___ ₽</td>
+</tr>
+<tr>
+<td>Доработка</td>
+<td>правки по списку, без дизайна с нуля</td>
+<td>1 день</td>
+<td>___ ₽</td>
+</tr>
+</tbody>
+</table></div>
 <hr />
-<h2 id="_5">Почему это работает</h2>
+<h2 id="_5">Таблица, с которой можно работать</h2>
+<p>Эта таблица живая: <strong>клик по заголовку</strong> сортирует столбец (повторный клик —
+в обратном порядке), а поле над таблицей фильтрует строки. Так же ведёт себя
+таблица, которую агент сделает для вашего проекта, — если попросить об этом
+словами: «сделай таблицу с сортировкой по цене и поиском по названию».</p>
+<div class="table-wrap"><table class="tbl-live" data-sortable data-filter-placeholder="Фильтр по строкам">
+<thead>
+<tr><th scope="col">Услуга</th><th scope="col">Что входит</th><th scope="col">Срок, дней</th><th scope="col">Цена, ₽</th></tr>
+</thead>
+<tbody>
+<tr><td>Сайт-визитка</td><td>одна страница, тексты, запуск</td><td>3</td><td>15000</td></tr>
+<tr><td>Сайт проекта</td><td>3–5 страниц, форма заявки</td><td>7</td><td>45000</td></tr>
+<tr><td>Лендинг под запуск</td><td>один экран, оффер, кнопка заявки</td><td>5</td><td>28000</td></tr>
+<tr><td>Доработка</td><td>правки по списку, без дизайна с нуля</td><td>1</td><td>6000</td></tr>
+<tr><td>Аудит сайта</td><td>разбор структуры и текстов, список правок</td><td>2</td><td>9000</td></tr>
+<tr><td>Настройка аналитики</td><td>счётчик, цели, отчёт по заявкам</td><td>2</td><td>12000</td></tr>
+</tbody>
+</table></div>
+
+<p>Что здесь важно: таблица — это не картинка и не скриншот из чата. Это
+обычная HTML-таблица в вашем файле. Её можно править руками, сортировать,
+фильтровать — и она останется частью проекта.</p>
+<hr />
+<h2 id="_6">Почему это работает</h2>
 <p>Вы заранее задаёте <strong>колонки</strong>. Агент не может «растечься мыслью» — структура
 ограничивает форму ответа.</p>
 <p>Правило: <strong>если ответ придётся сравнивать — сразу просите таблицу.</strong></p>
@@ -99,20 +239,36 @@
 | HTML | сразу | визитка, лендинг |
 | Генератор | вечер | много страниц |
 </code></pre>
-<p>Агент сгенерирует её сам, если вы напишете «сделай таблицу».</p>
+<p>Агент сгенерирует её сам, если вы напишете «сделай таблицу». Сортировка и
+фильтр — это уже не markdown, а несколько строк скрипта; их агент добавит
+по просьбе.</p>
 <hr />
 <h2 id="-">Чек-лист</h2>
 <ul>
 <li class="task"><span class="cb"></span>Понимаю, когда таблица лучше текста</li>
 <li class="task"><span class="cb"></span>Умею задавать колонки в промпте</li>
 <li class="task"><span class="cb"></span>Получил от агента хотя бы одну таблицу и вставил её в проект</li>
+<li class="task"><span class="cb"></span>Проверил таблицу в браузере: сортировка и фильтр работают</li>
 </ul>
     </article>
     <div class="pager"><a class="prev" href="10-tabs.html">← Shift+Tab и Ctrl+Tab</a>
       <a class="next" href="12-sessions.html">Ctrl+P, session-id, продолжение →</a></div>
+    <footer class="pagefoot">
+      <div class="pagefoot-title">Ссылки встречи</div>
+      <div class="pagefoot-links">
+        <a href="https://t.me/go4future_club" target="_blank" rel="noopener">Telegram · t.me/go4future_club</a>
+        <a href="https://go4future.timepad.ru/event/4350158/" target="_blank" rel="noopener">Анонс на Timepad →</a>
+        <a href="https://www.openstreetmap.org/?mlat=59.9225605&mlon=30.2940847#map=17/59.9225605/30.2940847" target="_blank" rel="noopener">Как добраться</a>
+        <a href="../index.html">Все темы встречи</a>
+      </div>
+    </footer>
   </main>
 </div>
-<script>var DIST = { done: "из" };</script>
+<script>var DIST = { done: "из" };
+var MANIFEST = {"00-intro": 6, "01-basics": 4, "02-install": 4, "03-platforms": 5, "04-snaper": 4, "05-goal": 8, "06-git": 4, "07-prompts": 4, "08-onefolder": 3, "09-newline": 3, "10-tabs": 3, "11-tables": 4, "12-sessions": 3, "13-build": 9, "14-yourproject": 3, "15-tgbot": 3, "16-dating": 3};
+var TITLES = {"00-intro": "Знакомство", "01-basics": "База: модели, контекст, память", "02-install": "Ставим OpenCode и Snaper", "03-platforms": "Установка на любой платформе", "04-snaper": "Если не ставится: Snaper", "05-goal": "Цель: сайт-визитка", "06-git": "Git: коммиты и откаты", "07-prompts": "Два способа: промпт и AGENTS.md", "08-onefolder": "Одна папка — один проект", "09-newline": "Ctrl-J: перенос строки", "10-tabs": "Shift+Tab и Ctrl+Tab", "11-tables": "Таблицы и промпты для них", "12-sessions": "Ctrl+P, session-id, продолжение", "13-build": "Добавляем элементы и запускаем", "14-yourproject": "От тренировочного сайта к своему", "15-tgbot": "Бонус: бот в Telegram", "16-dating": "Бонус: дейтинг-приложение"};
+var LINKS = {"00-intro": "00-intro.html", "01-basics": "01-basics.html", "02-install": "02-install.html", "03-platforms": "03-platforms.html", "04-snaper": "04-snaper.html", "05-goal": "05-goal.html", "06-git": "06-git.html", "07-prompts": "07-prompts.html", "08-onefolder": "08-onefolder.html", "09-newline": "09-newline.html", "10-tabs": "10-tabs.html", "11-tables": "11-tables.html", "12-sessions": "12-sessions.html", "13-build": "13-build.html", "14-yourproject": "14-yourproject.html", "15-tgbot": "15-tgbot.html", "16-dating": "16-dating.html"};
+var LABEL = { prog: "Прогресс встречи", done: "из", none: "Пока ничего не отмечено", resetAsk: "Сбросить все галочки во всех темах?" };</script>
 <script>
 (function () {
   var SHARE_ORIGIN = "https://juri-konoplev.pro/vibecoding/";
@@ -163,35 +319,243 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setNav(false); });
   window.addEventListener("resize", function () { if (window.innerWidth > 1024) setNav(false); });
 
+  // --- language switch that keeps your place on the page ----------------
+  // The key ignores the /en/ or /fr/ prefix, so RU, EN and FR of the same
+  // page share one slot.
+  var LANG_RE = new RegExp("^/(en|fr)/");
+  var LANG_POS = "g4f:pos:" + location.pathname.replace(LANG_RE, "/");
+
+  function headings() {
+    var a = document.querySelectorAll("article h2, article h3");
+    return Array.prototype.slice.call(a);
+  }
+
+  function savePos() {
+    var hs = headings(), top = window.pageYOffset || document.documentElement.scrollTop;
+    var idx = -1, off = 0;
+    for (var i = 0; i < hs.length; i++) {
+      var htop = hs[i].getBoundingClientRect().top + top;
+      if (htop <= top + 8) { idx = i; off = top - htop; }
+    }
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var data = { i: idx, o: Math.round(off), r: max > 0 ? top / max : 0 };
+    try { sessionStorage.setItem(LANG_POS, JSON.stringify(data)); } catch (e) {}
+  }
+
+  var langLinks = document.querySelectorAll(".langbar a.lang");
+  langLinks.forEach(function (a) { a.addEventListener("click", savePos); });
+
+  var saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(LANG_POS) || "null"); } catch (e) {}
+  if (saved) {
+    try { sessionStorage.removeItem(LANG_POS); } catch (e) {}
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    var hs = headings();
+    if (saved.i >= 0 && hs[saved.i]) {
+      var y = hs[saved.i].getBoundingClientRect().top + (window.pageYOffset || 0) + (saved.o || 0);
+      window.scrollTo(0, y);
+    } else if (saved.r) {
+      var max2 = root.scrollHeight - window.innerHeight;
+      window.scrollTo(0, Math.round(max2 * saved.r));
+    }
+    root.style.scrollBehavior = prev;
+  }
+
+  // --- tables: sort by clicking a header, filter by typing -----------------
+  document.querySelectorAll("table[data-sortable]").forEach(function (table) {
+    var thead = table.tHead, tbody = table.tBodies[0];
+    if (!thead || !tbody) return;
+    var rows = Array.prototype.slice.call(tbody.rows);
+
+    function num(v) {
+      var t = (v || "").replace(/[^0-9.,-]/g, "").replace(",", ".");
+      var n = parseFloat(t);
+      return isNaN(n) ? null : n;
+    }
+
+    function sortBy(i, dir) {
+      var body = tbody;
+      rows.slice().sort(function (a, b) {
+        var x = a.cells[i] ? a.cells[i].textContent.trim() : "";
+        var y = b.cells[i] ? b.cells[i].textContent.trim() : "";
+        var nx = num(x), ny = num(y);
+        if (nx !== null && ny !== null) return (nx - ny) * dir;
+        return x.localeCompare(y, document.documentElement.lang || "ru") * dir;
+      }).forEach(function (r) { body.appendChild(r); });
+      Array.prototype.forEach.call(thead.rows[0].cells, function (th, k) {
+        th.removeAttribute("aria-sort");
+        if (k === i) th.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending");
+      });
+    }
+
+    Array.prototype.forEach.call(thead.rows[0].cells, function (th, i) {
+      th.setAttribute("role", "button");
+      th.setAttribute("tabindex", "0");
+      th.classList.add("sortable");
+      var dir = 1;
+      function go() {
+        sortBy(i, dir);
+        dir = -dir;
+      }
+      th.addEventListener("click", go);
+      th.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
+      });
+    });
+
+    var wrap = table.closest(".table-wrap") || table.parentNode;
+    var box = document.createElement("div");
+    box.className = "tbl-tools";
+    var ph = table.getAttribute("data-filter-placeholder") || "Filter";
+    box.innerHTML = '<input type="search" class="tbl-filter" placeholder="' +
+      ph.replace(/"/g, "&quot;") + '" aria-label="' + ph.replace(/"/g, "&quot;") + '">' +
+      '<span class="tbl-count"></span>';
+    wrap.parentNode.insertBefore(box, wrap);
+
+    var input = box.querySelector(".tbl-filter");
+    var count = box.querySelector(".tbl-count");
+    function apply() {
+      var q = input.value.trim().toLowerCase();
+      var shown = 0;
+      rows.forEach(function (r) {
+        var hit = r.textContent.toLowerCase().indexOf(q) !== -1;
+        r.hidden = !hit;
+        if (hit) shown++;
+      });
+      count.textContent = shown + " / " + rows.length;
+    }
+    input.addEventListener("input", apply);
+    apply();
+  });
+
+  // --- checkboxes: one store for the whole course, kept in localStorage -----
+  // the key ignores the language: "02-install:t0" is the same in ru/en/fr
+  var STORE = "g4f-check:v1";
+  var page = location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
+  var all = {};
+  try { all = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { all = {}; }
+
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(all)); } catch (e) {} }
+  function tkey(slug, i) { return slug + ":t" + i; }
+
   var boxes = document.querySelectorAll("li.task, .cb[data-task]");
-  if (!boxes.length) return;
-  var KEY = "g4f-course:" + location.pathname.split("/").slice(-2).join("/");
-  var state = {};
-  try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
 
-  var bar = document.createElement("div");
-  bar.className = "progress";
-  document.querySelector("article").prepend(bar);
+  var bar = document.querySelector("article > .progress");
+  if (boxes.length && !bar) {
+    bar = document.createElement("div");
+    bar.className = "progress";
+    document.querySelector("article").prepend(bar);
+  }
 
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
-  function render() {
+  function paintBar() {
+    if (!bar) return;
     var done = 0;
     boxes.forEach(function (el) { if (el.classList.contains("done")) done++; });
-    var pct = Math.round(100 * done / boxes.length);
+    var pct = boxes.length ? Math.round(100 * done / boxes.length) : 0;
     bar.innerHTML = "<span><b>" + done + "</b> " + DIST.done + " " + boxes.length +
-      " · " + pct + "%</span><i style=\"width:" + pct + "%\"></i>";
+      " · " + pct + '%</span><i style="width:' + pct + '%"></i>';
   }
+
   boxes.forEach(function (el, i) {
-    var id = "t" + i;
-    if (state[id]) el.classList.add("done");
-    el.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") return;
+    var id = tkey(page, i);
+    if (all[id]) el.classList.add("done");
+    el.setAttribute("role", "checkbox");
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("aria-checked", el.classList.contains("done") ? "true" : "false");
+    function flip(e) {
+      if (e && e.target && e.target.tagName === "A") return;
       el.classList.toggle("done");
-      state[id] = el.classList.contains("done");
-      save(); render();
+      var on = el.classList.contains("done");
+      el.setAttribute("aria-checked", on ? "true" : "false");
+      if (on) all[id] = 1; else delete all[id];
+      save(); paintBar(); paintPill();
+    }
+    el.addEventListener("click", flip);
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(e); }
     });
   });
-  render();
+  paintBar();
+
+  // --- whole-course progress in the top bar --------------------------------
+  var pill = document.getElementById("progpill");
+  var pillNum = document.getElementById("progpillNum");
+  var panel = document.getElementById("progpanel");
+  var list = document.getElementById("progpanelList");
+  var title = document.getElementById("progpanelTitle");
+  var reset = document.getElementById("progreset");
+
+  function topicDone(slug) {
+    var n = 0, total = MANIFEST[slug] || 0;
+    for (var i = 0; i < total; i++) if (all[tkey(slug, i)]) n++;
+    return n;
+  }
+
+  function paintPill() {
+    if (!pill) return;
+    var total = 0, done = 0;
+    for (var slug in MANIFEST) {
+      total += MANIFEST[slug];
+      done += topicDone(slug);
+    }
+    var pct = total ? Math.round(100 * done / total) : 0;
+    pillNum.textContent = pct + "%";
+    pill.classList.toggle("has", done > 0);
+    pill.setAttribute("aria-label", LABEL.prog + ": " + done + " " + LABEL.done + " " + total);
+    var ring = pill.querySelector(".ring i");
+    if (ring) ring.style.setProperty("--p", pct + "%");
+  }
+
+  function paintPanel() {
+    if (!list) return;
+    var html = "", any = false;
+    for (var key in TITLES) {
+      var total = MANIFEST[key] || 0;
+      if (!total) continue;
+      var d = topicDone(key);
+      any = any || d > 0;
+      html += '<li' + (key === page ? ' class="here"' : "") + '>' +
+        '<a href="' + (LINKS[key] || "#") + '"><span class="nm">' + TITLES[key] + '</span>' +
+        '<span class="ct">' + d + "/" + total + "</span></a></li>";
+    }
+    list.innerHTML = html || "<li class='none'>" + LABEL.none + "</li>";
+    if (title) title.textContent = LABEL.prog;
+  }
+
+  if (pill && panel) {
+    paintPill();
+    paintPanel();
+    pill.addEventListener("click", function () {
+      var open = panel.hasAttribute("hidden");
+      if (open) { panel.removeAttribute("hidden"); }
+      else { panel.setAttribute("hidden", ""); }
+      pill.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function (e) {
+      if (!panel.hasAttribute("hidden") && !panel.contains(e.target) && !pill.contains(e.target)) {
+        panel.setAttribute("hidden", "");
+        pill.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        panel.setAttribute("hidden", "");
+        pill.setAttribute("aria-expanded", "false");
+      }
+    });
+    if (reset) reset.addEventListener("click", function () {
+      if (!window.confirm(LABEL.resetAsk)) return;
+      all = {};
+      save();
+      boxes.forEach(function (el) {
+        el.classList.remove("done");
+        el.setAttribute("aria-checked", "false");
+      });
+      paintBar(); paintPill(); paintPanel();
+    });
+  }
 })();
 </script>
 </body>

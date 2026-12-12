@@ -52,6 +52,8 @@ caractère de contrôle distinct — c'est pourquoi il fonctionne partout.
 **Critère d'acceptation :** deux lignes dans le champ de saisie, le message n'est
 pas envoyé.
 
+{{shot:ctrlj}}
+
 ---
 
 ## Si vous tenez à Shift+Enter

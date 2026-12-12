@@ -6,11 +6,7 @@
 
 ## Le cycle de travail
 
-```
-ai demandé → j'ai regardé les fichiers → j'ai ouvert dans le navigateur → ça m'a plu ?
-  oui → commit
-  non → retour en arrière ou précision
-```
+{{fig:work-loop}}
 
 Ce cycle se répète autant de fois que nécessaire. Aucune magie.
 
@@ -29,6 +25,8 @@ python3 -m http.server 8000
 ```
 
 puis ouvrez `http://localhost:8000`. Pour arrêter — `Ctrl+C`.
+
+{{shot:local}}
 
 ---
 

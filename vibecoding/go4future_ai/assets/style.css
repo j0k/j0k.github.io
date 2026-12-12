@@ -94,6 +94,23 @@ main{flex:1 1 auto; min-width:0; padding:48px 56px 90px; max-width:920px}
   transition:color .15s, border-color .15s;
 }
 .topbar .switch:hover{color:var(--accent); border-color:var(--accent)}
+
+/* плашка языков: все три видны всегда, текущий подсвечен */
+.topbar .langbar{
+  display:inline-flex; align-items:center; flex:none;
+  border:1px solid var(--line); border-radius:999px; background:var(--panel);
+  padding:2px;
+}
+.topbar .langbar .lang{
+  font-size:12.5px; line-height:1; color:var(--muted); text-decoration:none;
+  padding:5px 10px; border-radius:999px; border-bottom:none;
+  font-variant-numeric:tabular-nums; letter-spacing:.03em;
+}
+.topbar .langbar .lang:hover{color:var(--accent)}
+.topbar .langbar .lang.active{
+  color:#fff; background:var(--accent); font-weight:650; cursor:default;
+}
+.topbar .langbar .langsep{color:#cfc9be; font-size:11px; padding:0 1px}
 .topbar .share{
   font:inherit; font-size:12.5px; color:var(--muted); background:var(--panel);
   border:1px solid var(--line); padding:5px 12px; border-radius:999px; cursor:pointer;
@@ -101,6 +118,72 @@ main{flex:1 1 auto; min-width:0; padding:48px 56px 90px; max-width:920px}
 }
 .topbar .share:hover{color:var(--accent); border-color:var(--accent)}
 .topbar .share.copied{color:#fff; background:var(--accent); border-color:var(--accent)}
+
+/* прогресс встречи: кольцо + процент, рядом с языками */
+.topbar .progpill{
+  display:inline-flex; align-items:center; gap:6px; flex:none; cursor:pointer;
+  font:inherit; font-size:12.5px; font-weight:650; color:var(--muted);
+  background:var(--panel); border:1px solid var(--line); border-radius:999px;
+  padding:3px 10px 3px 5px; transition:color .15s, border-color .15s;
+}
+.topbar .progpill:hover{color:var(--accent); border-color:var(--accent)}
+.topbar .progpill.has{color:var(--accent); border-color:#cddbd5; background:var(--accent-soft)}
+.topbar .progpill b{font-variant-numeric:tabular-nums; letter-spacing:.02em}
+.topbar .progpill .ring{
+  --p:0%; position:relative; width:20px; height:20px; border-radius:50%;
+  background:conic-gradient(var(--accent) var(--p), #ded8cc 0);
+  display:inline-flex; align-items:center; justify-content:center; flex:none;
+}
+.topbar .progpill .ring::after{
+  content:""; position:absolute; inset:3px; border-radius:50%; background:var(--panel);
+}
+.topbar .progpill.has .ring::after{background:var(--accent-soft)}
+
+/* панель прогресса живёт внутри sticky-плашки и раскрывается под ней */
+.progpanel{
+  flex:1 0 100%; margin:9px -4px -4px; padding:13px 14px 11px;
+  background:var(--panel); border:1px solid var(--line); border-radius:9px;
+  box-shadow:0 12px 28px rgba(40,35,28,.10);
+}
+.progpanel[hidden]{display:none}
+.progpanel-head{
+  font-size:12px; text-transform:uppercase; letter-spacing:.09em;
+  color:var(--muted); margin-bottom:8px;
+}
+.progpanel-list{
+  list-style:none; margin:0; padding:0; display:grid; gap:1px 18px;
+  grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+}
+.progpanel-list li a{
+  display:flex; align-items:baseline; gap:10px; padding:4px 8px;
+  border-radius:6px; font-size:13px; line-height:1.35; color:var(--ink); border-bottom:none;
+}
+.progpanel-list li a:hover{background:var(--accent-soft); color:var(--accent)}
+.progpanel-list li.here a{font-weight:650}
+.progpanel-list li.here a::before{content:"▸"; color:var(--accent); margin-right:-4px}
+.progpanel-list li .nm{flex:1 1 auto; min-width:0}
+.progpanel-list li .ct{
+  font-variant-numeric:tabular-nums; font-size:12px; color:var(--muted); flex:none;
+}
+.progpanel-list li.here .ct{color:var(--accent)}
+.progpanel-foot{margin-top:10px; padding-top:9px; border-top:1px solid var(--line)}
+.progreset{
+  font:inherit; font-size:12px; color:var(--muted); background:none; border:none;
+  padding:3px 0; cursor:pointer; border-bottom:1px solid #d9d3c7;
+}
+.progreset:hover{color:#a5352a; border-bottom-color:#a5352a}
+
+/* подвал страницы: ссылки встречи на каждой теме */
+.pagefoot{
+  margin-top:34px; padding-top:18px; border-top:1px solid var(--line);
+  font-size:13px; color:var(--muted);
+}
+.pagefoot-title{
+  font-size:11px; text-transform:uppercase; letter-spacing:.1em; margin-bottom:9px;
+}
+.pagefoot-links{display:flex; flex-wrap:wrap; gap:7px 18px}
+.pagefoot-links a{color:var(--accent); text-decoration:none; border-bottom:1px solid #c8d8d2}
+.pagefoot-links a:hover{border-bottom-color:var(--accent)}
 /* кнопки мобильного меню — на десктопе скрыты */
 .navtoggle,.navclose,.scrim{display:none}
 article h1{
@@ -139,6 +222,76 @@ article th,article td{padding:9px 12px; text-align:left; border-bottom:1px solid
 article th{background:#f4f2ed; font-weight:650; font-size:13px; letter-spacing:.01em; white-space:nowrap}
 article tbody tr:last-child td{border-bottom:none}
 article tbody tr:hover{background:#fbfaf7}
+
+/* интерактивная таблица: сортировка по клику, фильтр по строкам */
+article .tbl-tools{
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:18px 0 -8px;
+}
+article .tbl-filter{
+  font:inherit; font-size:13px; color:var(--ink); background:var(--panel);
+  border:1px solid var(--line); border-radius:999px; padding:7px 14px;
+  min-width:min(100%, 260px);
+}
+article .tbl-filter:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+article .tbl-count{font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums}
+article table th.sortable{cursor:pointer; user-select:none; padding-right:26px; position:relative}
+article table th.sortable::after{
+  content:"↕"; position:absolute; right:9px; top:50%; transform:translateY(-50%);
+  font-size:11px; color:#b9b3a8;
+}
+article table th.sortable:hover{background:#efece4; color:var(--accent)}
+article table th[aria-sort="ascending"]::after{content:"↑"; color:var(--accent)}
+article table th[aria-sort="descending"]::after{content:"↓"; color:var(--accent)}
+article table th.sortable:focus-visible{outline:2px solid var(--accent); outline-offset:-2px}
+article table.tbl-live tbody tr[hidden]{display:none}
+
+/* инфографика: SVG-схемы в темах */
+article figure.fig{margin:20px 0 24px}
+article .figwrap{
+  border:1px solid var(--line); border-radius:10px; background:var(--panel);
+  padding:16px 18px; overflow-x:auto;
+}
+article figure.fig svg{
+  display:block; width:100%; height:auto; max-width:660px; margin:0 auto;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (max-width:560px){
+  article .figwrap{
+    padding:10px 8px; border-radius:8px; position:relative;
+    -webkit-overflow-scrolling:touch;
+    /* подсказка, что схему можно прокрутить вбок */
+    background-image:linear-gradient(to left, rgba(251,250,247,.95), rgba(251,250,247,0));
+    background-size:28px 100%; background-repeat:no-repeat; background-position:right;
+  }
+  /* схема не сжимается в нечитаемое: на телефоне даём горизонтальный скролл */
+  article figure.fig svg{min-width:452px}
+}
+
+/* скриншоты терминала и приложения */
+article figure.shot{margin:20px 0 24px}
+article .shotwrap{
+  display:block; border:1px solid var(--line); border-radius:10px;
+  background:#0b0d0e; padding:6px; overflow:hidden; border-bottom:1px solid var(--line);
+}
+article figure.shot img{
+  display:block; width:100%; height:auto; border-radius:6px;
+}
+article figure.shot figcaption{
+  margin-top:8px; font-size:12.5px; line-height:1.5; color:var(--muted);
+}
+article figure.shot a.shotwrap:hover{border-color:#b9cfc6}
+
+/* карта места встречи (статичный рендер OSM, без встроенного баннера) */
+article figure.mapfig{margin:18px 0 20px}
+article figure.mapfig img{
+  width:100%; height:auto; display:block; border-radius:8px;
+  border:1px solid var(--line); background:#e8e6e1;
+}
+article figure.mapfig figcaption{
+  margin-top:7px; font-size:12.5px; color:var(--muted);
+}
+article figure.mapfig a{border-bottom:none}
+article figure.mapfig figcaption a{border-bottom:1px solid #c8d8d2}
 
 /* код */
 article code{
@@ -251,6 +404,21 @@ article .cb.done:after{
   .pager{flex-direction:column; align-items:stretch; gap:10px}
   .pager .next{text-align:left; margin-left:0}
 }
+@media (max-width:560px){
+  /* плашка языков и прогресс всегда доступны: «Поделиться» убираем, панель переносим */
+  .topbar{flex-wrap:wrap; row-gap:7px}
+  .topbar .share{display:none}
+  .topbar .langwrap{margin-left:auto}
+  .topbar .langbar{padding:1px}
+  .topbar .langbar .lang{padding:5px 10px; font-size:13px}
+  .topbar .langbar .langsep{display:none}
+  .progpanel{max-height:58vh; overflow-y:auto}
+}
+@media (max-width:400px){
+  /* совсем узко: плашка языков уезжает на свою строку, но остаётся на виду */
+  .topbar .langwrap{flex:1 0 100%; display:flex; justify-content:flex-end}
+  .topbar .langbar .lang{padding:5px 12px}
+}
 @media (max-width:420px){
   .topbar .home{font-size:12.5px}
   .topbar .switch,.topbar .share{padding:5px 9px}
@@ -258,7 +426,7 @@ article .cb.done:after{
   .navtoggle .lbl{display:none}
 }
 @media print{
-  .side,.pager,.crosslink,.progress,.topbar,.scrim{display:none}
+  .side,.pager,.crosslink,.progress,.topbar,.scrim,.progpanel,.pagefoot{display:none}
   main{padding:0; max-width:none}
   body{background:#fff}
   article pre{background:#f4f2ed; color:#1a1a1a; border:1px solid var(--line)}

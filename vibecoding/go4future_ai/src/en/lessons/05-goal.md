@@ -52,6 +52,8 @@ Russian language, calm minimalist style, system font.
 The difference is in checkability. The second request can be accepted or rejected
 by concrete signs; the first — only "like / don't like".
 
+{{shot:build}}
+
 ---
 
 ## Readiness criterion

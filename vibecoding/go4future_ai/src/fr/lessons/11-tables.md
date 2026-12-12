@@ -17,6 +17,8 @@ Les tableaux sont utiles quand il faut :
 - rassembler des exigences en checklist ;
 - décomposer des prestations ou des tarifs.
 
+{{shot:table}}
+
 ---
 
 ## Prompt : comparer des options
@@ -78,3 +80,4 @@ L'agent le générera lui-même si vous écrivez « fais un tableau ».
 - [ ] Je comprends quand un tableau vaut mieux qu'un texte
 - [ ] Je sais fixer les colonnes dans un prompt
 - [ ] J'ai obtenu au moins un tableau de l'agent et l'ai inséré dans le projet
+- [ ] J'ai vérifié le tableau dans le navigateur : tri et filtre fonctionnent

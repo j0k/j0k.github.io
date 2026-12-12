@@ -24,6 +24,8 @@ git commit -m "first commit: empty scaffold"
 
 From this moment, every meaningful change is a separate commit.
 
+{{shot:git}}
+
 ---
 
 ## Step 2. A ritual for every step
@@ -34,8 +36,12 @@ yes → git add . && git commit -m "what I did"
 no  → git checkout -- .
 ```
 
+{{fig:git-cycle}}
+
 The last command rolls back **uncommitted** changes. It's your main
 tool when the agent "improved" the wrong thing.
+
+{{shot:rollback}}
 
 ---
 

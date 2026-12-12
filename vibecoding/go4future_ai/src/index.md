@@ -67,6 +67,13 @@
 Встреча прошла 12 декабря 2026, 16:00–18:00, Санкт-Петербург,
 пр. Римского-Корсакова 51, кафе «Мамин базар».
 
+<figure class="mapfig">
+<a href="https://www.openstreetmap.org/?mlat=59.9225605&mlon=30.2940847#map=17/59.9225605/30.2940847"><img src="assets/map-venue.jpg" alt="Кафе «Мамин базар» на проспекте Римского-Корсакова, 51 — карта OpenStreetMap"></a>
+<figcaption>«Мамин базар», пр. Римского-Корсакова, 51 · <a href="https://www.openstreetmap.org/?mlat=59.9225605&mlon=30.2940847#map=17/59.9225605/30.2940847">открыть карту</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></figcaption>
+</figure>
+
+Кафе на первом этаже дома 51, вход с проспекта Римского-Корсакова.
+
 **[Скачать тренировочный сайт](downloads/training-site.zip)** — архив
 `training-site.zip` с готовой заготовкой: `index.html` и `AGENTS.md`.
 Распакуйте в папку `~/edu/my-site`, откройте `index.html` в браузере — и
@@ -82,7 +89,7 @@
 ## Что нужно заранее
 
 - Ноутбук с доступом в интернет.
-- Терминал (на macOS — Terminal, на Windows — PowerShell или WSL).
+- Терминал (на macOS — Terminal, на Windows — PowerShell или Windows Terminal).
 - Аккаунт и ключ любой модели: подойдёт OpenCode Console, Anthropic, OpenAI,
   Google, локальная модель — что у вас есть.
 - 2 часа без отвлечений.

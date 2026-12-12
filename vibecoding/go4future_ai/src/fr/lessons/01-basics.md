@@ -26,9 +26,7 @@ choses différentes.
 
 Chaque requête est reconstituée à partir de :
 
-```
-politique système → instructions du projet → fichiers ouverts → historique → votre question
-```
+{{fig:context-pie}}
 
 Tout cela est un budget. Plus il y a de déchets dans le contexte, moins il reste
 de place pour l'essentiel.
@@ -71,13 +69,13 @@ modifie, lance des commandes, demande des autorisations.
 C'est précisément pourquoi le vibecoding fonctionne : le résultat peut être
 **lancé** et vu, pas seulement lu.
 
+{{fig:venn-chat}}
+
 ---
 
 ## 5. Ordre d'influence sur le résultat
 
-```
-contexte et formulation  >  présence d'une vérification  >  itérativité  >  modèle  >  mots du prompt
-```
+{{fig:influence}}
 
 Traduction : un bon `AGENTS.md` et une vérification qui fonctionne apportent plus
 qu'un changement de modèle. Et les « mots magiques » du genre « réfléchis étape

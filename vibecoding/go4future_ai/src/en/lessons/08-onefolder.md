@@ -29,6 +29,8 @@ both and starts to **mix contexts**:
 This is not a hypothetical problem. It's the most common reason why
 people's "agent gets dumber".
 
+{{fig:folders-graph}}
+
 ---
 
 ## What the disaster looks like

@@ -14,6 +14,8 @@
 
 C'est votre « carte » d'OpenCode quand quelque chose s'est perdu.
 
+{{shot:sessions}}
+
 ---
 
 ## Qu'est-ce qu'une session

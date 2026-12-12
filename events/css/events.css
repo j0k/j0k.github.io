@@ -475,3 +475,37 @@ img { max-width: 100%; display: block; }
 
   .ev-gallery { grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); }
 }
+
+/* ---------- карта места (статичный рендер OSM, без встроенного баннера) ---------- */
+
+.ev-minimap {
+  width: 100%;
+  height: 9.5rem;
+  object-fit: cover;
+  object-position: center 55%;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #e8e6e1;
+  margin-top: 0.35rem;
+}
+
+.ev-map { margin: 1.25rem 0 0; }
+
+.ev-map img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: #e8e6e1;
+}
+
+.ev-map figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.ev-map a { text-decoration: none; }
+.ev-map figcaption a { text-decoration: underline; text-decoration-color: rgba(242, 101, 34, 0.35); }
+.ev-map figcaption a:hover { text-decoration-color: var(--yc-orange); }

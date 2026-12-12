@@ -68,6 +68,13 @@ start on them.
 The workshop took place on 12 December 2026, 16:00–18:00, Saint Petersburg,
 51 Rimskogo-Korsakova Ave., "Mamin bazar" cafe.
 
+<figure class="mapfig">
+<a href="https://www.openstreetmap.org/?mlat=59.9225605&mlon=30.2940847#map=17/59.9225605/30.2940847"><img src="assets/map-venue.jpg" alt="Mamin Bazar cafe at 51 Rimskogo-Korsakova Ave. — OpenStreetMap"></a>
+<figcaption>Mamin Bazar, 51 Rimskogo-Korsakova Ave. · <a href="https://www.openstreetmap.org/?mlat=59.9225605&mlon=30.2940847#map=17/59.9225605/30.2940847">open the map</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></figcaption>
+</figure>
+
+The cafe is on the ground floor of house 51, entrance from Rimskogo-Korsakova Ave.
+
 **[Download the training site](downloads/training-site.zip)** — the
 `training-site.zip` archive with a ready skeleton: `index.html` and `AGENTS.md`.
 Unpack it into `~/edu/my-site`, open `index.html` in a browser — and you can
@@ -83,7 +90,7 @@ Workshop page: [go4future.timepad.ru/event/4350158](https://go4future.timepad.ru
 ## What you need in advance
 
 - A laptop with internet access.
-- A terminal (on macOS — Terminal, on Windows — PowerShell or WSL).
+- A terminal (on macOS — Terminal, on Windows — PowerShell or Windows Terminal).
 - An account and key for any model: OpenCode Console, Anthropic, OpenAI,
   Google, a local model — whatever you have.
 - 2 hours without distractions.
