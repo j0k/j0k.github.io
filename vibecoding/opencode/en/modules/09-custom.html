@@ -136,6 +136,11 @@ A bad description = the skill is never used.</p>
 }
 </code></pre>
 <p>The benefit: it doesn't clutter the main context, and it can't accidentally change code.</p>
+<h3 id="built-in-critic-the-plan-agent">Built-in critic: the Plan agent</h3>
+<p>OpenCode has a built-in <strong><code>plan</code></strong> agent — a read-only mode (toggle with <code>Tab</code>). It
+can't edit anything, which makes it a natural <strong>critic</strong>: it reads the spec, the diff
+and the check output and returns a list of problems. For regular reviews, set up a
+dedicated <code>reviewer</code> subagent with <code>edit: deny</code> (see practice, task 3).</p>
 <h2 id="5-mcp">5. MCP</h2>
 <p>A protocol through which the agent gets external tools. Examples: DB access,
 Jira, browser, internal APIs.</p>
@@ -160,6 +165,7 @@ I need data from an external system → MCP
 <li>Why is a skill's <code>description</code> more important than its contents?</li>
 <li>Why restrict a subagent's permissions?</li>
 <li>What is the main risk of an MCP server?</li>
+<li>Why is the built-in <code>plan</code> agent convenient as a critic?</li>
 </ol>
 <hr />
 <h2 class="section" id="practice">Practice</h2>

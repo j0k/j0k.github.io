@@ -67,6 +67,9 @@ Verify: in a new session, ask "add a migration" — the agent should reference t
 
 Give it the diff from module 07.
 
+> Alternative: the built-in `plan` agent (`Tab` to toggle) — the same critic role
+> without configuring a subagent.
+
 **Acceptance:** the subagent returned a list of problems, the files are unchanged (`git status` is clean).
 
 ---

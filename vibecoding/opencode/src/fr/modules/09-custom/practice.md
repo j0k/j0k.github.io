@@ -67,6 +67,9 @@ Vérification : dans une nouvelle session, demandez « ajoute une migration » �
 
 Donnez-lui le diff du module 07.
 
+> Alternative : l'agent intégré `plan` (bascule avec `Tab`) — le même rôle de critique
+> sans configurer de sous-agent.
+
 **Critère d'acceptation :** le sous-agent a renvoyé une liste de problèmes, les fichiers sont inchangés (`git status` est propre).
 
 ---

@@ -75,6 +75,14 @@ Une session séparée avec ses propres permissions :
 
 Le bénéfice : il n'encombre pas le contexte principal, et il ne peut pas modifier le code par accident.
 
+### Critique intégré : l'agent Plan
+
+OpenCode a un agent intégré **`plan`** — un mode lecture seule (bascule avec `Tab`).
+Il ne peut rien modifier, ce qui en fait un **critique** naturel : il lit la spec, le diff
+et la sortie des vérifications et renvoie une liste de problèmes. Pour des revues
+régulières, créez un sous-agent `reviewer` dédié avec `edit: deny` (voir pratique,
+tâche 3).
+
 ## 5. MCP
 
 Un protocole par lequel l'agent obtient des outils externes. Exemples : accès à une DB,
@@ -107,6 +115,7 @@ L'ordre inverse (« je vais faire un MCP parce que c'est à la mode ») laisse d
 2. Pourquoi la `description` d'un skill est-elle plus importante que son contenu ?
 3. Pourquoi restreindre les permissions d'un sous-agent ?
 4. Quel est le risque principal d'un serveur MCP ?
+5. En quoi l'agent intégré `plan` est-il pratique comme critique ?
 
 ---
 

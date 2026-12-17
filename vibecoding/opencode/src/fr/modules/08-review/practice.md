@@ -56,7 +56,19 @@ Passez la checklist :
 
 ## Tâche 3. Second avis (30 min)
 
-Demandez à **un autre** modèle ou à un sous-agent neuf de relire le diff :
+Demandez à **un autre** modèle ou à un sous-agent neuf de relire le diff.
+
+Variante A — **un agent critique en mode Plan** (recommandé). Dans OpenCode passez à
+l'agent intégré `plan` avec `Tab` (il n'a aucune permission de modification) et donnez-lui
+la spec, `git diff` et la sortie de `./scripts/check.sh` :
+
+```
+Tu es un critique. Lis la spec et le diff. Trouve les écarts par rapport à la spec et les problèmes :
+vérifications supprimées, erreurs avalées, tests inutiles, modifications hors périmètre, secrets.
+Format : fichier:ligne — problème — comment corriger. Ne modifie pas le code.
+```
+
+Variante B — **un sous-agent relecteur** (voir module 09) ou un autre modèle avec ce prompt :
 
 ```
 You are a strict reviewer. The diff is below. Find problems only:
@@ -64,7 +76,8 @@ deleted checks, swallowed errors, useless tests,
 out-of-scope changes, secrets. Format: file:line — problem — how to fix.
 ```
 
-**Critère d'acceptation :** comparez ce que vous avez trouvé et ce que l'agent a trouvé. Notez ce que vous avez manqué.
+**Critère d'acceptation :** comparez ce que vous avez trouvé, ce que l'agent critique a trouvé
+et ce qui reste non vérifié ; les fichiers sont inchangés (`git status` est propre). Notez ce que vous avez manqué.
 
 ---
 

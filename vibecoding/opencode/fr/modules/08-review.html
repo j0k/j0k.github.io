@@ -146,6 +146,37 @@ en général exactement à ce qui a été demandé.</p>
 </code></pre>
 <p>Limite : un agent a tendance à être d'accord avec le code qu'il a écrit lui-même. Un « second avis » est donc
 plus utile demandé à <strong>un autre modèle</strong> ou à un sous-agent avec un contexte neuf.</p>
+<h3 id="lagent-critique-mode-plan-lecture-seule">L'agent critique (mode Plan / lecture seule)</h3>
+<p>La variante la plus solide du « second passage » est un <strong>agent critique séparé</strong>, qui
+lit le résultat du premier agent et ne modifie rien :</p>
+<ol>
+<li>Le premier agent a terminé la tâche (diff + vérifications vertes).</li>
+<li>Le second agent est lancé en <strong>mode Plan</strong> (dans OpenCode — l'agent intégré <code>plan</code>,
+   bascule avec <code>Tab</code>) ou comme sous-agent avec <code>edit</code> et <code>shell</code> interdits. Dans ce mode
+   il n'a pas le droit de modifier : il peut seulement lire les fichiers, le diff et la
+   sortie des vérifications.</li>
+<li>On donne au critique la <strong>spec</strong>, <code>git diff</code>, la sortie de <code>./scripts/check.sh</code> et le prompt :</li>
+</ol>
+<pre><code>Tu es un critique. Lis la spec et le diff. Trouve les écarts par rapport à la spec et les problèmes :
+vérifications supprimées, erreurs avalées, tests inutiles, modifications hors périmètre, secrets.
+Format : fichier:ligne — problème — comment corriger. Ne modifie pas le code.
+</code></pre>
+<ol start="4">
+<li>Le critique renvoie une liste de problèmes. L'humain décide ce qu'il faut corriger ou
+   rejeter, puis transmet la liste au premier agent.</li>
+</ol>
+<p>Pourquoi c'est plus fiable :</p>
+<ul>
+<li><strong>contexte neuf</strong> — le critique n'a pas vu le raisonnement du premier agent et n'est pas
+  attaché à ses décisions ;</li>
+<li><strong>Plan / lecture seule</strong> — le critique ne peut pas modifier le code ni affaiblir une
+  vérification en douce : sa sortie est en lecture seule ;</li>
+<li><strong>rôle de critique</strong> — un prompt « trouve les problèmes » sans compliment réduit la
+  tendance à être d'accord ;</li>
+<li><strong>un autre modèle</strong> (si disponible) — moins d'angles morts partagés.</li>
+</ul>
+<p>Limite : le critique aussi peut se tromper et inventer un problème. Sa liste est une entrée
+pour votre décision, pas un verdict ; l'acceptation finale reste faite par un humain.</p>
 <h2 id="5-garde-fous-qualite">5. Garde-fous qualité</h2>
 <p>Ce qui doit être vert avant un merge :</p>
 <pre><code>[ ] tests
@@ -171,6 +202,7 @@ This lets inactive users log in. Restore the check and add a test.
 <li>Citez 5 signaux d'alerte et le risque de chacun.</li>
 <li>Pourquoi une relecture par le même modèle est-elle plus faible que par un modèle différent ?</li>
 <li>Quel point du garde-fou qualité ne peut pas être automatisé ?</li>
+<li>Pourquoi donne-t-on à l'agent critique le mode Plan (lecture seule) et un contexte neuf ?</li>
 </ol>
 <hr />
 <h2 class="section" id="pratique">Pratique</h2>

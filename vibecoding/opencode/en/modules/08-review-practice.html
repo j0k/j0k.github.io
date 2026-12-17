@@ -92,12 +92,21 @@
 <p><strong>Acceptance:</strong> a filled-in checklist + at least one remark found.</p>
 <hr />
 <h2 id="task-3-second-opinion-30-min">Task 3. Second opinion (30 min)</h2>
-<p>Ask <strong>another</strong> model or a fresh subagent to review the diff:</p>
+<p>Ask <strong>another</strong> model or a fresh subagent to review the diff.</p>
+<p>Option A — <strong>a critic agent in Plan mode</strong> (recommended). In OpenCode switch to
+the built-in <code>plan</code> agent with <code>Tab</code> (it has no edit permissions) and give it the
+spec, <code>git diff</code> and the <code>./scripts/check.sh</code> output:</p>
+<pre><code>You are a critic. Read the spec and the diff. Find gaps against the spec and problems:
+deleted checks, swallowed errors, useless tests, out-of-scope changes, secrets.
+Format: file:line — problem — how to fix. Do not change the code.
+</code></pre>
+<p>Option B — <strong>a reviewer subagent</strong> (see module 09) or another model with the prompt:</p>
 <pre><code>You are a strict reviewer. The diff is below. Find problems only:
 deleted checks, swallowed errors, useless tests,
 out-of-scope changes, secrets. Format: file:line — problem — how to fix.
 </code></pre>
-<p><strong>Acceptance:</strong> compare what you found and what the agent found. Write down what you missed.</p>
+<p><strong>Acceptance:</strong> compare what you found, what the critic agent found and what stayed
+unchecked; the files are unchanged (<code>git status</code> is clean). Write down what you missed.</p>
 <hr />
 <h2 id="task-4-write-a-review-checklist-25-min">Task 4. Write a review checklist (25 min)</h2>
 <p>Create <code>labs/08-review/checklist.md</code> — your own checklist for your stack (10–15 items).

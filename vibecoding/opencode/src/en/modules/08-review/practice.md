@@ -56,7 +56,19 @@ Go through the checklist:
 
 ## Task 3. Second opinion (30 min)
 
-Ask **another** model or a fresh subagent to review the diff:
+Ask **another** model or a fresh subagent to review the diff.
+
+Option A — **a critic agent in Plan mode** (recommended). In OpenCode switch to
+the built-in `plan` agent with `Tab` (it has no edit permissions) and give it the
+spec, `git diff` and the `./scripts/check.sh` output:
+
+```
+You are a critic. Read the spec and the diff. Find gaps against the spec and problems:
+deleted checks, swallowed errors, useless tests, out-of-scope changes, secrets.
+Format: file:line — problem — how to fix. Do not change the code.
+```
+
+Option B — **a reviewer subagent** (see module 09) or another model with the prompt:
 
 ```
 You are a strict reviewer. The diff is below. Find problems only:
@@ -64,7 +76,8 @@ deleted checks, swallowed errors, useless tests,
 out-of-scope changes, secrets. Format: file:line — problem — how to fix.
 ```
 
-**Acceptance:** compare what you found and what the agent found. Write down what you missed.
+**Acceptance:** compare what you found, what the critic agent found and what stayed
+unchecked; the files are unchanged (`git status` is clean). Write down what you missed.
 
 ---
 

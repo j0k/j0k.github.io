@@ -92,12 +92,21 @@
 <p><strong>Critère d'acceptation :</strong> une checklist remplie + au moins une remarque trouvée.</p>
 <hr />
 <h2 id="tache-3-second-avis-30-min">Tâche 3. Second avis (30 min)</h2>
-<p>Demandez à <strong>un autre</strong> modèle ou à un sous-agent neuf de relire le diff :</p>
+<p>Demandez à <strong>un autre</strong> modèle ou à un sous-agent neuf de relire le diff.</p>
+<p>Variante A — <strong>un agent critique en mode Plan</strong> (recommandé). Dans OpenCode passez à
+l'agent intégré <code>plan</code> avec <code>Tab</code> (il n'a aucune permission de modification) et donnez-lui
+la spec, <code>git diff</code> et la sortie de <code>./scripts/check.sh</code> :</p>
+<pre><code>Tu es un critique. Lis la spec et le diff. Trouve les écarts par rapport à la spec et les problèmes :
+vérifications supprimées, erreurs avalées, tests inutiles, modifications hors périmètre, secrets.
+Format : fichier:ligne — problème — comment corriger. Ne modifie pas le code.
+</code></pre>
+<p>Variante B — <strong>un sous-agent relecteur</strong> (voir module 09) ou un autre modèle avec ce prompt :</p>
 <pre><code>You are a strict reviewer. The diff is below. Find problems only:
 deleted checks, swallowed errors, useless tests,
 out-of-scope changes, secrets. Format: file:line — problem — how to fix.
 </code></pre>
-<p><strong>Critère d'acceptation :</strong> comparez ce que vous avez trouvé et ce que l'agent a trouvé. Notez ce que vous avez manqué.</p>
+<p><strong>Critère d'acceptation :</strong> comparez ce que vous avez trouvé, ce que l'agent critique a trouvé
+et ce qui reste non vérifié ; les fichiers sont inchangés (<code>git status</code> est propre). Notez ce que vous avez manqué.</p>
 <hr />
 <h2 id="tache-4-ecrire-une-checklist-de-relecture-25-min">Tâche 4. Écrire une checklist de relecture (25 min)</h2>
 <p>Créez <code>labs/08-review/checklist.md</code> — votre propre checklist pour votre stack (10 à 15 points).

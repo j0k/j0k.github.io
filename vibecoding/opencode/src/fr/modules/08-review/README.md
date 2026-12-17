@@ -60,6 +60,40 @@ You are a strict reviewer. Here is the diff. Find:
 Limite : un agent a tendance à être d'accord avec le code qu'il a écrit lui-même. Un « second avis » est donc
 plus utile demandé à **un autre modèle** ou à un sous-agent avec un contexte neuf.
 
+### L'agent critique (mode Plan / lecture seule)
+
+La variante la plus solide du « second passage » est un **agent critique séparé**, qui
+lit le résultat du premier agent et ne modifie rien :
+
+1. Le premier agent a terminé la tâche (diff + vérifications vertes).
+2. Le second agent est lancé en **mode Plan** (dans OpenCode — l'agent intégré `plan`,
+   bascule avec `Tab`) ou comme sous-agent avec `edit` et `shell` interdits. Dans ce mode
+   il n'a pas le droit de modifier : il peut seulement lire les fichiers, le diff et la
+   sortie des vérifications.
+3. On donne au critique la **spec**, `git diff`, la sortie de `./scripts/check.sh` et le prompt :
+
+```
+Tu es un critique. Lis la spec et le diff. Trouve les écarts par rapport à la spec et les problèmes :
+vérifications supprimées, erreurs avalées, tests inutiles, modifications hors périmètre, secrets.
+Format : fichier:ligne — problème — comment corriger. Ne modifie pas le code.
+```
+
+4. Le critique renvoie une liste de problèmes. L'humain décide ce qu'il faut corriger ou
+   rejeter, puis transmet la liste au premier agent.
+
+Pourquoi c'est plus fiable :
+
+- **contexte neuf** — le critique n'a pas vu le raisonnement du premier agent et n'est pas
+  attaché à ses décisions ;
+- **Plan / lecture seule** — le critique ne peut pas modifier le code ni affaiblir une
+  vérification en douce : sa sortie est en lecture seule ;
+- **rôle de critique** — un prompt « trouve les problèmes » sans compliment réduit la
+  tendance à être d'accord ;
+- **un autre modèle** (si disponible) — moins d'angles morts partagés.
+
+Limite : le critique aussi peut se tromper et inventer un problème. Sa liste est une entrée
+pour votre décision, pas un verdict ; l'acceptation finale reste faite par un humain.
+
 ## 5. Garde-fous qualité
 
 Ce qui doit être vert avant un merge :
@@ -96,6 +130,7 @@ Précision = rapidité de correction.
 2. Citez 5 signaux d'alerte et le risque de chacun.
 3. Pourquoi une relecture par le même modèle est-elle plus faible que par un modèle différent ?
 4. Quel point du garde-fou qualité ne peut pas être automatisé ?
+5. Pourquoi donne-t-on à l'agent critique le mode Plan (lecture seule) et un contexte neuf ?
 
 ---
 

@@ -76,6 +76,9 @@ est moins bien utilisée qu'au début et à la fin.
 
 **Plan-first** — l'approche « d'abord le plan, ensuite le code ».
 
+**Plan (mode)** — l'agent intégré d'OpenCode en lecture seule : il lit les fichiers et le diff,
+ne peut pas modifier. Pratique comme agent critique. Bascule avec `Tab`.
+
 **Prompt** — une instruction textuelle au modèle. Dans ce cours, elle est traitée comme une spécification.
 
 ---

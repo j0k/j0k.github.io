@@ -35,7 +35,7 @@
 ### Revue
 
 - [ ] `labs/10-capstone/review.md` — la checklist est remplie.
-- [ ] Il y a un second avis (un autre modèle/sous-agent).
+- [ ] Il y a un second avis : un agent critique en mode Plan (lecture seule) ou un autre modèle/sous-agent.
 - [ ] Toutes les remarques : corrigées ou rejetées avec un argument.
 
 ### Merge

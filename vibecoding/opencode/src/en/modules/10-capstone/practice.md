@@ -35,7 +35,7 @@
 ### Review
 
 - [ ] `labs/10-capstone/review.md` — the checklist is filled in.
-- [ ] There's a second opinion (another model/subagent).
+- [ ] There's a second opinion: a critic agent in Plan (read-only) mode, or another model/subagent.
 - [ ] All remarks: fixed or reasonably rejected.
 
 ### Merge

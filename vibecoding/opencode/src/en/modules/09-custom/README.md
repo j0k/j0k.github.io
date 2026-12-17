@@ -75,6 +75,13 @@ A separate session with its own permissions:
 
 The benefit: it doesn't clutter the main context, and it can't accidentally change code.
 
+### Built-in critic: the Plan agent
+
+OpenCode has a built-in **`plan`** agent — a read-only mode (toggle with `Tab`). It
+can't edit anything, which makes it a natural **critic**: it reads the spec, the diff
+and the check output and returns a list of problems. For regular reviews, set up a
+dedicated `reviewer` subagent with `edit: deny` (see practice, task 3).
+
 ## 5. MCP
 
 A protocol through which the agent gets external tools. Examples: DB access,
@@ -107,6 +114,7 @@ The reverse order ("I'll build an MCP because it's trendy") leaves garbage in th
 2. Why is a skill's `description` more important than its contents?
 3. Why restrict a subagent's permissions?
 4. What is the main risk of an MCP server?
+5. Why is the built-in `plan` agent convenient as a critic?
 
 ---
 

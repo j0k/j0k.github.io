@@ -146,6 +146,35 @@ are exactly what was asked for.</p>
 </code></pre>
 <p>Limitation: an agent tends to agree with code it wrote itself. So a "second opinion" is better
 solicited from <strong>another model</strong> or a subagent with a fresh context.</p>
+<h3 id="the-critic-agent-plan-read-only-mode">The critic agent (Plan / read-only mode)</h3>
+<p>The strongest "second pass" is a <strong>separate critic agent</strong> that reads the first agent's
+result and changes nothing:</p>
+<ol>
+<li>The first agent has finished the task (diff + green checks).</li>
+<li>The second agent runs in <strong>Plan mode</strong> (in OpenCode — the built-in <code>plan</code> agent,
+   switch with <code>Tab</code>) or as a subagent with <code>edit</code> and <code>shell</code> denied. In this mode
+   it has no right to edit: it can only read files, the diff and the check output.</li>
+<li>The critic gets the <strong>spec</strong>, <code>git diff</code>, the <code>./scripts/check.sh</code> output and a prompt:</li>
+</ol>
+<pre><code>You are a critic. Read the spec and the diff. Find gaps against the spec and problems:
+deleted checks, swallowed errors, useless tests, out-of-scope changes, secrets.
+Format: file:line — problem — how to fix. Do not change the code.
+</code></pre>
+<ol start="4">
+<li>The critic returns a list of problems. The human decides what to fix and what to
+   reject, then passes the list back to the first agent.</li>
+</ol>
+<p>Why this is more reliable:</p>
+<ul>
+<li><strong>fresh context</strong> — the critic never saw the first agent's reasoning and isn't
+  attached to its decisions;</li>
+<li><strong>Plan / read-only</strong> — the critic physically cannot edit the code or quietly weaken
+  a check: its output is read-only;</li>
+<li><strong>critic role</strong> — a "find problems" prompt with no praise lowers the tendency to agree;</li>
+<li><strong>a different model</strong> (if available) — fewer shared blind spots.</li>
+</ul>
+<p>Limitation: the critic can be wrong and invent a problem too. Its list is input for your
+decision, not a verdict; the final acceptance is still done by a human.</p>
 <h2 id="5-quality-gates">5. Quality gates</h2>
 <p>What has to be green before a merge:</p>
 <pre><code>[ ] tests
@@ -171,6 +200,7 @@ This lets inactive users log in. Restore the check and add a test.
 <li>Name 5 red flags and the risk of each.</li>
 <li>Why is a review by the same model weaker than one by a different model?</li>
 <li>Which quality gate item can't be automated?</li>
+<li>Why is the critic agent given Plan (read-only) mode and a fresh context?</li>
 </ol>
 <hr />
 <h2 class="section" id="practice">Practice</h2>

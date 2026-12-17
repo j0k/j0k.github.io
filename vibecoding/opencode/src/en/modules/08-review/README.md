@@ -60,6 +60,38 @@ You are a strict reviewer. Here is the diff. Find:
 Limitation: an agent tends to agree with code it wrote itself. So a "second opinion" is better
 solicited from **another model** or a subagent with a fresh context.
 
+### The critic agent (Plan / read-only mode)
+
+The strongest "second pass" is a **separate critic agent** that reads the first agent's
+result and changes nothing:
+
+1. The first agent has finished the task (diff + green checks).
+2. The second agent runs in **Plan mode** (in OpenCode — the built-in `plan` agent,
+   switch with `Tab`) or as a subagent with `edit` and `shell` denied. In this mode
+   it has no right to edit: it can only read files, the diff and the check output.
+3. The critic gets the **spec**, `git diff`, the `./scripts/check.sh` output and a prompt:
+
+```
+You are a critic. Read the spec and the diff. Find gaps against the spec and problems:
+deleted checks, swallowed errors, useless tests, out-of-scope changes, secrets.
+Format: file:line — problem — how to fix. Do not change the code.
+```
+
+4. The critic returns a list of problems. The human decides what to fix and what to
+   reject, then passes the list back to the first agent.
+
+Why this is more reliable:
+
+- **fresh context** — the critic never saw the first agent's reasoning and isn't
+  attached to its decisions;
+- **Plan / read-only** — the critic physically cannot edit the code or quietly weaken
+  a check: its output is read-only;
+- **critic role** — a "find problems" prompt with no praise lowers the tendency to agree;
+- **a different model** (if available) — fewer shared blind spots.
+
+Limitation: the critic can be wrong and invent a problem too. Its list is input for your
+decision, not a verdict; the final acceptance is still done by a human.
+
 ## 5. Quality gates
 
 What has to be green before a merge:
@@ -96,6 +128,7 @@ Specificity = speed of fixing.
 2. Name 5 red flags and the risk of each.
 3. Why is a review by the same model weaker than one by a different model?
 4. Which quality gate item can't be automated?
+5. Why is the critic agent given Plan (read-only) mode and a fresh context?
 
 ---
 
